@@ -4,8 +4,8 @@ version: '1'
 title: Scope-aware exclusive consumption
 intent:
   families:
-  - ALC
   - CON
+  - ALC
   behaviors_under_test:
   - CON-001
   bug_classes: []
@@ -129,6 +129,6 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
+- CON
 - builtin
 - ALC
-- CON

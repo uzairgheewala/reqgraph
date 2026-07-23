@@ -1,0 +1,252 @@
+{
+  "schema_version": "audit-certificate.v1",
+  "certificate_id": "audit:fd6b8b267777a58a1136901f",
+  "certificate_status": "certified",
+  "audit_status": "satisfied",
+  "temporal_context": {
+    "schema_version": "temporal-context.v1",
+    "as_of": "2026-07-01"
+  },
+  "input_fingerprints": {
+    "program": "sha256:f2cd33bf184c54b572b6315bd7c64fa39e9e806d28617df54783600f7ecd2ef4",
+    "evidence": "sha256:33399eb41839f84e3b6b1bf402c8f6969e34a781c0a9669da31d70fa8b7b8af2",
+    "policy": "sha256:5e8bbc644145b311e037ddc918c0cd9d6203d9c54739ea26fdbb49bc78f8011d",
+    "exceptions": "sha256:1d7818f9fb0768cffcb58e94befada44249c1c4a91de8bf0c2b7468a48944fe6",
+    "temporal_context": "sha256:b004efc7bbbeda3807bd26ce4a22f805a6235a431d0905a68ae1fc2d0fbe6d90",
+    "objective": "sha256:827cdebc2d548a711954ec9ffe867295e9f98ca6de499de7fa9239fbb6fb9e60"
+  },
+  "program_id": "demo:major-minor-audit",
+  "program_version": "2026",
+  "catalog_id": "catalog:2026",
+  "solver_backend": "cp_sat",
+  "solver_status": "optimal",
+  "objective_profile": {
+    "schema_version": "objective-profile.v1",
+    "profile_id": "default-allocation",
+    "version": "1",
+    "prefer_completed": true,
+    "minimize_exception_use": true,
+    "minimize_discouraged_overlap": true,
+    "preserve_flexible_evidence": true,
+    "minimize_assignments": true
+  },
+  "assignments": [
+    {
+      "evidence_id": "canonical:DEMO:CSE:151B",
+      "requirement_id": "major-core"
+    },
+    {
+      "evidence_id": "canonical:DEMO:CSE:151B",
+      "requirement_id": "minor-elective"
+    }
+  ],
+  "root_outcome": {
+    "requirement_id": "degree-root",
+    "status": "satisfied",
+    "satisfied_amount": 5.0,
+    "required_amount": 5.0,
+    "remaining_amount": 0.0,
+    "contributing_evidence": [],
+    "applied_policy_refs": [
+      "default-us-letter-grades.v1",
+      "demo-policy:2026"
+    ],
+    "applied_exception_refs": [],
+    "facts": [
+      {
+        "code": "COMPOSITE",
+        "message": "5 child requirement(s) are fully satisfied and 0 are provisional; 5 required.",
+        "entity_refs": [
+          "degree-root"
+        ],
+        "rule_refs": [
+          "default-us-letter-grades.v1",
+          "demo-policy:2026"
+        ],
+        "exception_refs": [],
+        "details": {}
+      }
+    ],
+    "child_outcomes": [
+      {
+        "requirement_id": "degree-credits",
+        "status": "satisfied",
+        "satisfied_amount": 8.0,
+        "required_amount": 8.0,
+        "remaining_amount": 0.0,
+        "contributing_evidence": [
+          "canonical:DEMO:CSE:151B",
+          "canonical:DEMO:MATH:180"
+        ],
+        "applied_policy_refs": [],
+        "applied_exception_refs": [],
+        "facts": [
+          {
+            "code": "CREDITS",
+            "message": "8 recognized credit(s) found (8 completed); 8 required.",
+            "entity_refs": [
+              "degree-credits",
+              "canonical:DEMO:CSE:151B",
+              "canonical:DEMO:MATH:180"
+            ],
+            "rule_refs": [],
+            "exception_refs": [],
+            "details": {
+              "raw_total": 8.0,
+              "credit_kind": "earned",
+              "completed_amount": 8.0,
+              "total_amount": 8.0,
+              "unknown_count": 0
+            }
+          }
+        ],
+        "child_outcomes": []
+      },
+      {
+        "requirement_id": "major-core",
+        "status": "satisfied",
+        "satisfied_amount": 1.0,
+        "required_amount": 1.0,
+        "remaining_amount": 0.0,
+        "contributing_evidence": [
+          "canonical:DEMO:CSE:151B"
+        ],
+        "applied_policy_refs": [
+          "demo-policy:2026"
+        ],
+        "applied_exception_refs": [],
+        "facts": [
+          {
+            "code": "ASSIGNED_EVIDENCE",
+            "message": "At least one eligible evidence item was assigned.",
+            "entity_refs": [
+              "canonical:DEMO:CSE:151B"
+            ],
+            "rule_refs": [
+              "demo-policy:2026"
+            ],
+            "exception_refs": [],
+            "details": {}
+          }
+        ],
+        "child_outcomes": []
+      },
+      {
+        "requirement_id": "major-gpa",
+        "status": "satisfied",
+        "satisfied_amount": 3.5,
+        "required_amount": 3.0,
+        "remaining_amount": 0.0,
+        "contributing_evidence": [
+          "canonical:DEMO:CSE:151B",
+          "canonical:DEMO:MATH:180"
+        ],
+        "applied_policy_refs": [
+          "default-us-letter-grades.v1"
+        ],
+        "applied_exception_refs": [],
+        "facts": [
+          {
+            "code": "GPA",
+            "message": "Completed GPA is 3.500; total including provisional evidence is 3.500; minimum 3.000.",
+            "entity_refs": [
+              "major-gpa",
+              "canonical:DEMO:CSE:151B",
+              "canonical:DEMO:MATH:180"
+            ],
+            "rule_refs": [
+              "default-us-letter-grades.v1"
+            ],
+            "exception_refs": [],
+            "details": {
+              "completed_graded_credits": 8.0,
+              "total_graded_credits": 8.0,
+              "minimum_graded_credits": 8.0,
+              "completed_amount": 3.5,
+              "total_amount": 3.5,
+              "unknown_count": 0
+            }
+          }
+        ],
+        "child_outcomes": []
+      },
+      {
+        "requirement_id": "minor-elective",
+        "status": "satisfied",
+        "satisfied_amount": 1.0,
+        "required_amount": 1.0,
+        "remaining_amount": 0.0,
+        "contributing_evidence": [
+          "canonical:DEMO:CSE:151B"
+        ],
+        "applied_policy_refs": [
+          "demo-policy:2026"
+        ],
+        "applied_exception_refs": [],
+        "facts": [
+          {
+            "code": "ASSIGNED_EVIDENCE",
+            "message": "At least one eligible evidence item was assigned.",
+            "entity_refs": [
+              "canonical:DEMO:CSE:151B"
+            ],
+            "rule_refs": [
+              "demo-policy:2026"
+            ],
+            "exception_refs": [],
+            "details": {}
+          }
+        ],
+        "child_outcomes": []
+      },
+      {
+        "requirement_id": "subject-breadth",
+        "status": "satisfied",
+        "satisfied_amount": 2.0,
+        "required_amount": 2.0,
+        "remaining_amount": 0.0,
+        "contributing_evidence": [
+          "canonical:DEMO:CSE:151B",
+          "canonical:DEMO:MATH:180"
+        ],
+        "applied_policy_refs": [],
+        "applied_exception_refs": [],
+        "facts": [
+          {
+            "code": "DISTINCT_COUNT",
+            "message": "2 distinct subject value(s) found (2 completed); 2 required.",
+            "entity_refs": [
+              "subject-breadth",
+              "canonical:DEMO:CSE:151B",
+              "canonical:DEMO:MATH:180"
+            ],
+            "rule_refs": [],
+            "exception_refs": [],
+            "details": {
+              "distinct_by": "subject",
+              "completed_amount": 2.0,
+              "total_amount": 2.0,
+              "unknown_count": 0
+            }
+          }
+        ],
+        "child_outcomes": []
+      }
+    ]
+  },
+  "contribution_ledger_fingerprint": "sha256:20f1d0945c1d5e3183c7ba21a4a16c9fb376a9954d6fe616a103f77327cde6d3",
+  "explanation_graph_fingerprint": "sha256:46d6fa9521d0b29ce116a50dc904132435ab51f1491bad1cc5894d13ac20cea9",
+  "validation_passed": true,
+  "diagnostics": [
+    {
+      "code": "SOL-I001",
+      "severity": "info",
+      "message": "Automatic backend selection chose cp_sat.",
+      "entity_refs": [],
+      "details": {
+        "topology": "general"
+      }
+    }
+  ],
+  "semantic_fingerprint": "sha256:fd6b8b267777a58a1136901f1fa35b440a5bfc9b4435eda7e5de66241b3b13e9"
+}

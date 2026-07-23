@@ -119,8 +119,8 @@ expectations:
   forbidden_divergence_codes: []
   required_diagnostic_codes: []
   required_explanation_codes:
-  - ELIGIBLE_NOT_SELECTED
   - ASSIGNMENT_SELECTED
+  - ELIGIBLE_NOT_SELECTED
 tags:
 - OBJ
 - builtin

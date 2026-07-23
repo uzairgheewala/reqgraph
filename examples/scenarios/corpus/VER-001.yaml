@@ -124,5 +124,5 @@ expectations:
   - VER-E003
   required_explanation_codes: []
 tags:
-- builtin
 - VER
+- builtin

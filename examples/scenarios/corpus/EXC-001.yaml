@@ -133,6 +133,6 @@ expectations:
   required_explanation_codes:
   - EXCEPTION_APPLIED
 tags:
+- builtin
 - EXP
 - EXC
-- builtin

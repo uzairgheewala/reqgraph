@@ -143,5 +143,5 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
-- builtin
 - EVD
+- builtin

@@ -1,0 +1,2201 @@
+{
+  "schema_version": "benchmark-report.v1",
+  "report_id": "benchmark:c687627b3e99f29448af",
+  "created_at": "2026-07-23T15:20:49.650834Z",
+  "suite_name": "reqgraph-smoke",
+  "environment": {
+    "python": "3.12.13",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "reqgraph_version": "1.0.0"
+  },
+  "cases": [
+    {
+      "case_id": "scenario:REQ-001",
+      "title": "Independent exact requirements",
+      "backend": "exhaustive",
+      "warmup_iterations": 1,
+      "measured_iterations": 5,
+      "total": {
+        "count": 5,
+        "minimum_ms": 10.719699959736317,
+        "median_ms": 11.114199995063245,
+        "mean_ms": 11.467819998506457,
+        "p95_ms": 12.729660014156252,
+        "maximum_ms": 13.058600015938282,
+        "stdev_ms": 0.8255360111874057
+      },
+      "stages": {
+        "allocation.build": {
+          "count": 5,
+          "minimum_ms": 1.0715000098571181,
+          "median_ms": 1.4158000121824443,
+          "mean_ms": 1.3992600026540458,
+          "p95_ms": 1.5538799809291959,
+          "maximum_ms": 1.5561999753117561,
+          "stdev_ms": 0.1752335466765295
+        },
+        "certificate.build": {
+          "count": 5,
+          "minimum_ms": 0.5090999766252935,
+          "median_ms": 0.5568999913521111,
+          "mean_ms": 0.5670599872246385,
+          "p95_ms": 0.660700025036931,
+          "maximum_ms": 0.6855000392533839,
+          "stdev_ms": 0.06249001208806788
+        },
+        "compile.base": {
+          "count": 5,
+          "minimum_ms": 0.4759000148624182,
+          "median_ms": 0.7560999947600067,
+          "mean_ms": 0.6819400005042553,
+          "p95_ms": 0.8018000051379204,
+          "maximum_ms": 0.8103000000119209,
+          "stdev_ms": 0.1253637067884344
+        },
+        "compile.effective": {
+          "count": 5,
+          "minimum_ms": 0.4984999541193247,
+          "median_ms": 0.5765000241808593,
+          "mean_ms": 0.5677599925547838,
+          "p95_ms": 0.633919972460717,
+          "maximum_ms": 0.637599965557456,
+          "stdev_ms": 0.05672532359535317
+        },
+        "contributions.build": {
+          "count": 5,
+          "minimum_ms": 0.16629998572170734,
+          "median_ms": 0.1954999752342701,
+          "mean_ms": 0.20287999650463462,
+          "p95_ms": 0.24585999781265855,
+          "maximum_ms": 0.2521999995224178,
+          "stdev_ms": 0.030540358926886373
+        },
+        "eligibility.build": {
+          "count": 5,
+          "minimum_ms": 0.24589995155110955,
+          "median_ms": 0.31860003946349025,
+          "mean_ms": 0.299999990966171,
+          "p95_ms": 0.3214400028809905,
+          "maximum_ms": 0.32190000638365746,
+          "stdev_ms": 0.028887876110195356
+        },
+        "exceptions.apply": {
+          "count": 5,
+          "minimum_ms": 0.8976999670267105,
+          "median_ms": 0.9864000021480024,
+          "mean_ms": 1.0011999867856503,
+          "p95_ms": 1.115499995648861,
+          "maximum_ms": 1.1236999998800457,
+          "stdev_ms": 0.08935802777426533
+        },
+        "explanation.build": {
+          "count": 5,
+          "minimum_ms": 1.3623999548144639,
+          "median_ms": 1.7597000114619732,
+          "mean_ms": 1.6772799892351031,
+          "p95_ms": 1.8761400133371353,
+          "maximum_ms": 1.9051000126637518,
+          "stdev_ms": 0.18486763612187038
+        },
+        "policy.resolve": {
+          "count": 5,
+          "minimum_ms": 0.1496000331826508,
+          "median_ms": 0.18500001169741154,
+          "mean_ms": 0.18846001476049423,
+          "p95_ms": 0.2252200269140303,
+          "maximum_ms": 0.22630003513768315,
+          "stdev_ms": 0.030945279525069803
+        },
+        "solver.solve": {
+          "count": 5,
+          "minimum_ms": 2.6507999864406884,
+          "median_ms": 3.099300025496632,
+          "mean_ms": 2.9936600010842085,
+          "p95_ms": 3.2757199951447546,
+          "maximum_ms": 3.3010999904945493,
+          "stdev_ms": 0.25247076313819516
+        }
+      },
+      "samples": [
+        {
+          "iteration": 1,
+          "duration_ms": 10.719699959736317,
+          "stage_duration_ms": {
+            "compile.base": 0.5995999672450125,
+            "policy.resolve": 0.1604999997653067,
+            "exceptions.apply": 0.8976999670267105,
+            "compile.effective": 0.4984999541193247,
+            "eligibility.build": 0.31860003946349025,
+            "allocation.build": 1.4158000121824443,
+            "solver.solve": 2.742899989243597,
+            "contributions.build": 0.2204999909736216,
+            "explanation.build": 1.9051000126637518,
+            "certificate.build": 0.5090999766252935
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "5f887c876a7c4fba9d45745cc0ad1edf",
+          "semantic_fingerprint": "sha256:e6c305c841b363fbd03dcc70117e6c8dd5a763bc1329bbf307c584f4ae1ee049"
+        },
+        {
+          "iteration": 2,
+          "duration_ms": 11.032700014766306,
+          "stage_duration_ms": {
+            "compile.base": 0.4759000148624182,
+            "policy.resolve": 0.22089999401941895,
+            "exceptions.apply": 1.1236999998800457,
+            "compile.effective": 0.6192000000737607,
+            "eligibility.build": 0.24589995155110955,
+            "allocation.build": 1.5561999753117561,
+            "solver.solve": 2.6507999864406884,
+            "contributions.build": 0.16629998572170734,
+            "explanation.build": 1.7597000114619732,
+            "certificate.build": 0.6855000392533839
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "4cc6f1f91bd74a878c65f39ce8f95fee",
+          "semantic_fingerprint": "sha256:725845bb3f7709c7e2be13bc3ec309d2e91724a956d78aff85710f38465aef0f"
+        },
+        {
+          "iteration": 3,
+          "duration_ms": 11.413900007028133,
+          "stage_duration_ms": {
+            "compile.base": 0.8103000000119209,
+            "policy.resolve": 0.22630003513768315,
+            "exceptions.apply": 0.9864000021480024,
+            "compile.effective": 0.637599965557456,
+            "eligibility.build": 0.29399996856227517,
+            "allocation.build": 1.4082000125199556,
+            "solver.solve": 3.099300025496632,
+            "contributions.build": 0.17990003107115626,
+            "explanation.build": 1.7603000160306692,
+            "certificate.build": 0.5222999607212842
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "8718882aef01452f96065121995a2ba7",
+          "semantic_fingerprint": "sha256:6a523018c809217ac041664b35d8ea75a8d5f094ea9b234e547ee191195b8046"
+        },
+        {
+          "iteration": 4,
+          "duration_ms": 13.058600015938282,
+          "stage_duration_ms": {
+            "compile.base": 0.7560999947600067,
+            "policy.resolve": 0.1496000331826508,
+            "exceptions.apply": 0.9154999861493707,
+            "compile.effective": 0.5765000241808593,
+            "eligibility.build": 0.32190000638365746,
+            "allocation.build": 1.5446000033989549,
+            "solver.solve": 3.3010999904945493,
+            "contributions.build": 0.1954999752342701,
+            "explanation.build": 1.3623999548144639,
+            "certificate.build": 0.5614999681711197
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "6a44df48d88c4583a26a839663d35c3b",
+          "semantic_fingerprint": "sha256:79d4d1478dcb6c8c4f7edf26bb08acdc34d293ab57ad9f2fcb091e41ffaf8482"
+        },
+        {
+          "iteration": 5,
+          "duration_ms": 11.114199995063245,
+          "stage_duration_ms": {
+            "compile.base": 0.7678000256419182,
+            "policy.resolve": 0.18500001169741154,
+            "exceptions.apply": 1.082699978724122,
+            "compile.effective": 0.5070000188425183,
+            "eligibility.build": 0.3195999888703227,
+            "allocation.build": 1.0715000098571181,
+            "solver.solve": 3.174200013745576,
+            "contributions.build": 0.2521999995224178,
+            "explanation.build": 1.5988999512046576,
+            "certificate.build": 0.5568999913521111
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "505f7c6068144adb8976c4fa24c43bd4",
+          "semantic_fingerprint": "sha256:3cc70a75709206a9f4fcd298c2738b771c991bd86c94c5c646999a9a62b02540"
+        }
+      ],
+      "last_trace": {
+        "schema_version": "trace-bundle.v1",
+        "trace_id": "505f7c6068144adb8976c4fa24c43bd4",
+        "operation": "benchmark.audit",
+        "started_at": "2026-07-23T15:20:49.255647Z",
+        "ended_at": "2026-07-23T15:20:49.268029Z",
+        "duration_ms": 11.114199995063245,
+        "status": "ok",
+        "stages": [
+          {
+            "stage": "compile.base",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.060699996538460255,
+            "duration_ms": 0.7678000256419182,
+            "attributes": {}
+          },
+          {
+            "stage": "policy.resolve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.8769999840296805,
+            "duration_ms": 0.18500001169741154,
+            "attributes": {}
+          },
+          {
+            "stage": "exceptions.apply",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.110500015784055,
+            "duration_ms": 1.082699978724122,
+            "attributes": {}
+          },
+          {
+            "stage": "compile.effective",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.2326000034809113,
+            "duration_ms": 0.5070000188425183,
+            "attributes": {}
+          },
+          {
+            "stage": "eligibility.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.775200002361089,
+            "duration_ms": 0.3195999888703227,
+            "attributes": {}
+          },
+          {
+            "stage": "allocation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 3.1453000265173614,
+            "duration_ms": 1.0715000098571181,
+            "attributes": {}
+          },
+          {
+            "stage": "solver.solve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 4.250900004990399,
+            "duration_ms": 3.174200013745576,
+            "attributes": {
+              "topology": "bipartite_matching",
+              "estimated_state_count": 4
+            }
+          },
+          {
+            "stage": "contributions.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 7.497899990994483,
+            "duration_ms": 0.2521999995224178,
+            "attributes": {}
+          },
+          {
+            "stage": "explanation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 7.809500035364181,
+            "duration_ms": 1.5988999512046576,
+            "attributes": {}
+          },
+          {
+            "stage": "certificate.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 9.448500000871718,
+            "duration_ms": 0.5568999913521111,
+            "attributes": {}
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-07-23T15:20:49.255647Z",
+            "offset_ms": 0.07380003808066249,
+            "stage": "compile.base",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "timestamp": "2026-07-23T15:20:49.257668Z",
+            "offset_ms": 0.8489000028930604,
+            "stage": "compile.base",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.7678000256419182
+            }
+          },
+          {
+            "sequence": 3,
+            "timestamp": "2026-07-23T15:20:49.257668Z",
+            "offset_ms": 0.880400009918958,
+            "stage": "policy.resolve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "timestamp": "2026-07-23T15:20:49.257668Z",
+            "offset_ms": 1.083599985577166,
+            "stage": "policy.resolve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.18500001169741154
+            }
+          },
+          {
+            "sequence": 5,
+            "timestamp": "2026-07-23T15:20:49.257668Z",
+            "offset_ms": 1.115199993364513,
+            "stage": "exceptions.apply",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "timestamp": "2026-07-23T15:20:49.258703Z",
+            "offset_ms": 2.211500017438084,
+            "stage": "exceptions.apply",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.082699978724122
+            }
+          },
+          {
+            "sequence": 7,
+            "timestamp": "2026-07-23T15:20:49.258703Z",
+            "offset_ms": 2.2359000286087394,
+            "stage": "compile.effective",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 2.755100023932755,
+            "stage": "compile.effective",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.5070000188425183
+            }
+          },
+          {
+            "sequence": 9,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 2.778800029773265,
+            "stage": "eligibility.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 3.1161000370047987,
+            "stage": "eligibility.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.3195999888703227
+            }
+          },
+          {
+            "sequence": 11,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 3.1501000048592687,
+            "stage": "allocation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 4.231200029607862,
+            "stage": "allocation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.0715000098571181
+            }
+          },
+          {
+            "sequence": 13,
+            "timestamp": "2026-07-23T15:20:49.259782Z",
+            "offset_ms": 4.254700033925474,
+            "stage": "solver.solve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1,
+              "topology": "bipartite_matching",
+              "estimated_state_count": 4
+            }
+          },
+          {
+            "sequence": 14,
+            "timestamp": "2026-07-23T15:20:49.264481Z",
+            "offset_ms": 7.460199994966388,
+            "stage": "solver.solve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 3.174200013745576
+            }
+          },
+          {
+            "sequence": 15,
+            "timestamp": "2026-07-23T15:20:49.264481Z",
+            "offset_ms": 7.5039000366814435,
+            "stage": "contributions.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 16,
+            "timestamp": "2026-07-23T15:20:49.265008Z",
+            "offset_ms": 7.7754000085406005,
+            "stage": "contributions.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.2521999995224178
+            }
+          },
+          {
+            "sequence": 17,
+            "timestamp": "2026-07-23T15:20:49.265008Z",
+            "offset_ms": 7.81550002284348,
+            "stage": "explanation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 18,
+            "timestamp": "2026-07-23T15:20:49.266045Z",
+            "offset_ms": 9.426900011021644,
+            "stage": "explanation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.5988999512046576
+            }
+          },
+          {
+            "sequence": 19,
+            "timestamp": "2026-07-23T15:20:49.266045Z",
+            "offset_ms": 9.452100028283894,
+            "stage": "certificate.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 20,
+            "timestamp": "2026-07-23T15:20:49.266045Z",
+            "offset_ms": 10.021199996117502,
+            "stage": "certificate.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.5568999913521111
+            }
+          },
+          {
+            "sequence": 21,
+            "timestamp": "2026-07-23T15:20:49.268029Z",
+            "offset_ms": 11.120099981781095,
+            "stage": "complete",
+            "event": "completed",
+            "attributes": {
+              "status": "ok"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "attributes": {
+          "case_id": "scenario:REQ-001",
+          "iteration": 5,
+          "audit_status": "satisfied"
+        },
+        "semantic_fingerprint": "sha256:e06709c1ce656d862575b69c1c7ab9bfd16d4c6b8458ab99a347ce87c732d483"
+      },
+      "tags": [
+        "scenario",
+        "REQ",
+        "builtin"
+      ],
+      "semantic_fingerprint": "sha256:bdb087aeab2b1be445fa7591a2ddcc81be151566607b96c75c7973fd2b2aa87a"
+    },
+    {
+      "case_id": "scenario:ALC-002",
+      "title": "Alternating-path greedy counterexample",
+      "backend": "exhaustive",
+      "warmup_iterations": 1,
+      "measured_iterations": 5,
+      "total": {
+        "count": 5,
+        "minimum_ms": 9.322500030975789,
+        "median_ms": 12.512499990407377,
+        "mean_ms": 12.669740011915565,
+        "p95_ms": 15.308240032754838,
+        "maximum_ms": 15.568200033158064,
+        "stdev_ms": 2.1527126381039197
+      },
+      "stages": {
+        "allocation.build": {
+          "count": 5,
+          "minimum_ms": 1.1235999991185963,
+          "median_ms": 1.2330999597907066,
+          "mean_ms": 1.5027200104668736,
+          "p95_ms": 2.120380022097379,
+          "maximum_ms": 2.2043000208213925,
+          "stdev_ms": 0.42432501800005973
+        },
+        "certificate.build": {
+          "count": 5,
+          "minimum_ms": 0.4190000472590327,
+          "median_ms": 0.75559999095276,
+          "mean_ms": 0.6790400017052889,
+          "p95_ms": 0.8207600098103285,
+          "maximum_ms": 0.8209000225178897,
+          "stdev_ms": 0.15712467856490397
+        },
+        "compile.base": {
+          "count": 5,
+          "minimum_ms": 0.457199988886714,
+          "median_ms": 0.6250999867916107,
+          "mean_ms": 0.6260799942538142,
+          "p95_ms": 0.776359997689724,
+          "maximum_ms": 0.7795999990776181,
+          "stdev_ms": 0.13083023219313983
+        },
+        "compile.effective": {
+          "count": 5,
+          "minimum_ms": 0.3719000378623605,
+          "median_ms": 0.512500002514571,
+          "mean_ms": 0.5252799834124744,
+          "p95_ms": 0.7235399563796818,
+          "maximum_ms": 0.7736999541521072,
+          "stdev_ms": 0.1354900000280682
+        },
+        "contributions.build": {
+          "count": 5,
+          "minimum_ms": 0.14540000120177865,
+          "median_ms": 0.18610002007335424,
+          "mean_ms": 0.1892399974167347,
+          "p95_ms": 0.2507199766114354,
+          "maximum_ms": 0.2636999706737697,
+          "stdev_ms": 0.042283443084664134
+        },
+        "eligibility.build": {
+          "count": 5,
+          "minimum_ms": 0.22960000205785036,
+          "median_ms": 0.4288000054657459,
+          "mean_ms": 0.36652000853791833,
+          "p95_ms": 0.46454000985249877,
+          "maximum_ms": 0.46740000834688544,
+          "stdev_ms": 0.1029826296817344
+        },
+        "exceptions.apply": {
+          "count": 5,
+          "minimum_ms": 0.6995999719947577,
+          "median_ms": 1.1003999970853329,
+          "mean_ms": 1.1388399871066213,
+          "p95_ms": 1.4763799961656332,
+          "maximum_ms": 1.4910000027157366,
+          "stdev_ms": 0.289784438467057
+        },
+        "explanation.build": {
+          "count": 5,
+          "minimum_ms": 1.2865000171586871,
+          "median_ms": 1.8153999699279666,
+          "mean_ms": 1.8941599992103875,
+          "p95_ms": 2.4833799921907485,
+          "maximum_ms": 2.5458000018261373,
+          "stdev_ms": 0.44905556319558565
+        },
+        "policy.resolve": {
+          "count": 5,
+          "minimum_ms": 0.13529998250305653,
+          "median_ms": 0.2120000426657498,
+          "mean_ms": 0.2036200137808919,
+          "p95_ms": 0.24948002537712455,
+          "maximum_ms": 0.2560000284574926,
+          "stdev_ms": 0.04005519828744558
+        },
+        "solver.solve": {
+          "count": 5,
+          "minimum_ms": 2.9035000479780138,
+          "median_ms": 3.7816999829374254,
+          "mean_ms": 3.723140002693981,
+          "p95_ms": 4.527559992857277,
+          "maximum_ms": 4.608199989888817,
+          "stdev_ms": 0.6415296240444694
+        }
+      },
+      "samples": [
+        {
+          "iteration": 1,
+          "duration_ms": 15.568200033158064,
+          "stage_duration_ms": {
+            "compile.base": 0.6250999867916107,
+            "policy.resolve": 0.1914000022225082,
+            "exceptions.apply": 0.9852999937720597,
+            "compile.effective": 0.512500002514571,
+            "eligibility.build": 0.46740000834688544,
+            "allocation.build": 1.7847000272013247,
+            "solver.solve": 4.608199989888817,
+            "contributions.build": 0.2636999706737697,
+            "explanation.build": 2.5458000018261373,
+            "certificate.build": 0.8209000225178897
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "a9b3d9d5bb8748278dda7c0dcbae2ae6",
+          "semantic_fingerprint": "sha256:fffd3ed58bfb373895c50a492ce77f6b3d2e94233abbb024080b3e90b7a87adb"
+        },
+        {
+          "iteration": 2,
+          "duration_ms": 14.268400031141937,
+          "stage_duration_ms": {
+            "compile.base": 0.7633999921381474,
+            "policy.resolve": 0.2560000284574926,
+            "exceptions.apply": 1.4910000027157366,
+            "compile.effective": 0.7736999541521072,
+            "eligibility.build": 0.4531000158749521,
+            "allocation.build": 2.2043000208213925,
+            "solver.solve": 3.7816999829374254,
+            "contributions.build": 0.18610002007335424,
+            "explanation.build": 1.2865000171586871,
+            "certificate.build": 0.75559999095276
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "a64deb26acdd4e8d874a7ee82106da10",
+          "semantic_fingerprint": "sha256:7a6c14aef4e9755b9884f80c732732427762dcf907f5f3ff3a2e02aebb49e795"
+        },
+        {
+          "iteration": 3,
+          "duration_ms": 9.322500030975789,
+          "stage_duration_ms": {
+            "compile.base": 0.457199988886714,
+            "policy.resolve": 0.13529998250305653,
+            "exceptions.apply": 0.6995999719947577,
+            "compile.effective": 0.3719000378623605,
+            "eligibility.build": 0.25370001094415784,
+            "allocation.build": 1.2330999597907066,
+            "solver.solve": 2.9035000479780138,
+            "contributions.build": 0.19880000036209822,
+            "explanation.build": 1.5894000534899533,
+            "certificate.build": 0.4190000472590327
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "cc8cbe9dfd2b4cc082bd5b5a0b39b93b",
+          "semantic_fingerprint": "sha256:fac9767dca6654f595608a6a03c8fff2d753ad46f8153261a90d6f7211b7b8fc"
+        },
+        {
+          "iteration": 4,
+          "duration_ms": 11.677099973894656,
+          "stage_duration_ms": {
+            "compile.base": 0.5051000043749809,
+            "policy.resolve": 0.2120000426657498,
+            "exceptions.apply": 1.4178999699652195,
+            "compile.effective": 0.5228999652899802,
+            "eligibility.build": 0.4288000054657459,
+            "allocation.build": 1.167900045402348,
+            "solver.solve": 3.11729998793453,
+            "contributions.build": 0.14540000120177865,
+            "explanation.build": 2.233699953649193,
+            "certificate.build": 0.5794999888166785
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "1b4c99be03e44e43a749c2d01c89a266",
+          "semantic_fingerprint": "sha256:95ea5220e9bc0f089d6a7f32797780c2a41027d637c342582bbe06193174e55e"
+        },
+        {
+          "iteration": 5,
+          "duration_ms": 12.512499990407377,
+          "stage_duration_ms": {
+            "compile.base": 0.7795999990776181,
+            "policy.resolve": 0.22340001305565238,
+            "exceptions.apply": 1.1003999970853329,
+            "compile.effective": 0.44539995724335313,
+            "eligibility.build": 0.22960000205785036,
+            "allocation.build": 1.1235999991185963,
+            "solver.solve": 4.205000004731119,
+            "contributions.build": 0.15219999477267265,
+            "explanation.build": 1.8153999699279666,
+            "certificate.build": 0.8201999589800835
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "57a4a3bcfb614e67b048480fbffd2c10",
+          "semantic_fingerprint": "sha256:9b297f962f4ccfad081f2512b56ae82e7b35b88dfbbef9eaf82ae8c37d36071d"
+        }
+      ],
+      "last_trace": {
+        "schema_version": "trace-bundle.v1",
+        "trace_id": "57a4a3bcfb614e67b048480fbffd2c10",
+        "operation": "benchmark.audit",
+        "started_at": "2026-07-23T15:20:49.342136Z",
+        "ended_at": "2026-07-23T15:20:49.354886Z",
+        "duration_ms": 12.512499990407377,
+        "status": "ok",
+        "stages": [
+          {
+            "stage": "compile.base",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.05749997217208147,
+            "duration_ms": 0.7795999990776181,
+            "attributes": {}
+          },
+          {
+            "stage": "policy.resolve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.8820999646559358,
+            "duration_ms": 0.22340001305565238,
+            "attributes": {}
+          },
+          {
+            "stage": "exceptions.apply",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.141499960795045,
+            "duration_ms": 1.1003999970853329,
+            "attributes": {}
+          },
+          {
+            "stage": "compile.effective",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.279600012116134,
+            "duration_ms": 0.44539995724335313,
+            "attributes": {}
+          },
+          {
+            "stage": "eligibility.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.7569999801926315,
+            "duration_ms": 0.22960000205785036,
+            "attributes": {}
+          },
+          {
+            "stage": "allocation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 3.0132000101730227,
+            "duration_ms": 1.1235999991185963,
+            "attributes": {}
+          },
+          {
+            "stage": "solver.solve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 4.204900003969669,
+            "duration_ms": 4.205000004731119,
+            "attributes": {
+              "topology": "bipartite_matching",
+              "estimated_state_count": 6
+            }
+          },
+          {
+            "stage": "contributions.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 8.472999965306371,
+            "duration_ms": 0.15219999477267265,
+            "attributes": {}
+          },
+          {
+            "stage": "explanation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 8.685500011779368,
+            "duration_ms": 1.8153999699279666,
+            "attributes": {}
+          },
+          {
+            "stage": "certificate.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 10.550700011663139,
+            "duration_ms": 0.8201999589800835,
+            "attributes": {}
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-07-23T15:20:49.342136Z",
+            "offset_ms": 0.0640999642200768,
+            "stage": "compile.base",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 0.8550999918952584,
+            "stage": "compile.base",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.7795999990776181
+            }
+          },
+          {
+            "sequence": 3,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 0.8855999913066626,
+            "stage": "policy.resolve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 1.1217999854125082,
+            "stage": "policy.resolve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.22340001305565238
+            }
+          },
+          {
+            "sequence": 5,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 1.1446999851614237,
+            "stage": "exceptions.apply",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 2.2591999731957912,
+            "stage": "exceptions.apply",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.1003999970853329
+            }
+          },
+          {
+            "sequence": 7,
+            "timestamp": "2026-07-23T15:20:49.343023Z",
+            "offset_ms": 2.282499975990504,
+            "stage": "compile.effective",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 2.7385999565012753,
+            "stage": "compile.effective",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.44539995724335313
+            }
+          },
+          {
+            "sequence": 9,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 2.7599000022746623,
+            "stage": "eligibility.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 2.9975000070407987,
+            "stage": "eligibility.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.22960000205785036
+            }
+          },
+          {
+            "sequence": 11,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 3.0157999717630446,
+            "stage": "allocation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 4.163099976722151,
+            "stage": "allocation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.1235999991185963
+            }
+          },
+          {
+            "sequence": 13,
+            "timestamp": "2026-07-23T15:20:49.345045Z",
+            "offset_ms": 4.212100000586361,
+            "stage": "solver.solve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1,
+              "topology": "bipartite_matching",
+              "estimated_state_count": 6
+            }
+          },
+          {
+            "sequence": 14,
+            "timestamp": "2026-07-23T15:20:49.350881Z",
+            "offset_ms": 8.438499993644655,
+            "stage": "solver.solve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 4.205000004731119
+            }
+          },
+          {
+            "sequence": 15,
+            "timestamp": "2026-07-23T15:20:49.350881Z",
+            "offset_ms": 8.476699993479997,
+            "stage": "contributions.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 16,
+            "timestamp": "2026-07-23T15:20:49.350881Z",
+            "offset_ms": 8.651599986478686,
+            "stage": "contributions.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.15219999477267265
+            }
+          },
+          {
+            "sequence": 17,
+            "timestamp": "2026-07-23T15:20:49.350881Z",
+            "offset_ms": 8.691700000781566,
+            "stage": "explanation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 18,
+            "timestamp": "2026-07-23T15:20:49.352962Z",
+            "offset_ms": 10.527000005822629,
+            "stage": "explanation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.8153999699279666
+            }
+          },
+          {
+            "sequence": 19,
+            "timestamp": "2026-07-23T15:20:49.352962Z",
+            "offset_ms": 10.554299980867654,
+            "stage": "certificate.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 20,
+            "timestamp": "2026-07-23T15:20:49.353500Z",
+            "offset_ms": 11.389399995096028,
+            "stage": "certificate.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.8201999589800835
+            }
+          },
+          {
+            "sequence": 21,
+            "timestamp": "2026-07-23T15:20:49.354886Z",
+            "offset_ms": 12.520499993115664,
+            "stage": "complete",
+            "event": "completed",
+            "attributes": {
+              "status": "ok"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "attributes": {
+          "case_id": "scenario:ALC-002",
+          "iteration": 5,
+          "audit_status": "satisfied"
+        },
+        "semantic_fingerprint": "sha256:e081da6d8b1b17cddb078a36b575598037844ba115aacdfd80b88f90183ef961"
+      },
+      "tags": [
+        "OBJ",
+        "scenario",
+        "ALC",
+        "builtin"
+      ],
+      "semantic_fingerprint": "sha256:b868a13c90856fcb4815e50f9f253f7d8845f3337a5e13ff47ce13398efcaf93"
+    },
+    {
+      "case_id": "scenario:AGG-001",
+      "title": "Total-credit threshold",
+      "backend": "exhaustive",
+      "warmup_iterations": 1,
+      "measured_iterations": 5,
+      "total": {
+        "count": 5,
+        "minimum_ms": 5.25819999165833,
+        "median_ms": 5.8166999951936305,
+        "mean_ms": 5.909419991075993,
+        "p95_ms": 6.658100010827184,
+        "maximum_ms": 6.69840001501143,
+        "stdev_ms": 0.6000647144811527
+      },
+      "stages": {
+        "allocation.build": {
+          "count": 5,
+          "minimum_ms": 0.41499995859339833,
+          "median_ms": 0.5056000081822276,
+          "mean_ms": 0.5557800061069429,
+          "p95_ms": 0.7176400278694928,
+          "maximum_ms": 0.7379000307992101,
+          "stdev_ms": 0.11594632400064112
+        },
+        "certificate.build": {
+          "count": 5,
+          "minimum_ms": 0.3353999927639961,
+          "median_ms": 0.3698999644257128,
+          "mean_ms": 0.45561998849734664,
+          "p95_ms": 0.631699978839606,
+          "maximum_ms": 0.6461999728344381,
+          "stdev_ms": 0.12854243205030896
+        },
+        "compile.base": {
+          "count": 5,
+          "minimum_ms": 0.2796999760903418,
+          "median_ms": 0.3100999747402966,
+          "mean_ms": 0.31362001318484545,
+          "p95_ms": 0.35680002765730023,
+          "maximum_ms": 0.3625000244937837,
+          "stdev_ms": 0.031559691497579506
+        },
+        "compile.effective": {
+          "count": 5,
+          "minimum_ms": 0.23149995831772685,
+          "median_ms": 0.30200002947822213,
+          "mean_ms": 0.3017399925738573,
+          "p95_ms": 0.34037999575957656,
+          "maximum_ms": 0.34249998861923814,
+          "stdev_ms": 0.038744337602615794
+        },
+        "contributions.build": {
+          "count": 5,
+          "minimum_ms": 0.19729998894035816,
+          "median_ms": 0.26000000070780516,
+          "mean_ms": 0.27228001272305846,
+          "p95_ms": 0.3685800125822425,
+          "maximum_ms": 0.38350000977516174,
+          "stdev_ms": 0.06804946534218172
+        },
+        "eligibility.build": {
+          "count": 5,
+          "minimum_ms": 0.16649998724460602,
+          "median_ms": 0.21879997802898288,
+          "mean_ms": 0.2136599854566157,
+          "p95_ms": 0.2456599846482277,
+          "maximum_ms": 0.2505999873392284,
+          "stdev_ms": 0.027626550241675544
+        },
+        "exceptions.apply": {
+          "count": 5,
+          "minimum_ms": 0.3532999544404447,
+          "median_ms": 0.4687000182457268,
+          "mean_ms": 0.46609999844804406,
+          "p95_ms": 0.6106800166890025,
+          "maximum_ms": 0.6373000214807689,
+          "stdev_ms": 0.10325936028276275
+        },
+        "explanation.build": {
+          "count": 5,
+          "minimum_ms": 0.7392999832518399,
+          "median_ms": 0.8923000423237681,
+          "mean_ms": 1.054879988078028,
+          "p95_ms": 1.546499994583428,
+          "maximum_ms": 1.6367000062018633,
+          "stdev_ms": 0.3276071601694487
+        },
+        "policy.resolve": {
+          "count": 5,
+          "minimum_ms": 0.1501999795436859,
+          "median_ms": 0.21359999664127827,
+          "mean_ms": 0.23215998662635684,
+          "p95_ms": 0.34675997449085116,
+          "maximum_ms": 0.3779999678954482,
+          "stdev_ms": 0.07702044783312163
+        },
+        "solver.solve": {
+          "count": 5,
+          "minimum_ms": 0.7813000120222569,
+          "median_ms": 1.0509999701753259,
+          "mean_ms": 1.0257799876853824,
+          "p95_ms": 1.1801199754700065,
+          "maximum_ms": 1.1962999706156552,
+          "stdev_ms": 0.14084494342208062
+        }
+      },
+      "samples": [
+        {
+          "iteration": 1,
+          "duration_ms": 5.276899959426373,
+          "stage_duration_ms": {
+            "compile.base": 0.3340000403113663,
+            "policy.resolve": 0.1501999795436859,
+            "exceptions.apply": 0.36700000055134296,
+            "compile.effective": 0.3007999621331692,
+            "eligibility.build": 0.16649998724460602,
+            "allocation.build": 0.6366000161506236,
+            "solver.solve": 1.1153999948874116,
+            "contributions.build": 0.26000000070780516,
+            "explanation.build": 0.7392999832518399,
+            "certificate.build": 0.3529000096023083
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "6516b004232640e5ab919e621f0a56ac",
+          "semantic_fingerprint": "sha256:2d72490ad13599e853fc37964f43c9fd80ef7a5276de39ab420406f20fe106ae"
+        },
+        {
+          "iteration": 2,
+          "duration_ms": 6.69840001501143,
+          "stage_duration_ms": {
+            "compile.base": 0.2818000502884388,
+            "policy.resolve": 0.221800000872463,
+            "exceptions.apply": 0.5041999975219369,
+            "compile.effective": 0.23149995831772685,
+            "eligibility.build": 0.20650000078603625,
+            "allocation.build": 0.5056000081822276,
+            "solver.solve": 0.9848999907262623,
+            "contributions.build": 0.38350000977516174,
+            "explanation.build": 1.6367000062018633,
+            "certificate.build": 0.5737000028602779
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "c6eb0cb55e664ac7bb390b78f2b8709f",
+          "semantic_fingerprint": "sha256:21ef478a85904ac9646dc786a5cdb7900ad983b1bde738a8adb86b5114a6b7c1"
+        },
+        {
+          "iteration": 3,
+          "duration_ms": 6.4968999940901995,
+          "stage_duration_ms": {
+            "compile.base": 0.3100999747402966,
+            "policy.resolve": 0.3779999678954482,
+            "exceptions.apply": 0.6373000214807689,
+            "compile.effective": 0.33190002432093024,
+            "eligibility.build": 0.2258999738842249,
+            "allocation.build": 0.4838000168092549,
+            "solver.solve": 1.1962999706156552,
+            "contributions.build": 0.30890002381056547,
+            "explanation.build": 0.8923000423237681,
+            "certificate.build": 0.6461999728344381
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "14868a48ac4942f594d7fad10cbf8b69",
+          "semantic_fingerprint": "sha256:f8ab42815d4c2ee1b42a09a8a5bdbcde8a3abbc41925eeace2a9ffc51dbe37a1"
+        },
+        {
+          "iteration": 4,
+          "duration_ms": 5.25819999165833,
+          "stage_duration_ms": {
+            "compile.base": 0.2796999760903418,
+            "policy.resolve": 0.19719998817890882,
+            "exceptions.apply": 0.4687000182457268,
+            "compile.effective": 0.30200002947822213,
+            "eligibility.build": 0.21879997802898288,
+            "allocation.build": 0.41499995859339833,
+            "solver.solve": 0.7813000120222569,
+            "contributions.build": 0.19729998894035816,
+            "explanation.build": 1.1856999481096864,
+            "certificate.build": 0.3353999927639961
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "f5d3f878a3ba45ee958b472184dc132c",
+          "semantic_fingerprint": "sha256:7487d991e2d0edeee876144b6bd40c89131ca6770eea93ac30a38af6fba53ee8"
+        },
+        {
+          "iteration": 5,
+          "duration_ms": 5.8166999951936305,
+          "stage_duration_ms": {
+            "compile.base": 0.3625000244937837,
+            "policy.resolve": 0.21359999664127827,
+            "exceptions.apply": 0.3532999544404447,
+            "compile.effective": 0.34249998861923814,
+            "eligibility.build": 0.2505999873392284,
+            "allocation.build": 0.7379000307992101,
+            "solver.solve": 1.0509999701753259,
+            "contributions.build": 0.21170004038140178,
+            "explanation.build": 0.8203999605029821,
+            "certificate.build": 0.3698999644257128
+          },
+          "audit_status": "satisfied",
+          "backend_selected": "exhaustive",
+          "trace_id": "1b7beb6311764af7b72193b9dd07bd68",
+          "semantic_fingerprint": "sha256:14ca1de74b3c828c3fadce232117d7f74b7969190e5bc02164f12db0886b43ba"
+        }
+      ],
+      "last_trace": {
+        "schema_version": "trace-bundle.v1",
+        "trace_id": "1b7beb6311764af7b72193b9dd07bd68",
+        "operation": "benchmark.audit",
+        "started_at": "2026-07-23T15:20:49.392155Z",
+        "ended_at": "2026-07-23T15:20:49.399421Z",
+        "duration_ms": 5.8166999951936305,
+        "status": "ok",
+        "stages": [
+          {
+            "stage": "compile.base",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.08359999628737569,
+            "duration_ms": 0.3625000244937837,
+            "attributes": {}
+          },
+          {
+            "stage": "policy.resolve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.506900018081069,
+            "duration_ms": 0.21359999664127827,
+            "attributes": {}
+          },
+          {
+            "stage": "exceptions.apply",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.7608000305481255,
+            "duration_ms": 0.3532999544404447,
+            "attributes": {}
+          },
+          {
+            "stage": "compile.effective",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.1579000274650753,
+            "duration_ms": 0.34249998861923814,
+            "attributes": {}
+          },
+          {
+            "stage": "eligibility.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.5525000053457916,
+            "duration_ms": 0.2505999873392284,
+            "attributes": {}
+          },
+          {
+            "stage": "allocation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.8631999846547842,
+            "duration_ms": 0.7379000307992101,
+            "attributes": {}
+          },
+          {
+            "stage": "solver.solve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.640700025949627,
+            "duration_ms": 1.0509999701753259,
+            "attributes": {
+              "topology": "direct",
+              "estimated_state_count": 1
+            }
+          },
+          {
+            "stage": "contributions.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 3.72919999063015,
+            "duration_ms": 0.21170004038140178,
+            "attributes": {}
+          },
+          {
+            "stage": "explanation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 3.9716000319458544,
+            "duration_ms": 0.8203999605029821,
+            "attributes": {}
+          },
+          {
+            "stage": "certificate.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 4.835200030356646,
+            "duration_ms": 0.3698999644257128,
+            "attributes": {}
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-07-23T15:20:49.393665Z",
+            "offset_ms": 0.0893000396899879,
+            "stage": "compile.base",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "timestamp": "2026-07-23T15:20:49.393665Z",
+            "offset_ms": 0.4697000258602202,
+            "stage": "compile.base",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.3625000244937837
+            }
+          },
+          {
+            "sequence": 3,
+            "timestamp": "2026-07-23T15:20:49.393665Z",
+            "offset_ms": 0.5104999872855842,
+            "stage": "policy.resolve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 0.741700001526624,
+            "stage": "policy.resolve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.21359999664127827
+            }
+          },
+          {
+            "sequence": 5,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 0.763899995945394,
+            "stage": "exceptions.apply",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 1.1269000242464244,
+            "stage": "exceptions.apply",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.3532999544404447
+            }
+          },
+          {
+            "sequence": 7,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 1.1657000286504626,
+            "stage": "compile.effective",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 1.5258000348694623,
+            "stage": "compile.effective",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.34249998861923814
+            }
+          },
+          {
+            "sequence": 9,
+            "timestamp": "2026-07-23T15:20:49.394271Z",
+            "offset_ms": 1.556200033519417,
+            "stage": "eligibility.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "timestamp": "2026-07-23T15:20:49.395283Z",
+            "offset_ms": 1.830900029744953,
+            "stage": "eligibility.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.2505999873392284
+            }
+          },
+          {
+            "sequence": 11,
+            "timestamp": "2026-07-23T15:20:49.395283Z",
+            "offset_ms": 1.869400031864643,
+            "stage": "allocation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "timestamp": "2026-07-23T15:20:49.395794Z",
+            "offset_ms": 2.6178000262007117,
+            "stage": "allocation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.7379000307992101
+            }
+          },
+          {
+            "sequence": 13,
+            "timestamp": "2026-07-23T15:20:49.395794Z",
+            "offset_ms": 2.6445999974384904,
+            "stage": "solver.solve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1,
+              "topology": "direct",
+              "estimated_state_count": 1
+            }
+          },
+          {
+            "sequence": 14,
+            "timestamp": "2026-07-23T15:20:49.396887Z",
+            "offset_ms": 3.707900003064424,
+            "stage": "solver.solve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.0509999701753259
+            }
+          },
+          {
+            "sequence": 15,
+            "timestamp": "2026-07-23T15:20:49.396887Z",
+            "offset_ms": 3.73220001347363,
+            "stage": "contributions.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 16,
+            "timestamp": "2026-07-23T15:20:49.397464Z",
+            "offset_ms": 3.9548000204376876,
+            "stage": "contributions.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.21170004038140178
+            }
+          },
+          {
+            "sequence": 17,
+            "timestamp": "2026-07-23T15:20:49.397464Z",
+            "offset_ms": 3.9744999958202243,
+            "stage": "explanation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 18,
+            "timestamp": "2026-07-23T15:20:49.398004Z",
+            "offset_ms": 4.812000028323382,
+            "stage": "explanation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.8203999605029821
+            }
+          },
+          {
+            "sequence": 19,
+            "timestamp": "2026-07-23T15:20:49.398004Z",
+            "offset_ms": 4.8383999965153635,
+            "stage": "certificate.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 20,
+            "timestamp": "2026-07-23T15:20:49.398004Z",
+            "offset_ms": 5.224400025326759,
+            "stage": "certificate.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.3698999644257128
+            }
+          },
+          {
+            "sequence": 21,
+            "timestamp": "2026-07-23T15:20:49.399421Z",
+            "offset_ms": 5.8259000070393085,
+            "stage": "complete",
+            "event": "completed",
+            "attributes": {
+              "status": "ok"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "attributes": {
+          "case_id": "scenario:AGG-001",
+          "iteration": 5,
+          "audit_status": "satisfied"
+        },
+        "semantic_fingerprint": "sha256:140bd5cecfe1f6a19959e47e36a8301f72e03e63b2b5cc7ea3222693eed60506"
+      },
+      "tags": [
+        "scenario",
+        "AGG",
+        "builtin"
+      ],
+      "semantic_fingerprint": "sha256:112af9fe455402ab12428f2a92eca6bf5f7a953893b47008597956ef1e7cc9fd"
+    },
+    {
+      "case_id": "scenario:UNK-001",
+      "title": "Pending candidate creates indeterminate result",
+      "backend": "exhaustive",
+      "warmup_iterations": 1,
+      "measured_iterations": 5,
+      "total": {
+        "count": 5,
+        "minimum_ms": 6.370500021148473,
+        "median_ms": 7.523300009779632,
+        "mean_ms": 7.507719995919615,
+        "p95_ms": 8.383239980321378,
+        "maximum_ms": 8.52059997851029,
+        "stdev_ms": 0.7032771880456575
+      },
+      "stages": {
+        "allocation.build": {
+          "count": 5,
+          "minimum_ms": 0.7580000092275441,
+          "median_ms": 0.9846999892033637,
+          "mean_ms": 1.0087799979373813,
+          "p95_ms": 1.2490599765442312,
+          "maximum_ms": 1.287299965042621,
+          "stdev_ms": 0.17716995664667642
+        },
+        "certificate.build": {
+          "count": 5,
+          "minimum_ms": 0.4304000176489353,
+          "median_ms": 0.6169999833218753,
+          "mean_ms": 0.6143999984487891,
+          "p95_ms": 0.8234000182710588,
+          "maximum_ms": 0.8750000270083547,
+          "stdev_ms": 0.14729095730983383
+        },
+        "compile.base": {
+          "count": 5,
+          "minimum_ms": 0.4267999902367592,
+          "median_ms": 0.493600033223629,
+          "mean_ms": 0.6380800041370094,
+          "p95_ms": 1.058739994186908,
+          "maximum_ms": 1.1703000054694712,
+          "stdev_ms": 0.2728336262518743
+        },
+        "compile.effective": {
+          "count": 5,
+          "minimum_ms": 0.34790002973750234,
+          "median_ms": 0.4990000161342323,
+          "mean_ms": 0.46882000751793385,
+          "p95_ms": 0.537179980892688,
+          "maximum_ms": 0.5392999737523496,
+          "stdev_ms": 0.07163135980845116
+        },
+        "contributions.build": {
+          "count": 5,
+          "minimum_ms": 0.06729998858645558,
+          "median_ms": 0.07349997758865356,
+          "mean_ms": 0.07931998698040843,
+          "p95_ms": 0.10401997715234756,
+          "maximum_ms": 0.1107999705709517,
+          "stdev_ms": 0.016131254042937
+        },
+        "eligibility.build": {
+          "count": 5,
+          "minimum_ms": 0.21139997988939285,
+          "median_ms": 0.24800002574920654,
+          "mean_ms": 0.24660000344738364,
+          "p95_ms": 0.28388003120198846,
+          "maximum_ms": 0.28870004462078214,
+          "stdev_ms": 0.028386986422708774
+        },
+        "exceptions.apply": {
+          "count": 5,
+          "minimum_ms": 0.6821000133641064,
+          "median_ms": 0.8240000461228192,
+          "mean_ms": 0.8128000190481544,
+          "p95_ms": 0.9189800126478076,
+          "maximum_ms": 0.9257000056095421,
+          "stdev_ms": 0.09113520376549686
+        },
+        "explanation.build": {
+          "count": 5,
+          "minimum_ms": 0.7192000048235059,
+          "median_ms": 0.935099960770458,
+          "mean_ms": 0.9071600041352212,
+          "p95_ms": 1.137920015025884,
+          "maximum_ms": 1.187400019261986,
+          "stdev_ms": 0.16682319209989263
+        },
+        "policy.resolve": {
+          "count": 5,
+          "minimum_ms": 0.14030002057552338,
+          "median_ms": 0.2128999913111329,
+          "mean_ms": 0.19154000328853726,
+          "p95_ms": 0.23274000268429518,
+          "maximum_ms": 0.23750000400468707,
+          "stdev_ms": 0.03780864856729492
+        },
+        "solver.solve": {
+          "count": 5,
+          "minimum_ms": 1.103700022213161,
+          "median_ms": 1.1959000257775187,
+          "mean_ms": 1.1947200167924166,
+          "p95_ms": 1.2854600208811462,
+          "maximum_ms": 1.2875000247731805,
+          "stdev_ms": 0.07877472752723749
+        }
+      },
+      "samples": [
+        {
+          "iteration": 1,
+          "duration_ms": 7.290399982593954,
+          "stage_duration_ms": {
+            "compile.base": 0.493600033223629,
+            "policy.resolve": 0.14030002057552338,
+            "exceptions.apply": 0.9257000056095421,
+            "compile.effective": 0.4292000085115433,
+            "eligibility.build": 0.22029998945072293,
+            "allocation.build": 1.0961000225506723,
+            "solver.solve": 1.2875000247731805,
+            "contributions.build": 0.07690000347793102,
+            "explanation.build": 0.9399999980814755,
+            "certificate.build": 0.4304000176489353
+          },
+          "audit_status": "indeterminate",
+          "backend_selected": "exhaustive",
+          "trace_id": "18b446ac845244c18668664b5df933ab",
+          "semantic_fingerprint": "sha256:4eae83a81ad5f7c0772ed463d77cd5dfd95ce9031a60c8b1f447c2f6877fe044"
+        },
+        {
+          "iteration": 2,
+          "duration_ms": 7.523300009779632,
+          "stage_duration_ms": {
+            "compile.base": 1.1703000054694712,
+            "policy.resolve": 0.2136999974027276,
+            "exceptions.apply": 0.8240000461228192,
+            "compile.effective": 0.5287000094540417,
+            "eligibility.build": 0.24800002574920654,
+            "allocation.build": 0.9178000036627054,
+            "solver.solve": 1.103700022213161,
+            "contributions.build": 0.06729998858645558,
+            "explanation.build": 0.7541000377386808,
+            "certificate.build": 0.6169999833218753
+          },
+          "audit_status": "indeterminate",
+          "backend_selected": "exhaustive",
+          "trace_id": "144472c7898748cbb3309d61eba9d00b",
+          "semantic_fingerprint": "sha256:0967ac5614358d53fbbd54fa6a138f164d0ac48badaa5f13f71acec500805bf3"
+        },
+        {
+          "iteration": 3,
+          "duration_ms": 8.52059997851029,
+          "stage_duration_ms": {
+            "compile.base": 0.4267999902367592,
+            "policy.resolve": 0.15330000314861536,
+            "exceptions.apply": 0.7400999893434346,
+            "compile.effective": 0.5392999737523496,
+            "eligibility.build": 0.26459997752681375,
+            "allocation.build": 0.9846999892033637,
+            "solver.solve": 1.1092000058852136,
+            "contributions.build": 0.1107999705709517,
+            "explanation.build": 1.187400019261986,
+            "certificate.build": 0.8750000270083547
+          },
+          "audit_status": "indeterminate",
+          "backend_selected": "exhaustive",
+          "trace_id": "37e9a0de894946c0acfd5bcdd311ed34",
+          "semantic_fingerprint": "sha256:329ca0de59e501a90a1bdfb8fa227c5772308afcd312386ed1d311ae760da024"
+        },
+        {
+          "iteration": 4,
+          "duration_ms": 7.833799987565726,
+          "stage_duration_ms": {
+            "compile.base": 0.6124999490566552,
+            "policy.resolve": 0.23750000400468707,
+            "exceptions.apply": 0.8921000408008695,
+            "compile.effective": 0.4990000161342323,
+            "eligibility.build": 0.28870004462078214,
+            "allocation.build": 1.287299965042621,
+            "solver.solve": 1.277300005313009,
+            "contributions.build": 0.07349997758865356,
+            "explanation.build": 0.935099960770458,
+            "certificate.build": 0.6169999833218753
+          },
+          "audit_status": "indeterminate",
+          "backend_selected": "exhaustive",
+          "trace_id": "ecfc1dff16984fb49956e16677bc1ae6",
+          "semantic_fingerprint": "sha256:10db286612093d4b9aedb2d30573cb36da7ed126b0cb4aa3fcff63e8db4cf7f0"
+        },
+        {
+          "iteration": 5,
+          "duration_ms": 6.370500021148473,
+          "stage_duration_ms": {
+            "compile.base": 0.48720004269853234,
+            "policy.resolve": 0.2128999913111329,
+            "exceptions.apply": 0.6821000133641064,
+            "compile.effective": 0.34790002973750234,
+            "eligibility.build": 0.21139997988939285,
+            "allocation.build": 0.7580000092275441,
+            "solver.solve": 1.1959000257775187,
+            "contributions.build": 0.06809999467805028,
+            "explanation.build": 0.7192000048235059,
+            "certificate.build": 0.532599980942905
+          },
+          "audit_status": "indeterminate",
+          "backend_selected": "exhaustive",
+          "trace_id": "7899b02abfc14961a2598beb20e008f7",
+          "semantic_fingerprint": "sha256:ec8abbc73790effe3320d63ebbcebcdb5f097d0e0d10aeade1ef99468bf5780a"
+        }
+      ],
+      "last_trace": {
+        "schema_version": "trace-bundle.v1",
+        "trace_id": "7899b02abfc14961a2598beb20e008f7",
+        "operation": "benchmark.audit",
+        "started_at": "2026-07-23T15:20:49.447852Z",
+        "ended_at": "2026-07-23T15:20:49.454669Z",
+        "duration_ms": 6.370500021148473,
+        "status": "ok",
+        "stages": [
+          {
+            "stage": "compile.base",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.037999998312443495,
+            "duration_ms": 0.48720004269853234,
+            "attributes": {}
+          },
+          {
+            "stage": "policy.resolve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.5828000139445066,
+            "duration_ms": 0.2128999913111329,
+            "attributes": {}
+          },
+          {
+            "stage": "exceptions.apply",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 0.8425000123679638,
+            "duration_ms": 0.6821000133641064,
+            "attributes": {}
+          },
+          {
+            "stage": "compile.effective",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.5755000058561563,
+            "duration_ms": 0.34790002973750234,
+            "attributes": {}
+          },
+          {
+            "stage": "eligibility.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 1.9594000186771154,
+            "duration_ms": 0.21139997988939285,
+            "attributes": {}
+          },
+          {
+            "stage": "allocation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 2.2060000337660313,
+            "duration_ms": 0.7580000092275441,
+            "attributes": {}
+          },
+          {
+            "stage": "solver.solve",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 3.000000026077032,
+            "duration_ms": 1.1959000257775187,
+            "attributes": {
+              "topology": "general",
+              "estimated_state_count": 1
+            }
+          },
+          {
+            "stage": "contributions.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 4.2372000170871615,
+            "duration_ms": 0.06809999467805028,
+            "attributes": {}
+          },
+          {
+            "stage": "explanation.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 4.329900024458766,
+            "duration_ms": 0.7192000048235059,
+            "attributes": {}
+          },
+          {
+            "stage": "certificate.build",
+            "invocation": 1,
+            "status": "ok",
+            "started_offset_ms": 5.116200016345829,
+            "duration_ms": 0.532599980942905,
+            "attributes": {}
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-07-23T15:20:49.447852Z",
+            "offset_ms": 0.04240003181621432,
+            "stage": "compile.base",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "timestamp": "2026-07-23T15:20:49.448854Z",
+            "offset_ms": 0.5473000346682966,
+            "stage": "compile.base",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.48720004269853234
+            }
+          },
+          {
+            "sequence": 3,
+            "timestamp": "2026-07-23T15:20:49.448854Z",
+            "offset_ms": 0.5863000405952334,
+            "stage": "policy.resolve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "timestamp": "2026-07-23T15:20:49.448854Z",
+            "offset_ms": 0.8167000487446785,
+            "stage": "policy.resolve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.2128999913111329
+            }
+          },
+          {
+            "sequence": 5,
+            "timestamp": "2026-07-23T15:20:49.448854Z",
+            "offset_ms": 0.8472000481560826,
+            "stage": "exceptions.apply",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 1.5450000064447522,
+            "stage": "exceptions.apply",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.6821000133641064
+            }
+          },
+          {
+            "sequence": 7,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 1.5809000469744205,
+            "stage": "compile.effective",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 1.9369000219739974,
+            "stage": "compile.effective",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.34790002973750234
+            }
+          },
+          {
+            "sequence": 9,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 1.964900002349168,
+            "stage": "eligibility.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 2.1850000484846532,
+            "stage": "eligibility.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.21139997988939285
+            }
+          },
+          {
+            "sequence": 11,
+            "timestamp": "2026-07-23T15:20:49.449858Z",
+            "offset_ms": 2.209199999924749,
+            "stage": "allocation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "timestamp": "2026-07-23T15:20:49.451034Z",
+            "offset_ms": 2.9795000446029007,
+            "stage": "allocation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.7580000092275441
+            }
+          },
+          {
+            "sequence": 13,
+            "timestamp": "2026-07-23T15:20:49.451034Z",
+            "offset_ms": 3.003799996804446,
+            "stage": "solver.solve",
+            "event": "started",
+            "attributes": {
+              "invocation": 1,
+              "topology": "general",
+              "estimated_state_count": 1
+            }
+          },
+          {
+            "sequence": 14,
+            "timestamp": "2026-07-23T15:20:49.452725Z",
+            "offset_ms": 4.21370001276955,
+            "stage": "solver.solve",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 1.1959000257775187
+            }
+          },
+          {
+            "sequence": 15,
+            "timestamp": "2026-07-23T15:20:49.452725Z",
+            "offset_ms": 4.240200039930642,
+            "stage": "contributions.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 16,
+            "timestamp": "2026-07-23T15:20:49.452725Z",
+            "offset_ms": 4.315800033509731,
+            "stage": "contributions.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.06809999467805028
+            }
+          },
+          {
+            "sequence": 17,
+            "timestamp": "2026-07-23T15:20:49.452725Z",
+            "offset_ms": 4.332500044256449,
+            "stage": "explanation.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 18,
+            "timestamp": "2026-07-23T15:20:49.453817Z",
+            "offset_ms": 5.071400024462491,
+            "stage": "explanation.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.7192000048235059
+            }
+          },
+          {
+            "sequence": 19,
+            "timestamp": "2026-07-23T15:20:49.453817Z",
+            "offset_ms": 5.123100010678172,
+            "stage": "certificate.build",
+            "event": "started",
+            "attributes": {
+              "invocation": 1
+            }
+          },
+          {
+            "sequence": 20,
+            "timestamp": "2026-07-23T15:20:49.453817Z",
+            "offset_ms": 5.686700053047389,
+            "stage": "certificate.build",
+            "event": "completed",
+            "attributes": {
+              "invocation": 1,
+              "duration_ms": 0.532599980942905
+            }
+          },
+          {
+            "sequence": 21,
+            "timestamp": "2026-07-23T15:20:49.455177Z",
+            "offset_ms": 6.376300007104874,
+            "stage": "complete",
+            "event": "completed",
+            "attributes": {
+              "status": "ok"
+            }
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "EVD-W001",
+            "severity": "warning",
+            "message": "No comparable grade was available for repeated course kernel:UNK-001:course:E1; latest attempt selected.",
+            "entity_refs": [
+              "E1"
+            ],
+            "details": {}
+          }
+        ],
+        "attributes": {
+          "case_id": "scenario:UNK-001",
+          "iteration": 5,
+          "audit_status": "indeterminate"
+        },
+        "semantic_fingerprint": "sha256:2063332942b6ce55b11abbbc4e2076bc0f1ecec0a341e346efb272f77015aa40"
+      },
+      "tags": [
+        "UNK",
+        "scenario",
+        "ELG",
+        "builtin"
+      ],
+      "semantic_fingerprint": "sha256:637e9a2cf943442344bf1957c95902c5d5361179e0d1f37023710dbf5c62415b"
+    }
+  ],
+  "metadata": {
+    "scenario_ids": [
+      "REQ-001",
+      "ALC-002",
+      "AGG-001",
+      "UNK-001"
+    ]
+  },
+  "semantic_fingerprint": "sha256:c687627b3e99f29448aff979b4b54515dd2a009ebd93ff245bb7eeeb5b89b72e"
+}

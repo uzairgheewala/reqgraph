@@ -4,8 +4,8 @@ version: '1'
 title: Pending candidate creates indeterminate result
 intent:
   families:
-  - UNK
   - ELG
+  - UNK
   behaviors_under_test:
   - UNK-001
   bug_classes: []
@@ -109,6 +109,6 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
-- UNK
-- builtin
 - ELG
+- builtin
+- UNK
