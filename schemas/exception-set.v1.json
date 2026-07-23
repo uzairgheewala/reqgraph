@@ -1,0 +1,1090 @@
+{
+  "$defs": {
+    "AttemptStatus": {
+      "enum": [
+        "completed",
+        "in_progress",
+        "failed",
+        "withdrawn",
+        "pending"
+      ],
+      "title": "AttemptStatus",
+      "type": "string"
+    },
+    "CatalogOverrideException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "catalog_override",
+          "default": "catalog_override",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "select_catalog",
+          "default": "select_catalog",
+          "title": "Operation",
+          "type": "string"
+        },
+        "catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Id"
+        },
+        "program_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program Version"
+        }
+      },
+      "required": [
+        "exception_id"
+      ],
+      "title": "CatalogOverrideException",
+      "type": "object"
+    },
+    "EffectiveInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "title": "EffectiveInterval",
+      "type": "object"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "home",
+        "transfer",
+        "test",
+        "manual"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "EvidenceReclassificationException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "evidence_reclassification",
+          "default": "evidence_reclassification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "reclassify_evidence",
+          "default": "reclassify_evidence",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttemptStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "units_earned": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Earned"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "exception_id",
+        "evidence_id"
+      ],
+      "title": "EvidenceReclassificationException",
+      "type": "object"
+    },
+    "ExclusionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "exclusion",
+          "default": "exclusion",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "exclude",
+          "default": "exclude",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "target_requirement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Requirement Id"
+        }
+      },
+      "required": [
+        "exception_id"
+      ],
+      "title": "ExclusionException",
+      "type": "object"
+    },
+    "ForcedAssignmentException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "forced_assignment",
+          "default": "forced_assignment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "force_assignment",
+          "default": "force_assignment",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "evidence_id",
+        "target_requirement_id"
+      ],
+      "title": "ForcedAssignmentException",
+      "type": "object"
+    },
+    "ProvenanceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "ProvenanceRef",
+      "type": "object"
+    },
+    "SharingPermissionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "sharing_permission",
+          "default": "sharing_permission",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "permit_sharing",
+          "default": "permit_sharing",
+          "title": "Operation",
+          "type": "string"
+        },
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "additional_shared_uses": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Additional Shared Uses",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exception_id",
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "SharingPermissionException",
+      "type": "object"
+    },
+    "SubstitutionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "substitution",
+          "default": "substitution",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "substitute",
+          "default": "substitute",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id"
+      ],
+      "title": "SubstitutionException",
+      "type": "object"
+    },
+    "ThresholdOverrideException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "threshold_override",
+          "default": "threshold_override",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "threshold_override",
+          "default": "threshold_override",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "count",
+            "credits",
+            "minimum_grade",
+            "minimum_gpa"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id",
+        "field",
+        "value"
+      ],
+      "title": "ThresholdOverrideException",
+      "type": "object"
+    },
+    "WaiverException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "waiver",
+          "default": "waiver",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "waive",
+          "default": "waive",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id"
+      ],
+      "title": "WaiverException",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "exception-set.v1",
+      "default": "exception-set.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "exception_set_id": {
+      "default": "no-exceptions",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Exception Set Id",
+      "type": "string"
+    },
+    "version": {
+      "default": "1",
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "student_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Student Id"
+    },
+    "effective_interval": {
+      "$ref": "#/$defs/EffectiveInterval",
+      "default": {
+        "valid_from": null,
+        "valid_until": null
+      }
+    },
+    "exceptions": {
+      "default": [],
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "catalog_override": "#/$defs/CatalogOverrideException",
+            "evidence_reclassification": "#/$defs/EvidenceReclassificationException",
+            "exclusion": "#/$defs/ExclusionException",
+            "forced_assignment": "#/$defs/ForcedAssignmentException",
+            "sharing_permission": "#/$defs/SharingPermissionException",
+            "substitution": "#/$defs/SubstitutionException",
+            "threshold_override": "#/$defs/ThresholdOverrideException",
+            "waiver": "#/$defs/WaiverException"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/WaiverException"
+          },
+          {
+            "$ref": "#/$defs/SubstitutionException"
+          },
+          {
+            "$ref": "#/$defs/ExclusionException"
+          },
+          {
+            "$ref": "#/$defs/ThresholdOverrideException"
+          },
+          {
+            "$ref": "#/$defs/EvidenceReclassificationException"
+          },
+          {
+            "$ref": "#/$defs/SharingPermissionException"
+          },
+          {
+            "$ref": "#/$defs/ForcedAssignmentException"
+          },
+          {
+            "$ref": "#/$defs/CatalogOverrideException"
+          }
+        ]
+      },
+      "title": "Exceptions",
+      "type": "array"
+    }
+  },
+  "title": "ExceptionSetVersion",
+  "type": "object"
+}

@@ -1,0 +1,674 @@
+{
+  "schema_version": "reqgraph-delta-manifest.v1",
+  "artifact": "reqgraph-milestone-c-delta",
+  "version": "0.3.0",
+  "milestone": "C",
+  "base_artifact": {
+    "artifact": "reqgraph-milestone-b",
+    "version": "0.2.0",
+    "zip_filename": "reqgraph-milestone-b-delta.zip",
+    "zip_sha256": "de7803d7563eec224b910f036601c1db68f00c09c9df074533ceeb8ef8730ae0",
+    "base_manifest_sha256": "f74c8eef76c3d13712d5ef254842b1c12d9b3b8c84d3e8b54406e8ba6c4e9b32",
+    "baseline_file_hash_list_sha256": "4d0778b3f9d32315f20d19ffb2804c85d5114a8fc61bcfe72f9a9d3f46411b93"
+  },
+  "application": {
+    "mode": "overlay",
+    "target": "Milestone B repository root",
+    "preserve_relative_paths": true,
+    "deleted_paths_must_be_removed_separately": false
+  },
+  "manifest_excludes_from_hash_records": [
+    "MANIFEST.json",
+    "MILESTONE_C_DELTA_MANIFEST.json"
+  ],
+  "summary": {
+    "added_files": 43,
+    "modified_files": 47,
+    "deleted_files": 0,
+    "hashed_payload_files": 88,
+    "payload_bytes_excluding_control_manifests": 1720918
+  },
+  "validation": {
+    "core_and_configured_tests": "58 passed, 4 dependency-gated skips",
+    "matching_exhaustive_conformance": "1,346 comparisons passed",
+    "public_json_schemas": 27,
+    "python_compileall": "passed",
+    "milestone_a_validator": "passed",
+    "milestone_b_validator": "passed",
+    "milestone_c_validator": "passed",
+    "cli_audit_and_replay": "passed",
+    "typescript_transpilation": "13/13 source files passed",
+    "strict_typescript_typecheck": "passed with temporary external dependency declarations",
+    "wheel": "reqgraph-0.3.0-py3-none-any.whl built successfully",
+    "dependency_gated": [
+      "Django API runtime suite skipped because Django was unavailable from the environment package registry",
+      "Three OR-Tools CP-SAT runtime tests skipped because OR-Tools was unavailable from the environment package registry",
+      "Full Vite production build not run because frontend dependencies were unavailable; TypeScript syntax and strict contract checks passed"
+    ]
+  },
+  "added_paths": [
+    "MILESTONE_C_DELTA_MANIFEST.json",
+    "apps/studio/src/components/CertificatePanel.tsx",
+    "apps/studio/src/components/ContributionPanel.tsx",
+    "apps/studio/src/components/ExplanationPanel.tsx",
+    "apps/studio/src/components/OverlayPanel.tsx",
+    "docs/MILESTONE_C.md",
+    "docs/adr/ADR-011.md",
+    "docs/adr/ADR-012.md",
+    "docs/adr/ADR-013.md",
+    "docs/adr/ADR-014.md",
+    "examples/realistic/historical-program-2025.yaml",
+    "examples/realistic/historical-program-2026.yaml",
+    "examples/realistic/multiscope-evidence.yaml",
+    "examples/realistic/multiscope-exceptions.yaml",
+    "examples/realistic/multiscope-policies.yaml",
+    "examples/realistic/multiscope-program.yaml",
+    "examples/realistic/temporal-context.yaml",
+    "packages/reqgraph-core/src/reqgraph/aggregates.py",
+    "packages/reqgraph-core/src/reqgraph/audit.py",
+    "packages/reqgraph-core/src/reqgraph/certificates.py",
+    "packages/reqgraph-core/src/reqgraph/contributions.py",
+    "packages/reqgraph-core/src/reqgraph/exceptions.py",
+    "packages/reqgraph-core/src/reqgraph/explanations.py",
+    "packages/reqgraph-core/src/reqgraph/policies.py",
+    "packages/reqgraph-core/src/reqgraph/temporal.py",
+    "packages/reqgraph-core/tests/test_overlap_and_exceptions.py",
+    "packages/reqgraph-core/tests/test_policies_and_aggregates.py",
+    "packages/reqgraph-core/tests/test_temporal_certificates_and_explanations.py",
+    "schemas/academic-policy-set.v1.json",
+    "schemas/audit-certificate.v1.json",
+    "schemas/audit-replay-result.v1.json",
+    "schemas/audit-result.v1.json",
+    "schemas/certificate-comparison.v1.json",
+    "schemas/contribution-ledger.v1.json",
+    "schemas/exception-overlay.v1.json",
+    "schemas/exception-set.v1.json",
+    "schemas/explanation-graph.v1.json",
+    "schemas/explanation-projection.v1.json",
+    "schemas/objective-profile.v1.json",
+    "schemas/policy-resolution.v1.json",
+    "schemas/policy-stack.v1.json",
+    "schemas/temporal-context.v1.json",
+    "tooling/validate_milestone_c.py"
+  ],
+  "modified_paths": [
+    ".github/workflows/ci.yml",
+    "IMPLEMENTATION_REPORT.md",
+    "MANIFEST.json",
+    "Makefile",
+    "README.md",
+    "apps/server/api/urls.py",
+    "apps/server/api/views.py",
+    "apps/server/tests/test_api.py",
+    "apps/studio/package.json",
+    "apps/studio/src/App.tsx",
+    "apps/studio/src/api.ts",
+    "apps/studio/src/components/SolverPanel.tsx",
+    "apps/studio/src/fixtures.ts",
+    "apps/studio/src/graph.ts",
+    "apps/studio/src/styles.css",
+    "apps/studio/src/types.ts",
+    "packages/reqgraph-core/src/reqgraph/__init__.py",
+    "packages/reqgraph-core/src/reqgraph/allocation.py",
+    "packages/reqgraph-core/src/reqgraph/cli.py",
+    "packages/reqgraph-core/src/reqgraph/compiler.py",
+    "packages/reqgraph-core/src/reqgraph/eligibility.py",
+    "packages/reqgraph-core/src/reqgraph/evaluation.py",
+    "packages/reqgraph-core/src/reqgraph/evidence.py",
+    "packages/reqgraph-core/src/reqgraph/normalization.py",
+    "packages/reqgraph-core/src/reqgraph/outcomes.py",
+    "packages/reqgraph-core/src/reqgraph/requirements.py",
+    "packages/reqgraph-core/src/reqgraph/schemas.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/cp_sat.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/exhaustive.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/greedy.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/service.py",
+    "packages/reqgraph-core/src/reqgraph/version.py",
+    "pyproject.toml",
+    "schemas/allocation-problem.v1.json",
+    "schemas/allocation-run.v1.json",
+    "schemas/allocation-solution.v1.json",
+    "schemas/compilation-artifact.v1.json",
+    "schemas/eligibility-graph.v1.json",
+    "schemas/evaluation-result.v1.json",
+    "schemas/evidence-snapshot.v1.json",
+    "schemas/program-solve-result.v1.json",
+    "schemas/program-solver-comparison.v1.json",
+    "schemas/requirement-program.v1.json",
+    "schemas/solution-set.v1.json",
+    "schemas/solution-validation.v1.json",
+    "schemas/solver-comparison.v1.json",
+    "tooling/validate_milestone_b.py"
+  ],
+  "deleted_paths": [],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "modified",
+      "bytes": 1226,
+      "sha256": "7183e27f9d0374aea12464f361c00e58b3016c0a07e535620d81c3569f973dad"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "change": "modified",
+      "bytes": 6440,
+      "sha256": "6c87655e2b2d73aff8f5eecf4b298b283ff006ca4d936303b9119b6770a118fc"
+    },
+    {
+      "path": "Makefile",
+      "change": "modified",
+      "bytes": 595,
+      "sha256": "832f8cceed17152389ff8b9003ae50def23f2a83d8922889e8596bb9508aa59d"
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "bytes": 6225,
+      "sha256": "b0fb38a2d47c203c0f947af6bc17773b59619d28fc0d6890b00d78140ecfad72"
+    },
+    {
+      "path": "apps/server/api/urls.py",
+      "change": "modified",
+      "bytes": 952,
+      "sha256": "21ea8fec85c7b4e0143e453bed0e2882cbbb96ecf49019686e69fab2f79d904d"
+    },
+    {
+      "path": "apps/server/api/views.py",
+      "change": "modified",
+      "bytes": 16425,
+      "sha256": "b88df5b2426a4ec14cc373b5d4d473cd9f147c7edda62995f1a13025331f787c"
+    },
+    {
+      "path": "apps/server/tests/test_api.py",
+      "change": "modified",
+      "bytes": 7850,
+      "sha256": "4d30dda763209e1d690d97b70d1ee698a47936c69f54a654418c88f8f1daa2fb"
+    },
+    {
+      "path": "apps/studio/package.json",
+      "change": "modified",
+      "bytes": 573,
+      "sha256": "57e95cb50d49edd50eaedf13ea24f521e6f6f145925f60484f87c4015b8eff99"
+    },
+    {
+      "path": "apps/studio/src/App.tsx",
+      "change": "modified",
+      "bytes": 15799,
+      "sha256": "e28a52712b8ca8fb51036be9012db59371061b70a67b4f590959e6e308bde7f5"
+    },
+    {
+      "path": "apps/studio/src/api.ts",
+      "change": "modified",
+      "bytes": 2187,
+      "sha256": "f9423b21cd161b73545085d4aca6dcb597ce5d1886b08d014b1c6a15bc4750b9"
+    },
+    {
+      "path": "apps/studio/src/components/CertificatePanel.tsx",
+      "change": "added",
+      "bytes": 1761,
+      "sha256": "a34aeade9ae541bf5d6ecafaafe2be61366cb889089f3a44712e72f89b863ae8"
+    },
+    {
+      "path": "apps/studio/src/components/ContributionPanel.tsx",
+      "change": "added",
+      "bytes": 1989,
+      "sha256": "04159c258a3b9656b2e7254f30e377825479afe92635041e86aec6f23bd13dc6"
+    },
+    {
+      "path": "apps/studio/src/components/ExplanationPanel.tsx",
+      "change": "added",
+      "bytes": 2183,
+      "sha256": "d96fe68b50723c56ba1e0e1f3dd6d53486ca06a2251efdc25ed1ef1601e690fc"
+    },
+    {
+      "path": "apps/studio/src/components/OverlayPanel.tsx",
+      "change": "added",
+      "bytes": 582,
+      "sha256": "921de5fce76ddbfb1ac564173c88e3468c22628129d53b8a5af00e3e3b5ac34f"
+    },
+    {
+      "path": "apps/studio/src/components/SolverPanel.tsx",
+      "change": "modified",
+      "bytes": 2018,
+      "sha256": "0e32f0566f82645221f5b4f6be96e6a6d7cb094556b6f4fb2cd5c87e2d91ed42"
+    },
+    {
+      "path": "apps/studio/src/fixtures.ts",
+      "change": "modified",
+      "bytes": 2548,
+      "sha256": "50fd2b92219700acd2e169996f5775bc9bd6c4d8252a427e335b105364e5e2a3"
+    },
+    {
+      "path": "apps/studio/src/graph.ts",
+      "change": "modified",
+      "bytes": 2884,
+      "sha256": "9e2c55fa29106b352a7436dd3c639e787e6dd78f4cf1a6402039a8d78efb17bc"
+    },
+    {
+      "path": "apps/studio/src/styles.css",
+      "change": "modified",
+      "bytes": 9267,
+      "sha256": "401a531c2fd10abeea59757074e057a40e38dc05997da0fd6e3d4f209f1406ad"
+    },
+    {
+      "path": "apps/studio/src/types.ts",
+      "change": "modified",
+      "bytes": 8786,
+      "sha256": "b00f805622f6a14101c0b3fc77be273314e1a7350da5879c486f4822155f5fd5"
+    },
+    {
+      "path": "docs/MILESTONE_C.md",
+      "change": "added",
+      "bytes": 6653,
+      "sha256": "af6c582fadb90a67859c751eadc25e4e0097401735d6d2f8c10af8c424a6712d"
+    },
+    {
+      "path": "docs/adr/ADR-011.md",
+      "change": "added",
+      "bytes": 769,
+      "sha256": "8eef4a76e8245f790ef09ee7c78f0d840d6cd6f040aea3221b9c010be16a1dc9"
+    },
+    {
+      "path": "docs/adr/ADR-012.md",
+      "change": "added",
+      "bytes": 721,
+      "sha256": "de7a0fa6e00c99fb17233383e05902fb28169bda7702da0d4774d7e50d04ffbb"
+    },
+    {
+      "path": "docs/adr/ADR-013.md",
+      "change": "added",
+      "bytes": 590,
+      "sha256": "e40b8da43a5a84716d232e71c500c22a5cacce030e111456eff4655f2f39d6de"
+    },
+    {
+      "path": "docs/adr/ADR-014.md",
+      "change": "added",
+      "bytes": 687,
+      "sha256": "c7b2accb4af7c430b39c0c7198221571eab2d578e1408cfe93b098819d4ce8d3"
+    },
+    {
+      "path": "examples/realistic/historical-program-2025.yaml",
+      "change": "added",
+      "bytes": 355,
+      "sha256": "eeb7ae62ce6d7e23341a5c249348a7462f30c8c0560aa08e9381db9200dc5079"
+    },
+    {
+      "path": "examples/realistic/historical-program-2026.yaml",
+      "change": "added",
+      "bytes": 352,
+      "sha256": "a56d01b5d72803d44bf0002c940eb7ae1266f81aea2530bd3ff45b2653d954b3"
+    },
+    {
+      "path": "examples/realistic/multiscope-evidence.yaml",
+      "change": "added",
+      "bytes": 510,
+      "sha256": "15fb5f6c398a1543e9a70e43d4e692aa9572a4c70daa930feb7441af4e75963d"
+    },
+    {
+      "path": "examples/realistic/multiscope-exceptions.yaml",
+      "change": "added",
+      "bytes": 352,
+      "sha256": "33dba36e22f4bae33eafb9336569c9eaca9f539e7f9948863e1aaa8bf67c24db"
+    },
+    {
+      "path": "examples/realistic/multiscope-policies.yaml",
+      "change": "added",
+      "bytes": 303,
+      "sha256": "387d27bc8f734dd9bd8087eb397f4ccede3a221830761324512ef2047675f902"
+    },
+    {
+      "path": "examples/realistic/multiscope-program.yaml",
+      "change": "added",
+      "bytes": 1437,
+      "sha256": "95b9328c9a28d736ca907190a7e8303bf30e2129abff7707c54bd0b127103eba"
+    },
+    {
+      "path": "examples/realistic/temporal-context.yaml",
+      "change": "added",
+      "bytes": 123,
+      "sha256": "ce8506f953efa9642409d2486837b6d7d0858941ecb20b8a8c2ba7d0edfb1ed8"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/__init__.py",
+      "change": "modified",
+      "bytes": 1253,
+      "sha256": "178d0eea10546949e2c76aa53007e0a0f1cac6f6e7dc4187d014fc4b77428843"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/aggregates.py",
+      "change": "added",
+      "bytes": 9080,
+      "sha256": "b4b2aed694873d2e9db1c1cfcd22c58df47ccdd567a1fa6b92caaa6dc5bc895a"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/allocation.py",
+      "change": "modified",
+      "bytes": 32729,
+      "sha256": "42fc5fd6b379522dbc676c8f8d4cd80e2228cf1db3d4e3678037098d1a7e5d80"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/audit.py",
+      "change": "added",
+      "bytes": 12258,
+      "sha256": "31e6d65d39c05f17893a8e59e9e74b5f945bbd593577b3b74db4f781aa824b00"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/certificates.py",
+      "change": "added",
+      "bytes": 6655,
+      "sha256": "7d92ed4bf506d0c991839f98b6cba65d42025cbbf4da67420fd8e2199bf7e481"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/cli.py",
+      "change": "modified",
+      "bytes": 6433,
+      "sha256": "0e9702028958a55689d2a5f57dcd7a71e70490c9cca6dbb46c3ab892be742bbc"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/compiler.py",
+      "change": "modified",
+      "bytes": 13498,
+      "sha256": "e814b2addf4bbf50eaf31ee1b5390e0a3e5c92c911c826807f040b91ef359809"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/contributions.py",
+      "change": "added",
+      "bytes": 3467,
+      "sha256": "4531dc70f50c0c10dd0fbec9d0025d8bf34ef0b258e8ed196060221a4f82e936"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/eligibility.py",
+      "change": "modified",
+      "bytes": 21253,
+      "sha256": "ea5c81baac571e434fa82914b803706ee77f07b389cab182634075c096c69dd3"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/evaluation.py",
+      "change": "modified",
+      "bytes": 8545,
+      "sha256": "0917b238b0e2674db0b45bc11a457b30e28af8d821124ab67c05b732e2f1092a"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/evidence.py",
+      "change": "modified",
+      "bytes": 2522,
+      "sha256": "d3b0433ecbffdae3fff52b4294b3fc240265bdaeedd12dab1e458fa1a5da7114"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/exceptions.py",
+      "change": "added",
+      "bytes": 17499,
+      "sha256": "947db35eeadda03c015a9d1c1f75328924f2edbfda29f41f8eb4acd47c061aba"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/explanations.py",
+      "change": "added",
+      "bytes": 13774,
+      "sha256": "1cf32fb3d994a276c79bd57ec3a4e62c3f3636dc5f4f69c16d60c62d6e251d92"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/normalization.py",
+      "change": "modified",
+      "bytes": 3081,
+      "sha256": "8357e4840ad3ae3f52659e6a7c550c995fe07625949a83da2f360cdaa9e1f200"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/outcomes.py",
+      "change": "modified",
+      "bytes": 16968,
+      "sha256": "6a647d33bb480e9619728b66a877cabeeccc3abc7809d465938aa44413426633"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/policies.py",
+      "change": "added",
+      "bytes": 8343,
+      "sha256": "482dcdec0fd72481e7eabecfe99fbdbed4b4f806cba4da6f7ceaa92d5115e30f"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/requirements.py",
+      "change": "modified",
+      "bytes": 5704,
+      "sha256": "8cad7ecedc3e551c58ceb8c87dac345400430b165bfca02fe513ff21dc6969d1"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/schemas.py",
+      "change": "modified",
+      "bytes": 2650,
+      "sha256": "827702a0ea75ac253b60ebacad1f88aa14fcbb7ca40e017104234b9b55757394"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/cp_sat.py",
+      "change": "modified",
+      "bytes": 25617,
+      "sha256": "4b187bd09853acd3ab361da9d9962f651976b4d54802be5e9c04d6c68e4814e5"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/exhaustive.py",
+      "change": "modified",
+      "bytes": 8721,
+      "sha256": "499174dc3ced9438b37d4febc7e45e063ab8b38979aaeceb8fa37a27b4825f81"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/greedy.py",
+      "change": "modified",
+      "bytes": 7618,
+      "sha256": "b778366d0add093dd86b3bca4437c730b1792a3cf89e4ab11a393166e14f30e3"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/service.py",
+      "change": "modified",
+      "bytes": 17903,
+      "sha256": "97c706537dc5eea8c1d8fea69a1571e9735b15525dddc613fd225a3394eb9e04"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/temporal.py",
+      "change": "added",
+      "bytes": 5816,
+      "sha256": "0a893173b4363ddbe8be79faf5796174e1898dac8317eea7c0af5fd86207212a"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/version.py",
+      "change": "modified",
+      "bytes": 56,
+      "sha256": "700e897e7bc2802b97c9824d9160dcc3bcd71b74876b22c56f79ac9a4e61c044"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_overlap_and_exceptions.py",
+      "change": "added",
+      "bytes": 17620,
+      "sha256": "b5dd2b18f0ebda8917b2a3e4d112f1e5d36e594810dca6ec9c124cf82c61b13d"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_policies_and_aggregates.py",
+      "change": "added",
+      "bytes": 7718,
+      "sha256": "aaf7b5025d2a0ea411398c20ad2e97e16e59f472e81a57f956dd416864811e14"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_temporal_certificates_and_explanations.py",
+      "change": "added",
+      "bytes": 6782,
+      "sha256": "180c0b49987f9405e952f7afb391109b5fc5d42f805fe9bd885e809486c476cc"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "bytes": 1235,
+      "sha256": "6a1549a5d8154d435e97740063604da3952694221972dcf60245d34ea757f525"
+    },
+    {
+      "path": "schemas/academic-policy-set.v1.json",
+      "change": "added",
+      "bytes": 8696,
+      "sha256": "93812aaeb8ea3c9e079825154b44cd90ba0959bf77b6a4091f976f5afad52f18"
+    },
+    {
+      "path": "schemas/allocation-problem.v1.json",
+      "change": "modified",
+      "bytes": 77347,
+      "sha256": "5f6fc65b289ddc1fe7fb3a5b2be0831f8a861fae5b6aad1f1ea7dd90c6fc87e2"
+    },
+    {
+      "path": "schemas/allocation-run.v1.json",
+      "change": "modified",
+      "bytes": 92740,
+      "sha256": "8d068d9571662567191c731758b9dfd72f12fface0d6711c089e26da69601686"
+    },
+    {
+      "path": "schemas/allocation-solution.v1.json",
+      "change": "modified",
+      "bytes": 9000,
+      "sha256": "7404e74cb8afe6f52e017e80a0b4a2d4ca8b891329b6b9e0a9d6a7ac2dbbd1fa"
+    },
+    {
+      "path": "schemas/audit-certificate.v1.json",
+      "change": "added",
+      "bytes": 13162,
+      "sha256": "e82f871177426715c9d9e197b54cf52a3373284d54ab5a4d7a763d58719dee1c"
+    },
+    {
+      "path": "schemas/audit-replay-result.v1.json",
+      "change": "added",
+      "bytes": 152374,
+      "sha256": "ff3e1d299357015c697b42dd999511cc46397579dc5ebfbdb076c07a4ba4e898"
+    },
+    {
+      "path": "schemas/audit-result.v1.json",
+      "change": "added",
+      "bytes": 149012,
+      "sha256": "2503feb01d5dfde79fa63ed886855b5a7807565aea50ce4c87b315298f164811"
+    },
+    {
+      "path": "schemas/certificate-comparison.v1.json",
+      "change": "added",
+      "bytes": 1759,
+      "sha256": "4e3715ed92d9c175466911a009d084fc71b8504cc6d51bbfe770010d35e9e010"
+    },
+    {
+      "path": "schemas/compilation-artifact.v1.json",
+      "change": "modified",
+      "bytes": 53473,
+      "sha256": "04a8c31ac073b49f2ca7acb7e46b9038e922057263de60a4680d033eb0f8dabd"
+    },
+    {
+      "path": "schemas/contribution-ledger.v1.json",
+      "change": "added",
+      "bytes": 7152,
+      "sha256": "57d8668aad90515d8e7c2ed037721e37f9b5760e7055b4411a9db6ca4db97608"
+    },
+    {
+      "path": "schemas/eligibility-graph.v1.json",
+      "change": "modified",
+      "bytes": 68674,
+      "sha256": "739b3d46999f67baf87ae3543e4806c82e156e666af3e4ba065d44fc0224d930"
+    },
+    {
+      "path": "schemas/evaluation-result.v1.json",
+      "change": "modified",
+      "bytes": 113861,
+      "sha256": "bdca3784a9a2f0efecec513e97b91e9a1910c08aa52876aad4880f3b60a46b1c"
+    },
+    {
+      "path": "schemas/evidence-snapshot.v1.json",
+      "change": "modified",
+      "bytes": 5252,
+      "sha256": "cce9968dd42290052976e0095c60e3fceccd417a3a355aec44a75013b9bf4ba6"
+    },
+    {
+      "path": "schemas/exception-overlay.v1.json",
+      "change": "added",
+      "bytes": 85369,
+      "sha256": "d102b8165f5d5a25293c623adbde181c8a2ddf9a6d294ac0c1b027970ee4a3bc"
+    },
+    {
+      "path": "schemas/exception-set.v1.json",
+      "change": "added",
+      "bytes": 26025,
+      "sha256": "2b230bc580434689de61c3564ba933dd89bf90fb66f65aa04f698e3d5ee6b3d9"
+    },
+    {
+      "path": "schemas/explanation-graph.v1.json",
+      "change": "added",
+      "bytes": 3506,
+      "sha256": "7c18023ed7bcfcc4549b4cd3b6760d925d886086444b48531e9ed33e99f527eb"
+    },
+    {
+      "path": "schemas/explanation-projection.v1.json",
+      "change": "added",
+      "bytes": 1649,
+      "sha256": "4986775504bde902ed3cf15e7e49d59cf24edbb39c7900495f68b42b4044b62b"
+    },
+    {
+      "path": "schemas/objective-profile.v1.json",
+      "change": "added",
+      "bytes": 1127,
+      "sha256": "95228b0d494f8c08c9e9d3b575a89cdda161644bcc90e0365026979d038979a0"
+    },
+    {
+      "path": "schemas/policy-resolution.v1.json",
+      "change": "added",
+      "bytes": 14573,
+      "sha256": "f7cbb78e2a57d6db286cc45c92b3a0bf4dad0c876f84638ef2838559903dd16e"
+    },
+    {
+      "path": "schemas/policy-stack.v1.json",
+      "change": "added",
+      "bytes": 9934,
+      "sha256": "53dddb6270af27e0d1acbb9b2049007e07f719a78dd5b0e738c61f526bc71167"
+    },
+    {
+      "path": "schemas/program-solve-result.v1.json",
+      "change": "modified",
+      "bytes": 130631,
+      "sha256": "129103e075a156dc893f271c86771bdb08535bdbd208d4d590a76275235372f2"
+    },
+    {
+      "path": "schemas/program-solver-comparison.v1.json",
+      "change": "modified",
+      "bytes": 132428,
+      "sha256": "6b7a4cfb39ca52bdb7a79dfb8ef1d9be04137bc9bb1d95f1178c9e5da94db000"
+    },
+    {
+      "path": "schemas/requirement-program.v1.json",
+      "change": "modified",
+      "bytes": 48248,
+      "sha256": "9bc924ea45a5cf35872ec0710b1790856dd3035286737c25a464b4c4824aa493"
+    },
+    {
+      "path": "schemas/solution-set.v1.json",
+      "change": "modified",
+      "bytes": 15419,
+      "sha256": "51809b7c0d44abc19ed7fc4476ee3366218f20f685ffcad6d3edc4a28deeb682"
+    },
+    {
+      "path": "schemas/solution-validation.v1.json",
+      "change": "modified",
+      "bytes": 8753,
+      "sha256": "992c5762ff8c71827accbc52a196cb93d0821fc612a89db8f90932a351dfa497"
+    },
+    {
+      "path": "schemas/solver-comparison.v1.json",
+      "change": "modified",
+      "bytes": 94616,
+      "sha256": "8dd6296cb048c8bf33586f324e3aa40c153d0af91d97990d08aa0e046335bf98"
+    },
+    {
+      "path": "schemas/temporal-context.v1.json",
+      "change": "added",
+      "bytes": 1135,
+      "sha256": "dd65c9dddab6c1a6538abebc1d9a5ee3d1b6a477d635dfbb8c48d400ab4123d1"
+    },
+    {
+      "path": "tooling/validate_milestone_b.py",
+      "change": "modified",
+      "bytes": 3329,
+      "sha256": "4f9ea80933a627ee70630f8d76e2ed5603f58a961b17783391b428dcfc36e27c"
+    },
+    {
+      "path": "tooling/validate_milestone_c.py",
+      "change": "added",
+      "bytes": 3734,
+      "sha256": "7414d68092bb21c99086ba895d33bd17905eefb667175079eec2f60182655732"
+    }
+  ]
+}

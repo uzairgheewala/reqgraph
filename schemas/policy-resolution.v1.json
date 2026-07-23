@@ -1,0 +1,614 @@
+{
+  "$defs": {
+    "AcademicPolicySet": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "academic-policy-set.v1",
+          "default": "academic-policy-set.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "default": "default-academic-policy",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "repeat_rule": {
+          "$ref": "#/$defs/RepeatRule",
+          "default": "highest_grade"
+        },
+        "allow_in_progress_provisional": {
+          "default": true,
+          "title": "Allow In Progress Provisional",
+          "type": "boolean"
+        },
+        "enforce_default_minimum_grade": {
+          "default": false,
+          "title": "Enforce Default Minimum Grade",
+          "type": "boolean"
+        },
+        "grade_policy": {
+          "$ref": "#/$defs/GradePolicy",
+          "default": {
+            "policy_id": "default-us-letter-grades.v1",
+            "points": {
+              "A": 4.0,
+              "A+": 4.0,
+              "A-": 3.7,
+              "B": 3.0,
+              "B+": 3.3,
+              "B-": 2.7,
+              "C": 2.0,
+              "C+": 2.3,
+              "C-": 1.7,
+              "D": 1.0,
+              "F": 0.0,
+              "NP": 0.0,
+              "P": 2.0
+            },
+            "default_minimum_grade": "D",
+            "unknown_grade_is_indeterminate": true
+          }
+        },
+        "overlap_rules": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/OverlapRule"
+          },
+          "title": "Overlap Rules",
+          "type": "array"
+        },
+        "transfer_credit_limits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransferCreditLimit"
+          },
+          "title": "Transfer Credit Limits",
+          "type": "array"
+        },
+        "source_layer_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Source Layer Ids",
+          "type": "array"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "title": "AcademicPolicySet",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "EffectiveInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "title": "EffectiveInterval",
+      "type": "object"
+    },
+    "GradePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "default": "default-us-letter-grades.v1",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "points": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Points",
+          "type": "object"
+        },
+        "default_minimum_grade": {
+          "default": "D",
+          "title": "Default Minimum Grade",
+          "type": "string"
+        },
+        "unknown_grade_is_indeterminate": {
+          "default": true,
+          "title": "Unknown Grade Is Indeterminate",
+          "type": "boolean"
+        }
+      },
+      "title": "GradePolicy",
+      "type": "object"
+    },
+    "OverlapMode": {
+      "enum": [
+        "prohibited",
+        "bounded",
+        "allowed",
+        "discouraged"
+      ],
+      "title": "OverlapMode",
+      "type": "string"
+    },
+    "OverlapRule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/OverlapMode",
+          "default": "prohibited"
+        },
+        "max_shared": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Max Shared",
+          "type": "integer"
+        },
+        "penalty_per_shared": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Penalty Per Shared",
+          "type": "integer"
+        },
+        "symmetric": {
+          "default": true,
+          "title": "Symmetric",
+          "type": "boolean"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "OverlapRule",
+      "type": "object"
+    },
+    "ProvenanceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "ProvenanceRef",
+      "type": "object"
+    },
+    "RepeatRule": {
+      "enum": [
+        "highest_grade",
+        "latest",
+        "all_attempts"
+      ],
+      "title": "RepeatRule",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "TemporalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "temporal-context.v1",
+          "default": "temporal-context.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "requested_catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Catalog Id"
+        },
+        "requested_program_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Program Version"
+        },
+        "replay_certificate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replay Certificate Id"
+        }
+      },
+      "title": "TemporalContext",
+      "type": "object"
+    },
+    "TransferCreditLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "max_credits": {
+          "minimum": 0,
+          "title": "Max Credits",
+          "type": "number"
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Id"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "source_origins": {
+          "default": [
+            "test",
+            "transfer"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Origins",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "max_credits"
+      ],
+      "title": "TransferCreditLimit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "policy-resolution.v1",
+      "default": "policy-resolution.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/TemporalContext"
+    },
+    "effective_policy": {
+      "$ref": "#/$defs/AcademicPolicySet"
+    },
+    "active_layer_ids": {
+      "items": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+        "type": "string"
+      },
+      "title": "Active Layer Ids",
+      "type": "array"
+    },
+    "ignored_layer_ids": {
+      "items": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+        "type": "string"
+      },
+      "title": "Ignored Layer Ids",
+      "type": "array"
+    },
+    "field_sources": {
+      "additionalProperties": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+        "type": "string"
+      },
+      "title": "Field Sources",
+      "type": "object"
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "context",
+    "effective_policy",
+    "active_layer_ids",
+    "ignored_layer_ids",
+    "field_sources",
+    "semantic_fingerprint"
+  ],
+  "title": "PolicyResolution",
+  "type": "object"
+}

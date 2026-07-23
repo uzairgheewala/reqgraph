@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Literal
 
 from pydantic import Field
 
 from reqgraph.common import FrozenModel, ProvenanceRef, SemanticId, VersionId
-from reqgraph.grades import GradePolicy
+from reqgraph.policies import AcademicPolicySet, RepeatRule
 
 
 class AttemptStatus(StrEnum):
@@ -16,6 +16,13 @@ class AttemptStatus(StrEnum):
     FAILED = "failed"
     WITHDRAWN = "withdrawn"
     PENDING = "pending"
+
+
+class EvidenceOrigin(StrEnum):
+    HOME = "home"
+    TRANSFER = "transfer"
+    TEST = "test"
+    MANUAL = "manual"
 
 
 class CourseAttempt(FrozenModel):
@@ -28,7 +35,9 @@ class CourseAttempt(FrozenModel):
     units_earned: float | None = Field(default=None, ge=0)
     term: str | None = None
     completed_on: date | None = None
+    observed_at: datetime | None = None
     source_system: str = "manual"
+    origin: EvidenceOrigin = EvidenceOrigin.HOME
     residency: str | None = None
     provenance: tuple[ProvenanceRef, ...] = ()
 
@@ -41,34 +50,27 @@ class EvidenceSnapshot(FrozenModel):
     snapshot_id: SemanticId
     version: VersionId
     student_id: SemanticId
+    observed_at: datetime | None = None
     items: tuple[EvidenceItem, ...]
 
 
-class RepeatRule(StrEnum):
-    HIGHEST_GRADE = "highest_grade"
-    LATEST = "latest"
-    ALL_ATTEMPTS = "all_attempts"
-
-
-class EvidencePolicySet(FrozenModel):
-    schema_version: Literal["evidence-policy-set.v1"] = "evidence-policy-set.v1"
-    policy_id: SemanticId = "default-evidence-policy"
-    version: VersionId = "1"
-    repeat_rule: RepeatRule = RepeatRule.HIGHEST_GRADE
-    allow_in_progress_provisional: bool = True
-    grade_policy: GradePolicy = GradePolicy()
+# Backward-compatible name retained for Milestone A/B integrations.
+EvidencePolicySet = AcademicPolicySet
 
 
 class CanonicalEvidence(FrozenModel):
     canonical_id: SemanticId
     course_id: SemanticId
+    course_version: VersionId | None = None
     selected_attempt_ids: tuple[SemanticId, ...]
     shadowed_attempt_ids: tuple[SemanticId, ...] = ()
     status: AttemptStatus
     grade: str | None = None
     units_earned: float | None = None
     residency: str | None = None
+    origin: EvidenceOrigin = EvidenceOrigin.HOME
     source_systems: frozenset[str] = frozenset()
+    provenance: tuple[ProvenanceRef, ...] = ()
 
 
 class EvidenceNormalizationResult(FrozenModel):
@@ -77,3 +79,17 @@ class EvidenceNormalizationResult(FrozenModel):
 
 
 from reqgraph.common import Diagnostic  # noqa: E402
+
+
+__all__ = [
+    "AcademicPolicySet",
+    "AttemptStatus",
+    "CanonicalEvidence",
+    "CourseAttempt",
+    "EvidenceItem",
+    "EvidenceNormalizationResult",
+    "EvidenceOrigin",
+    "EvidencePolicySet",
+    "EvidenceSnapshot",
+    "RepeatRule",
+]

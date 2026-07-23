@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "ExplanationAudience": {
+      "enum": [
+        "student",
+        "advisor",
+        "administrator",
+        "developer"
+      ],
+      "title": "ExplanationAudience",
+      "type": "string"
+    },
+    "ExplanationSection": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "messages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Messages",
+          "type": "array"
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading",
+        "messages",
+        "fact_ids"
+      ],
+      "title": "ExplanationSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "explanation-projection.v1",
+      "default": "explanation-projection.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "audience": {
+      "$ref": "#/$defs/ExplanationAudience"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/ExplanationSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "source_graph_fingerprint": {
+      "title": "Source Graph Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audience",
+    "summary",
+    "sections",
+    "source_graph_fingerprint"
+  ],
+  "title": "ExplanationProjection",
+  "type": "object"
+}

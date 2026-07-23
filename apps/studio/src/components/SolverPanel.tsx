@@ -8,6 +8,8 @@ function objectiveTuple(run: AllocationRun) {
     value.progress_score,
     value.completed_satisfied_nodes,
     value.provisional_satisfied_nodes,
+    value.exception_restraint,
+    value.overlap_restraint,
     value.scarcity_preservation,
     value.assignment_efficiency
   ].join(' · ')
@@ -40,7 +42,7 @@ export function SolverPanel({ runs, selected, onSelect }: {
           <div><dt>Valid</dt><dd>{run.validation?.valid === undefined ? '—' : run.validation.valid ? 'yes' : 'no'}</dd></div>
           <div><dt>Assignments</dt><dd>{solution?.assignments.length ?? 0}</dd></div>
         </dl>
-        <p className="objective-line" title="root · progress · completed · provisional · scarcity · efficiency">
+        <p className="objective-line" title="root · progress · completed · provisional · exception · overlap · scarcity · efficiency">
           {objectiveTuple(run)}
         </p>
       </button>

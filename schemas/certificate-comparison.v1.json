@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "CertificateDivergence": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "left": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left"
+        },
+        "right": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Right"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "CertificateDivergence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "certificate-comparison.v1",
+      "default": "certificate-comparison.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "equivalent": {
+      "title": "Equivalent",
+      "type": "boolean"
+    },
+    "divergences": {
+      "items": {
+        "$ref": "#/$defs/CertificateDivergence"
+      },
+      "title": "Divergences",
+      "type": "array"
+    },
+    "left_certificate_id": {
+      "title": "Left Certificate Id",
+      "type": "string"
+    },
+    "right_certificate_id": {
+      "title": "Right Certificate Id",
+      "type": "string"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equivalent",
+    "divergences",
+    "left_certificate_id",
+    "right_certificate_id",
+    "semantic_fingerprint"
+  ],
+  "title": "CertificateComparison",
+  "type": "object"
+}

@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "DecisionFact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ExplanationCategory"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "subject_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Subject Refs",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "rule_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Refs",
+          "type": "array"
+        },
+        "exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Refs",
+          "type": "array"
+        },
+        "parent_fact_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Parent Fact Ids",
+          "type": "array"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "fact_id",
+        "code",
+        "category",
+        "message"
+      ],
+      "title": "DecisionFact",
+      "type": "object"
+    },
+    "ExplanationCategory": {
+      "enum": [
+        "outcome",
+        "eligibility",
+        "allocation",
+        "policy",
+        "exception",
+        "overlap",
+        "uncertainty",
+        "objective"
+      ],
+      "title": "ExplanationCategory",
+      "type": "string"
+    },
+    "ProvenanceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "ProvenanceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "explanation-graph.v1",
+      "default": "explanation-graph.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "root_fact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Root Fact Ids",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/DecisionFact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "root_fact_ids",
+    "facts",
+    "semantic_fingerprint"
+  ],
+  "title": "ExplanationGraph",
+  "type": "object"
+}

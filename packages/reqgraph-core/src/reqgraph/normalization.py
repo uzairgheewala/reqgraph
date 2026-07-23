@@ -61,13 +61,16 @@ def normalize_evidence(
                 CanonicalEvidence(
                     canonical_id=f"canonical:{course_id}{suffix}",
                     course_id=course_id,
+                    course_version=attempt.course_version,
                     selected_attempt_ids=(attempt.evidence_id,),
                     shadowed_attempt_ids=shadowed,
                     status=attempt.status,
                     grade=attempt.grade,
                     units_earned=attempt.units_earned,
                     residency=attempt.residency,
+                    origin=attempt.origin,
                     source_systems=frozenset({attempt.source_system}),
+                    provenance=attempt.provenance,
                 )
             )
 

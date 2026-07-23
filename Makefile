@@ -1,4 +1,4 @@
-.PHONY: install test lint server studio-build schemas demo validate-b
+.PHONY: install test lint server studio-build schemas demo validate-b validate-c
 
 install:
 	python -m pip install -e '.[dev,server,solver]'
@@ -23,3 +23,6 @@ demo:
 
 validate-b:
 	python tooling/validate_milestone_b.py
+
+validate-c:
+	python tooling/validate_milestone_c.py

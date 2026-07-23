@@ -1,0 +1,59 @@
+schema_version: requirement-program.v1
+program_id: demo:major-minor-audit
+version: "2026"
+title: Multidimensional Major and Minor Audit
+catalog_id: catalog:2026
+effective_interval:
+  valid_from: 2026-01-01
+  valid_until: 2026-12-31
+courses:
+  - course_id: DEMO:CSE:151B
+    version: "2026"
+    title: Deep Learning
+    subject: CSE
+    number: 151B
+    units: 4
+    level: 151
+    tags: [upper_division, ml]
+  - course_id: DEMO:MATH:180
+    version: "2026"
+    title: Applied Probability
+    subject: MATH
+    number: "180"
+    units: 4
+    level: 180
+    tags: [upper_division, quantitative]
+root:
+  kind: all_of
+  node_id: degree-root
+  label: Degree requirements
+  children:
+    - kind: exact_course
+      node_id: major-core
+      label: Machine-learning core
+      scope_id: major
+      course_id: DEMO:CSE:151B
+      constraints:
+        minimum_grade: C-
+    - kind: course_selector
+      node_id: minor-elective
+      label: Minor upper-division elective
+      scope_id: minor
+      required_tags: [ml]
+    - kind: credit_minimum
+      node_id: degree-credits
+      label: Degree credits
+      scope_id: degree
+      credits: 8
+    - kind: gpa_minimum
+      node_id: major-gpa
+      label: Major GPA
+      scope_id: major
+      minimum_gpa: 3.0
+      minimum_graded_credits: 8
+    - kind: distinct_count
+      node_id: subject-breadth
+      label: Subject breadth
+      scope_id: degree
+      count: 2
+      distinct_by: subject

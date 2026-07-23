@@ -10,6 +10,8 @@ from pydantic import Field
 from reqgraph.canonical import semantic_fingerprint
 from reqgraph.common import Diagnostic, FrozenModel, Severity
 from reqgraph.eligibility import EligibilityGraph, EligibilityState
+from reqgraph.exceptions import ExceptionOverlayArtifact, SharingPermissionException
+from reqgraph.policies import OverlapMode, OverlapRule
 from reqgraph.outcomes import (
     OutcomeStatus,
     RequirementOutcome,
@@ -21,6 +23,8 @@ from reqgraph.requirements import (
     AllOfNode,
     CourseCountNode,
     CreditMinimumNode,
+    DistinctCountNode,
+    GpaMinimumNode,
     RequirementNode,
     RequirementProgramVersion,
 )
@@ -52,9 +56,21 @@ class SolveStatus(StrEnum):
 class LeafDemand(FrozenModel):
     requirement_id: str
     demand: int = Field(ge=0)
-    distinct_by: Literal["course", "attempt"] = "attempt"
+    distinct_by: Literal["course", "attempt", "subject"] = "attempt"
+    scope_id: str = "program"
+    consumption_dimension: str = "exclusive_slot"
+    waived: bool = False
     candidate_evidence_ids: tuple[str, ...] = ()
     unknown_evidence_ids: tuple[str, ...] = ()
+
+
+class OverlapObservation(FrozenModel):
+    rule_id: str
+    shared_evidence_ids: tuple[str, ...]
+    count: int = Field(ge=0)
+    limit: int | None = Field(default=None, ge=0)
+    violated: bool = False
+    discouraged_penalty: int = Field(default=0, ge=0)
 
 
 class AllocationComponent(FrozenModel):
@@ -72,6 +88,9 @@ class AllocationProblem(FrozenModel):
     exclusive_requirement_ids: tuple[str, ...]
     evidence_flexibility: dict[str, int]
     components: tuple[AllocationComponent, ...]
+    overlap_rules: tuple[OverlapRule, ...] = ()
+    sharing_permissions: tuple[SharingPermissionException, ...] = ()
+    forced_assignments: tuple["Assignment", ...] = ()
     topology: AllocationTopology
     estimated_state_count: int = Field(ge=1)
     semantic_fingerprint: str
@@ -92,11 +111,16 @@ class Assignment(FrozenModel):
         return self.evidence_id, self.requirement_id
 
 
+AllocationProblem.model_rebuild()
+
+
 class ObjectiveProfile(FrozenModel):
     schema_version: Literal["objective-profile.v1"] = "objective-profile.v1"
     profile_id: str = "default-allocation"
     version: str = "1"
     prefer_completed: bool = True
+    minimize_exception_use: bool = True
+    minimize_discouraged_overlap: bool = True
     preserve_flexible_evidence: bool = True
     minimize_assignments: bool = True
 
@@ -106,6 +130,8 @@ class ObjectiveVector(FrozenModel):
     progress_score: int
     completed_satisfied_nodes: int
     provisional_satisfied_nodes: int
+    exception_restraint: int
+    overlap_restraint: int
     scarcity_preservation: int
     assignment_efficiency: int
 
@@ -115,6 +141,8 @@ class ObjectiveVector(FrozenModel):
             self.progress_score,
             self.completed_satisfied_nodes,
             self.provisional_satisfied_nodes,
+            self.exception_restraint,
+            self.overlap_restraint,
             self.scarcity_preservation,
             self.assignment_efficiency,
         )
@@ -216,10 +244,13 @@ def _walk(node: RequirementNode):
 
 
 def _exclusive_leaf(node: RequirementNode) -> bool:
-    return getattr(node, "children", None) is None and not isinstance(node, CreditMinimumNode)
+    return (
+        getattr(node, "children", None) is None
+        and not isinstance(node, (CreditMinimumNode, GpaMinimumNode, DistinctCountNode))
+    )
 
 
-def _demand(node: RequirementNode) -> tuple[int, Literal["course", "attempt"]]:
+def _demand(node: RequirementNode) -> tuple[int, Literal["course", "attempt", "subject"]]:
     if isinstance(node, CourseCountNode):
         return node.count, node.distinct_by
     return 1, "attempt"
@@ -281,9 +312,17 @@ def _build_components(
     return tuple(components)
 
 
+def _canonical_evidence_id(graph: EligibilityGraph, raw_evidence_id: str) -> str | None:
+    for item in graph.evidence:
+        if raw_evidence_id == item.canonical_id or raw_evidence_id in item.selected_attempt_ids:
+            return item.canonical_id
+    return None
+
+
 def build_allocation_problem(
     program: RequirementProgramVersion,
     graph: EligibilityGraph,
+    exception_overlay: ExceptionOverlayArtifact | None = None,
 ) -> AllocationProblem:
     nodes = list(_walk(program.root))
     exclusive_nodes = [node for node in nodes if _exclusive_leaf(node)]
@@ -295,9 +334,11 @@ def build_allocation_problem(
     candidate_pairs: list[tuple[str, str]] = []
     flexibility: dict[str, int] = defaultdict(int)
     estimated_states = 1
+    waived_ids = set(graph.waived_requirement_ids)
 
     for node in exclusive_nodes:
         demand, distinct_by = _demand(node)
+        waived = node.node_id in waived_ids
         eligible = sorted(
             edge.evidence_id
             for edge in edges_by_requirement[node.node_id]
@@ -308,14 +349,18 @@ def build_allocation_problem(
             for edge in edges_by_requirement[node.node_id]
             if edge.state == EligibilityState.UNKNOWN
         )
-        if demand == 0:
+        if demand == 0 or waived:
             eligible = []
             unknown = []
+            demand = 0
         demands.append(
             LeafDemand(
                 requirement_id=node.node_id,
                 demand=demand,
                 distinct_by=distinct_by,
+                scope_id=node.scope_id,
+                consumption_dimension=node.consumption_dimension,
+                waived=waived,
                 candidate_evidence_ids=tuple(eligible),
                 unknown_evidence_ids=tuple(unknown),
             )
@@ -327,26 +372,65 @@ def build_allocation_problem(
     candidate_requirements_by_evidence: dict[str, set[str]] = defaultdict(set)
     for evidence_id, requirement_id in candidate_pairs:
         candidate_requirements_by_evidence[evidence_id].add(requirement_id)
+    demand_by_id = {item.requirement_id: item for item in demands}
     for evidence_id in sorted(candidate_requirements_by_evidence):
-        estimated_states *= len(candidate_requirements_by_evidence[evidence_id]) + 1
+        grouped_resources: dict[tuple[str, str], int] = defaultdict(int)
+        for requirement_id in candidate_requirements_by_evidence[evidence_id]:
+            demand = demand_by_id[requirement_id]
+            grouped_resources[(demand.scope_id, demand.consumption_dimension)] += 1
+        evidence_states = 1
+        for candidate_count in grouped_resources.values():
+            # Capacity is one inside each scope/dimension, so each resource group
+            # contributes "unassigned or one of N requirements" choices.
+            evidence_states *= candidate_count + 1
+        estimated_states *= evidence_states
         if estimated_states > 10**18:
             estimated_states = 10**18
             break
 
     components = _build_components(tuple(demands), tuple(candidate_pairs))
     evidence_by_id = {item.canonical_id: item for item in graph.evidence}
+    overlap_rules = tuple(
+        rule
+        for rule in graph.effective_policy.overlap_rules
+        if rule.effective_interval.contains(graph.temporal_context.as_of)
+    )
+    sharing_permissions = (
+        exception_overlay.sharing_permissions if exception_overlay is not None else ()
+    )
+    forced_assignments: list[Assignment] = []
+    if exception_overlay is not None:
+        for forced in exception_overlay.forced_assignments:
+            canonical_id = _canonical_evidence_id(graph, forced.evidence_id)
+            if canonical_id is not None:
+                forced_assignments.append(
+                    Assignment(
+                        evidence_id=canonical_id,
+                        requirement_id=forced.target_requirement_id,
+                    )
+                )
+
+    active_demands = [item for item in demands if item.demand > 0]
+    scope_dimensions = {
+        (item.scope_id, item.consumption_dimension) for item in active_demands
+    }
     matching_compatible = (
-        bool(demands)
+        bool(active_demands)
         and _all_of_only(program.root)
-        and all(demand.demand == 1 for demand in demands)
-        and all(not demand.unknown_evidence_ids for demand in demands)
+        and all(demand.demand == 1 for demand in active_demands)
+        and all(not demand.unknown_evidence_ids for demand in active_demands)
+        and len(scope_dimensions) == 1
+        and not overlap_rules
+        and not sharing_permissions
+        and not forced_assignments
+        and not any(edge.exception_refs for edge in graph.edges)
         and all(
             evidence_by_id[evidence_id].status.value == "completed"
-            for demand in demands
+            for demand in active_demands
             for evidence_id in demand.candidate_evidence_ids
         )
     )
-    if not demands:
+    if not active_demands:
         topology = AllocationTopology.DIRECT
     elif matching_compatible:
         topology = AllocationTopology.BIPARTITE_MATCHING
@@ -358,6 +442,9 @@ def build_allocation_problem(
         "eligibility_graph": graph,
         "leaf_demands": demands,
         "components": components,
+        "overlap_rules": overlap_rules,
+        "sharing_permissions": sharing_permissions,
+        "forced_assignments": forced_assignments,
         "topology": topology,
     }
     return AllocationProblem(
@@ -367,10 +454,152 @@ def build_allocation_problem(
         exclusive_requirement_ids=tuple(sorted(node.node_id for node in exclusive_nodes)),
         evidence_flexibility=dict(sorted(flexibility.items())),
         components=components,
+        overlap_rules=overlap_rules,
+        sharing_permissions=sharing_permissions,
+        forced_assignments=tuple(
+            sorted(forced_assignments, key=lambda item: (item.requirement_id, item.evidence_id))
+        ),
         topology=topology,
         estimated_state_count=max(1, estimated_states),
         semantic_fingerprint=semantic_fingerprint(payload),
     )
+
+
+def assignment_resource_key(problem: AllocationProblem, assignment: Assignment) -> tuple[str, str, str]:
+    demand = problem.demand_map()[assignment.requirement_id]
+    return assignment.evidence_id, demand.scope_id, demand.consumption_dimension
+
+
+def _permission_matches(
+    permission: SharingPermissionException,
+    evidence_id: str,
+    problem: AllocationProblem,
+    left_scope: str,
+    right_scope: str,
+) -> bool:
+    item = problem.evidence_map().get(evidence_id)
+    if item is None:
+        return False
+    permission_pair = tuple(sorted((permission.left_scope_id, permission.right_scope_id)))
+    requested_pair = tuple(sorted((left_scope, right_scope)))
+    if permission_pair != requested_pair:
+        return False
+    return (
+        permission.evidence_id in {evidence_id, *item.selected_attempt_ids}
+        if permission.evidence_id is not None
+        else permission.course_id == item.course_id
+        if permission.course_id is not None
+        else True
+    )
+
+
+def overlap_observations(
+    problem: AllocationProblem,
+    assignments: Iterable[Assignment],
+) -> tuple[OverlapObservation, ...]:
+    assignment_tuple = tuple(assignments)
+    demand_map = problem.demand_map()
+    by_scope: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for assignment in assignment_tuple:
+        demand = demand_map.get(assignment.requirement_id)
+        if demand is None:
+            continue
+        by_scope[(demand.scope_id, demand.consumption_dimension)].add(assignment.evidence_id)
+
+    observations: list[OverlapObservation] = []
+    for rule in problem.overlap_rules:
+        left = by_scope[(rule.left_scope_id, rule.consumption_dimension)]
+        right = by_scope[(rule.right_scope_id, rule.consumption_dimension)]
+        shared = sorted(left & right)
+        exempt_capacity = sum(
+            permission.additional_shared_uses
+            for permission in problem.sharing_permissions
+            for evidence_id in shared
+            if _permission_matches(
+                permission,
+                evidence_id,
+                problem,
+                rule.left_scope_id,
+                rule.right_scope_id,
+            )
+        )
+        if rule.mode == OverlapMode.ALLOWED:
+            limit = None
+            violated = False
+            penalty = 0
+        elif rule.mode == OverlapMode.DISCOURAGED:
+            limit = None
+            violated = False
+            penalty = len(shared) * rule.penalty_per_shared
+        else:
+            base_limit = 0 if rule.mode == OverlapMode.PROHIBITED else rule.max_shared
+            limit = base_limit + exempt_capacity
+            violated = len(shared) > limit
+            penalty = 0
+        observations.append(
+            OverlapObservation(
+                rule_id=rule.rule_id,
+                shared_evidence_ids=tuple(shared),
+                count=len(shared),
+                limit=limit,
+                violated=violated,
+                discouraged_penalty=penalty,
+            )
+        )
+    return tuple(observations)
+
+
+def assignments_satisfy_hard_constraints(
+    problem: AllocationProblem,
+    assignments: Iterable[Assignment],
+) -> bool:
+    assignment_tuple = tuple(assignments)
+    demand_map = problem.demand_map()
+    evidence_map = problem.evidence_map()
+    eligible_pairs = {
+        (edge.evidence_id, edge.requirement_id)
+        for edge in problem.eligibility_graph.edges
+        if edge.state == EligibilityState.ELIGIBLE
+    }
+    resource_keys: set[tuple[str, str, str]] = set()
+    requirement_use: dict[str, list[str]] = defaultdict(list)
+    for assignment in assignment_tuple:
+        if assignment.key not in eligible_pairs:
+            return False
+        demand = demand_map.get(assignment.requirement_id)
+        if demand is None:
+            return False
+        resource_key = assignment_resource_key(problem, assignment)
+        if resource_key in resource_keys:
+            return False
+        resource_keys.add(resource_key)
+        requirement_use[assignment.requirement_id].append(assignment.evidence_id)
+    for requirement_id, evidence_ids in requirement_use.items():
+        demand = demand_map[requirement_id]
+        if len(evidence_ids) > demand.demand:
+            return False
+        if demand.distinct_by in {"course", "subject"}:
+            values = []
+            for evidence_id in evidence_ids:
+                item = evidence_map[evidence_id]
+                values.append(
+                    item.course_id
+                    if demand.distinct_by == "course"
+                    else _subject_for(problem, item.course_id)
+                )
+            if len(values) != len(set(values)):
+                return False
+    assignment_set = {item.key for item in assignment_tuple}
+    if not {item.key for item in problem.forced_assignments}.issubset(assignment_set):
+        return False
+    return not any(item.violated for item in overlap_observations(problem, assignment_tuple))
+
+
+def _subject_for(problem: AllocationProblem, course_id: str) -> str:
+    course = problem.program.course_map().get(course_id)
+    if course is not None and course.subject:
+        return course.subject
+    return course_id.split(":")[-2] if ":" in course_id else course_id
 
 
 def assignment_keys(assignments: Iterable[Assignment]) -> frozenset[tuple[str, str]]:
@@ -401,16 +630,41 @@ def objective_vector(
         item.status == OutcomeStatus.PROVISIONALLY_SATISFIED for item in all_outcomes
     )
     indeterminate = sum(item.status == OutcomeStatus.INDETERMINATE for item in all_outcomes)
-    progress = completed * 4 + provisional * 3 + indeterminate
+    progress = sum(
+        (
+            4 if item.status == OutcomeStatus.SATISFIED
+            else 3 if item.status == OutcomeStatus.PROVISIONALLY_SATISFIED
+            else 1 if item.status == OutcomeStatus.INDETERMINATE
+            else 0
+        )
+        * max(1, _node_weight(problem.program.root, item.requirement_id))
+        for item in all_outcomes
+    )
     flexibility_cost = sum(
         max(0, problem.evidence_flexibility.get(item.evidence_id, 1) - 1)
         for item in assignment_tuple
+    )
+    selected_pairs = {item.key for item in assignment_tuple}
+    exception_refs = {
+        ref
+        for edge in problem.eligibility_graph.edges
+        if (edge.evidence_id, edge.requirement_id) in selected_pairs
+        for ref in edge.exception_refs
+    }
+    exception_refs.update(
+        ref for item in all_outcomes for ref in item.applied_exception_refs
+    )
+    overlap_penalty = sum(
+        item.discouraged_penalty
+        for item in overlap_observations(problem, assignment_tuple)
     )
     return ObjectiveVector(
         root_status_rank=status_rank(outcome.status),
         progress_score=progress,
         completed_satisfied_nodes=completed if profile.prefer_completed else 0,
         provisional_satisfied_nodes=provisional,
+        exception_restraint=(-len(exception_refs) if profile.minimize_exception_use else 0),
+        overlap_restraint=(-overlap_penalty if profile.minimize_discouraged_overlap else 0),
         scarcity_preservation=(
             -flexibility_cost if profile.preserve_flexible_evidence else 0
         ),
@@ -418,6 +672,13 @@ def objective_vector(
             -len(assignment_tuple) if profile.minimize_assignments else 0
         ),
     )
+
+
+def _node_weight(root: RequirementNode, requirement_id: str) -> int:
+    for node in _walk(root):
+        if node.node_id == requirement_id:
+            return node.priority_weight
+    return 1
 
 
 def make_solution(
@@ -495,7 +756,7 @@ def validate_solution(
         for edge in problem.eligibility_graph.edges
         if edge.state == EligibilityState.ELIGIBLE
     }
-    evidence_use: dict[str, list[str]] = defaultdict(list)
+    resource_use: dict[tuple[str, str, str], list[str]] = defaultdict(list)
     requirement_use: dict[str, list[str]] = defaultdict(list)
 
     for assignment in solution.assignments:
@@ -518,6 +779,7 @@ def validate_solution(
                     entity_refs=(assignment.requirement_id,),
                 )
             )
+            continue
         if pair not in eligible_pairs:
             diagnostics.append(
                 Diagnostic(
@@ -527,17 +789,23 @@ def validate_solution(
                     entity_refs=(assignment.evidence_id, assignment.requirement_id),
                 )
             )
-        evidence_use[assignment.evidence_id].append(assignment.requirement_id)
+        resource_use[assignment_resource_key(problem, assignment)].append(
+            assignment.requirement_id
+        )
         requirement_use[assignment.requirement_id].append(assignment.evidence_id)
 
-    for evidence_id, requirement_ids in sorted(evidence_use.items()):
+    for resource_key, requirement_ids in sorted(resource_use.items()):
         if len(requirement_ids) > 1:
+            evidence_id, scope_id, dimension = resource_key
             diagnostics.append(
                 Diagnostic(
                     code="SOL-E004",
                     severity=Severity.ERROR,
-                    message="Evidence exceeds exclusive allocation capacity one.",
-                    entity_refs=(evidence_id, *sorted(requirement_ids)),
+                    message=(
+                        "Evidence exceeds capacity one within the same scope and "
+                        "consumption dimension."
+                    ),
+                    entity_refs=(evidence_id, scope_id, dimension, *sorted(requirement_ids)),
                 )
             )
 
@@ -557,17 +825,59 @@ def validate_solution(
                     entity_refs=(requirement_id, *sorted(evidence_ids)),
                 )
             )
-        if demand.distinct_by == "course":
-            course_ids = [evidence_map[item].course_id for item in evidence_ids if item in evidence_map]
-            if len(course_ids) != len(set(course_ids)):
+        if demand.distinct_by in {"course", "subject"}:
+            values = []
+            for evidence_id in evidence_ids:
+                if evidence_id not in evidence_map:
+                    continue
+                course_id = evidence_map[evidence_id].course_id
+                values.append(
+                    course_id
+                    if demand.distinct_by == "course"
+                    else _subject_for(problem, course_id)
+                )
+            if len(values) != len(set(values)):
                 diagnostics.append(
                     Diagnostic(
                         code="SOL-E006",
                         severity=Severity.ERROR,
-                        message="Requirement assigns repeated attempts of the same course despite course distinctness.",
+                        message=(
+                            "Requirement assigns duplicate values despite its distinctness "
+                            "contract."
+                        ),
                         entity_refs=(requirement_id, *sorted(evidence_ids)),
+                        details={"distinct_by": demand.distinct_by},
                     )
                 )
+
+    assignment_set = {item.key for item in solution.assignments}
+    missing_forced = sorted(
+        item.key for item in problem.forced_assignments if item.key not in assignment_set
+    )
+    if missing_forced:
+        diagnostics.append(
+            Diagnostic(
+                code="SOL-E009",
+                severity=Severity.ERROR,
+                message="Solution omits one or more forced assignments.",
+                details={"missing_forced_assignments": missing_forced},
+            )
+        )
+
+    for observation in overlap_observations(problem, solution.assignments):
+        if observation.violated:
+            diagnostics.append(
+                Diagnostic(
+                    code="SOL-E010",
+                    severity=Severity.ERROR,
+                    message="Solution violates a cross-scope overlap rule.",
+                    entity_refs=(observation.rule_id, *observation.shared_evidence_ids),
+                    details={
+                        "count": observation.count,
+                        "limit": observation.limit,
+                    },
+                )
+            )
 
     recomputed_outcome = evaluate_requirement_outcome(
         problem.program.root,
@@ -603,3 +913,4 @@ def validate_solution(
         recomputed_outcome=recomputed_outcome,
         recomputed_objective=recomputed_objective,
     )
+

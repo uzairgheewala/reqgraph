@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "objective-profile.v1",
+      "default": "objective-profile.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "profile_id": {
+      "default": "default-allocation",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "version": {
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "prefer_completed": {
+      "default": true,
+      "title": "Prefer Completed",
+      "type": "boolean"
+    },
+    "minimize_exception_use": {
+      "default": true,
+      "title": "Minimize Exception Use",
+      "type": "boolean"
+    },
+    "minimize_discouraged_overlap": {
+      "default": true,
+      "title": "Minimize Discouraged Overlap",
+      "type": "boolean"
+    },
+    "preserve_flexible_evidence": {
+      "default": true,
+      "title": "Preserve Flexible Evidence",
+      "type": "boolean"
+    },
+    "minimize_assignments": {
+      "default": true,
+      "title": "Minimize Assignments",
+      "type": "boolean"
+    }
+  },
+  "title": "ObjectiveProfile",
+  "type": "object"
+}

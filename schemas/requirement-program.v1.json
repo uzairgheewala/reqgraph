@@ -33,6 +33,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -62,8 +82,10 @@
                 "course_group": "#/$defs/CourseGroupNode",
                 "course_selector": "#/$defs/CourseSelectorNode",
                 "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
                 "exact_course": "#/$defs/ExactCourseNode",
-                "exactly": "#/$defs/ExactlyNode"
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
               },
               "propertyName": "kind"
             },
@@ -97,6 +119,12 @@
               },
               {
                 "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
               }
             ]
           },
@@ -144,6 +172,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -173,8 +221,10 @@
                 "course_group": "#/$defs/CourseGroupNode",
                 "course_selector": "#/$defs/CourseSelectorNode",
                 "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
                 "exact_course": "#/$defs/ExactCourseNode",
-                "exactly": "#/$defs/ExactlyNode"
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
               },
               "propertyName": "kind"
             },
@@ -208,6 +258,12 @@
               },
               {
                 "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
               }
             ]
           },
@@ -255,6 +311,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -289,8 +365,10 @@
                 "course_group": "#/$defs/CourseGroupNode",
                 "course_selector": "#/$defs/CourseSelectorNode",
                 "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
                 "exact_course": "#/$defs/ExactCourseNode",
-                "exactly": "#/$defs/ExactlyNode"
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
               },
               "propertyName": "kind"
             },
@@ -324,6 +402,12 @@
               },
               {
                 "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
               }
             ]
           },
@@ -372,6 +456,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -406,8 +510,10 @@
                 "course_group": "#/$defs/CourseGroupNode",
                 "course_selector": "#/$defs/CourseSelectorNode",
                 "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
                 "exact_course": "#/$defs/ExactCourseNode",
-                "exactly": "#/$defs/ExactlyNode"
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
               },
               "propertyName": "kind"
             },
@@ -441,6 +547,12 @@
               },
               {
                 "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
               }
             ]
           },
@@ -488,6 +600,26 @@
           ],
           "default": null,
           "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
         },
         "source": {
           "anyOf": [
@@ -537,7 +669,8 @@
           "default": "course",
           "enum": [
             "course",
-            "attempt"
+            "attempt",
+            "subject"
           ],
           "title": "Distinct By",
           "type": "string"
@@ -623,6 +756,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -651,7 +804,8 @@
           "default": {
             "minimum_grade": null,
             "minimum_units": null,
-            "allowed_residencies": []
+            "allowed_residencies": [],
+            "allowed_origins": []
           }
         }
       },
@@ -694,6 +848,26 @@
           ],
           "default": null,
           "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
         },
         "source": {
           "anyOf": [
@@ -759,7 +933,8 @@
           "default": {
             "minimum_grade": null,
             "minimum_units": null,
-            "allowed_residencies": []
+            "allowed_residencies": [],
+            "allowed_origins": []
           }
         }
       },
@@ -795,6 +970,30 @@
           ],
           "default": null,
           "title": "Title"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
         },
         "units": {
           "default": 0,
@@ -834,6 +1033,13 @@
           ],
           "default": null,
           "title": "Residency"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
         }
       },
       "required": [
@@ -874,6 +1080,26 @@
           ],
           "default": null,
           "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "credit_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
         },
         "source": {
           "anyOf": [
@@ -926,6 +1152,13 @@
           ],
           "default": null,
           "title": "Selector"
+        },
+        "credit_kind": {
+          "default": "earned",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Credit Kind",
+          "type": "string"
         }
       },
       "required": [
@@ -933,6 +1166,164 @@
         "credits"
       ],
       "title": "CreditMinimumNode",
+      "type": "object"
+    },
+    "DistinctCountNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "distinct_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "distinct_count",
+          "default": "distinct_count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt",
+            "subject",
+            "residency",
+            "origin"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "count"
+      ],
+      "title": "DistinctCountNode",
+      "type": "object"
+    },
+    "EffectiveInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "title": "EffectiveInterval",
       "type": "object"
     },
     "EvidenceConstraints": {
@@ -969,6 +1360,15 @@
             "type": "string"
           },
           "title": "Allowed Residencies",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "allowed_origins": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Origins",
           "type": "array",
           "uniqueItems": true
         }
@@ -1009,6 +1409,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -1037,7 +1457,8 @@
           "default": {
             "minimum_grade": null,
             "minimum_units": null,
-            "allowed_residencies": []
+            "allowed_residencies": [],
+            "allowed_origins": []
           }
         }
       },
@@ -1081,6 +1502,26 @@
           "default": null,
           "title": "Description"
         },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
         "source": {
           "anyOf": [
             {
@@ -1115,8 +1556,10 @@
                 "course_group": "#/$defs/CourseGroupNode",
                 "course_selector": "#/$defs/CourseSelectorNode",
                 "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
                 "exact_course": "#/$defs/ExactCourseNode",
-                "exactly": "#/$defs/ExactlyNode"
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
               },
               "propertyName": "kind"
             },
@@ -1150,6 +1593,12 @@
               },
               {
                 "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
               }
             ]
           },
@@ -1163,6 +1612,126 @@
         "children"
       ],
       "title": "ExactlyNode",
+      "type": "object"
+    },
+    "GpaMinimumNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "gpa_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "gpa_minimum",
+          "default": "gpa_minimum",
+          "title": "Kind",
+          "type": "string"
+        },
+        "minimum_gpa": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Minimum Gpa",
+          "type": "number"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "minimum_graded_credits": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Minimum Graded Credits",
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "minimum_gpa"
+      ],
+      "title": "GpaMinimumNode",
       "type": "object"
     },
     "SourcePosition": {
@@ -1256,6 +1825,40 @@
       "title": "Title",
       "type": "string"
     },
+    "catalog_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Catalog Id"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published At"
+    },
+    "effective_interval": {
+      "$ref": "#/$defs/EffectiveInterval",
+      "default": {
+        "valid_from": null,
+        "valid_until": null
+      }
+    },
     "courses": {
       "default": [],
       "items": {
@@ -1283,8 +1886,10 @@
           "course_group": "#/$defs/CourseGroupNode",
           "course_selector": "#/$defs/CourseSelectorNode",
           "credit_minimum": "#/$defs/CreditMinimumNode",
+          "distinct_count": "#/$defs/DistinctCountNode",
           "exact_course": "#/$defs/ExactCourseNode",
-          "exactly": "#/$defs/ExactlyNode"
+          "exactly": "#/$defs/ExactlyNode",
+          "gpa_minimum": "#/$defs/GpaMinimumNode"
         },
         "propertyName": "kind"
       },
@@ -1318,6 +1923,12 @@
         },
         {
           "$ref": "#/$defs/CreditMinimumNode"
+        },
+        {
+          "$ref": "#/$defs/GpaMinimumNode"
+        },
+        {
+          "$ref": "#/$defs/DistinctCountNode"
         }
       ],
       "title": "Root"

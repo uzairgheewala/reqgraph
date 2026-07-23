@@ -1,0 +1,16 @@
+schema_version: requirement-program.v1
+program_id: demo:historical
+version: "2026"
+title: Current program
+catalog_id: catalog:2026
+effective_interval:
+  valid_from: 2026-01-01
+  valid_until: 2026-12-31
+courses:
+  - course_id: DEMO:NEW:100
+    version: "2026"
+    units: 4
+root:
+  kind: exact_course
+  node_id: historical-core
+  course_id: DEMO:NEW:100

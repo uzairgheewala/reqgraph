@@ -1,0 +1,12 @@
+schema_version: exception-set.v1
+exception_set_id: demo-exceptions
+version: "1"
+student_id: student:demo
+exceptions:
+  - kind: sharing_permission
+    exception_id: exception:share-cse151b
+    evidence_id: attempt:flexible
+    left_scope_id: major
+    right_scope_id: minor
+    approved_by: Department committee
+    reason: Approved major/minor overlap

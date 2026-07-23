@@ -1,0 +1,311 @@
+{
+  "$defs": {
+    "AggregateContribution": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "credits",
+            "quality_points",
+            "distinct_value"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "raw_amount": {
+          "default": 0,
+          "title": "Raw Amount",
+          "type": "number"
+        },
+        "recognized_amount": {
+          "default": 0,
+          "title": "Recognized Amount",
+          "type": "number"
+        },
+        "distinct_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distinct Value"
+        },
+        "completed": {
+          "title": "Completed",
+          "type": "boolean"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id",
+        "kind",
+        "completed"
+      ],
+      "title": "AggregateContribution",
+      "type": "object"
+    },
+    "AggregateMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "completed_amount": {
+          "title": "Completed Amount",
+          "type": "number"
+        },
+        "total_amount": {
+          "title": "Total Amount",
+          "type": "number"
+        },
+        "required_amount": {
+          "title": "Required Amount",
+          "type": "number"
+        },
+        "unknown_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Evidence Ids",
+          "type": "array"
+        },
+        "contributions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AggregateContribution"
+          },
+          "title": "Contributions",
+          "type": "array"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "completed_amount",
+        "total_amount",
+        "required_amount"
+      ],
+      "title": "AggregateMeasurement",
+      "type": "object"
+    },
+    "AggregateRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ContributionKind"
+        },
+        "measurement": {
+          "$ref": "#/$defs/AggregateMeasurement"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "kind",
+        "measurement"
+      ],
+      "title": "AggregateRecord",
+      "type": "object"
+    },
+    "ConsumptionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ContributionKind",
+          "default": "exclusive_assignment"
+        },
+        "exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id",
+        "scope_id",
+        "consumption_dimension"
+      ],
+      "title": "ConsumptionRecord",
+      "type": "object"
+    },
+    "ContributionKind": {
+      "enum": [
+        "exclusive_assignment",
+        "credit",
+        "gpa",
+        "distinct"
+      ],
+      "title": "ContributionKind",
+      "type": "string"
+    },
+    "OverlapObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "shared_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Evidence Ids",
+          "type": "array"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit"
+        },
+        "violated": {
+          "default": false,
+          "title": "Violated",
+          "type": "boolean"
+        },
+        "discouraged_penalty": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Discouraged Penalty",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "shared_evidence_ids",
+        "count"
+      ],
+      "title": "OverlapObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "contribution-ledger.v1",
+      "default": "contribution-ledger.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "consumptions": {
+      "items": {
+        "$ref": "#/$defs/ConsumptionRecord"
+      },
+      "title": "Consumptions",
+      "type": "array"
+    },
+    "aggregates": {
+      "items": {
+        "$ref": "#/$defs/AggregateRecord"
+      },
+      "title": "Aggregates",
+      "type": "array"
+    },
+    "overlap_observations": {
+      "items": {
+        "$ref": "#/$defs/OverlapObservation"
+      },
+      "title": "Overlap Observations",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "consumptions",
+    "aggregates",
+    "overlap_observations",
+    "semantic_fingerprint"
+  ],
+  "title": "ContributionLedger",
+  "type": "object"
+}

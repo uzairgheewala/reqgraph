@@ -98,10 +98,27 @@
           "default": null,
           "title": "Completed On"
         },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
         "source_system": {
           "default": "manual",
           "title": "Source System",
           "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/EvidenceOrigin",
+          "default": "home"
         },
         "residency": {
           "anyOf": [
@@ -131,6 +148,16 @@
       ],
       "title": "CourseAttempt",
       "type": "object"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "home",
+        "transfer",
+        "test",
+        "manual"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
     },
     "ProvenanceRef": {
       "additionalProperties": false,
@@ -188,6 +215,19 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
       "title": "Student Id",
       "type": "string"
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed At"
     },
     "items": {
       "items": {

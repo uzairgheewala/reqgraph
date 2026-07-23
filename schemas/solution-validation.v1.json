@@ -66,6 +66,22 @@
           "title": "Entity Refs",
           "type": "array"
         },
+        "rule_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Refs",
+          "type": "array"
+        },
+        "exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Refs",
+          "type": "array"
+        },
         "details": {
           "additionalProperties": {
             "anyOf": [
@@ -116,6 +132,14 @@
           "title": "Provisional Satisfied Nodes",
           "type": "integer"
         },
+        "exception_restraint": {
+          "title": "Exception Restraint",
+          "type": "integer"
+        },
+        "overlap_restraint": {
+          "title": "Overlap Restraint",
+          "type": "integer"
+        },
         "scarcity_preservation": {
           "title": "Scarcity Preservation",
           "type": "integer"
@@ -130,6 +154,8 @@
         "progress_score",
         "completed_satisfied_nodes",
         "provisional_satisfied_nodes",
+        "exception_restraint",
+        "overlap_restraint",
         "scarcity_preservation",
         "assignment_efficiency"
       ],
@@ -181,12 +207,40 @@
           "default": null,
           "title": "Required Amount"
         },
+        "remaining_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remaining Amount"
+        },
         "contributing_evidence": {
           "default": [],
           "items": {
             "type": "string"
           },
           "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "applied_policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Policy Refs",
+          "type": "array"
+        },
+        "applied_exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Exception Refs",
           "type": "array"
         },
         "facts": {

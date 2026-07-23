@@ -7,26 +7,34 @@ from reqgraph.common import Diagnostic, FrozenModel, Severity
 from reqgraph.compiler import CompilationArtifact, compile_program
 from reqgraph.eligibility import EligibilityGraph, EligibilityState, build_eligibility_graph
 from reqgraph.evidence import EvidencePolicySet, EvidenceSnapshot
+from reqgraph.exceptions import ExceptionOverlayArtifact, ExceptionSetVersion, apply_exception_set
 from reqgraph.outcomes import (
     ExplanationFact,
     OutcomeStatus,
     RequirementOutcome,
     evaluate_requirement_outcome,
 )
+from reqgraph.policies import PolicyResolution, PolicyStack, resolve_policy_stack
 from reqgraph.requirements import (
     AnyOfNode,
     AtLeastNode,
     CreditMinimumNode,
+    DistinctCountNode,
     ExactlyNode,
+    GpaMinimumNode,
     RequirementNode,
     RequirementProgramVersion,
 )
+from reqgraph.temporal import TemporalContext, effective_interval_diagnostic
 
 
 class EvaluationResult(FrozenModel):
     schema_version: Literal["evaluation-result.v1"] = "evaluation-result.v1"
     status: OutcomeStatus
     compilation: CompilationArtifact
+    effective_compilation: CompilationArtifact | None = None
+    policy_resolution: PolicyResolution | None = None
+    exception_overlay: ExceptionOverlayArtifact | None = None
     eligibility_graph: EligibilityGraph | None = None
     root_outcome: RequirementOutcome | None = None
     diagnostics: tuple[Diagnostic, ...] = ()
@@ -34,7 +42,7 @@ class EvaluationResult(FrozenModel):
 
 
 def _exclusive_leaf_ids(node: RequirementNode) -> set[str]:
-    if isinstance(node, CreditMinimumNode):
+    if isinstance(node, (CreditMinimumNode, GpaMinimumNode, DistinctCountNode)):
         return set()
     if getattr(node, "children", None) is None:
         return {node.node_id}
@@ -96,7 +104,12 @@ def evaluate_program(
     program: RequirementProgramVersion | dict,
     snapshot: EvidenceSnapshot,
     policies: EvidencePolicySet | None = None,
+    *,
+    policy_stack: PolicyStack | None = None,
+    exceptions: ExceptionSetVersion | None = None,
+    context: TemporalContext | None = None,
 ) -> EvaluationResult:
+    context = context or TemporalContext()
     compilation = compile_program(program)
     if compilation.normalized_program is None:
         return EvaluationResult(
@@ -104,12 +117,64 @@ def evaluate_program(
             compilation=compilation,
             diagnostics=compilation.diagnostics,
         )
+    applicability = effective_interval_diagnostic(
+        compilation.normalized_program.effective_interval,
+        context,
+        code="VER-E003",
+        entity_type="Requirement program version",
+        entity_id=f"{compilation.normalized_program.program_id}:{compilation.normalized_program.version}",
+    )
+    if applicability is not None:
+        return EvaluationResult(
+            status=OutcomeStatus.INVALID_PROGRAM,
+            compilation=compilation,
+            diagnostics=(*compilation.diagnostics, applicability),
+        )
 
-    normalized = compilation.normalized_program
-    effective_policies = policies or EvidencePolicySet()
-    graph = build_eligibility_graph(normalized, snapshot, effective_policies)
+    policy_resolution = resolve_policy_stack(
+        policy_stack,
+        context,
+        policies or EvidencePolicySet(),
+    )
+    overlay = apply_exception_set(
+        compilation.normalized_program,
+        snapshot,
+        exceptions,
+        context,
+    )
+    effective_compilation = compile_program(overlay.effective_program)
+    if effective_compilation.normalized_program is None:
+        diagnostics = (
+            *compilation.diagnostics,
+            *policy_resolution.diagnostics,
+            *overlay.diagnostics,
+            *effective_compilation.diagnostics,
+        )
+        return EvaluationResult(
+            status=OutcomeStatus.INVALID_PROGRAM,
+            compilation=compilation,
+            effective_compilation=effective_compilation,
+            policy_resolution=policy_resolution,
+            exception_overlay=overlay,
+            diagnostics=diagnostics,
+        )
+
+    normalized = effective_compilation.normalized_program
+    graph = build_eligibility_graph(
+        normalized,
+        overlay.effective_evidence,
+        policy_resolution.effective_policy,
+        overlay,
+        context,
+    )
     root = evaluate_requirement_outcome(normalized.root, graph)
-    diagnostics = [*compilation.diagnostics, *graph.diagnostics]
+    diagnostics = [
+        *compilation.diagnostics,
+        *effective_compilation.diagnostics,
+        *policy_resolution.diagnostics,
+        *overlay.diagnostics,
+        *graph.diagnostics,
+    ]
 
     contested = _contention(graph, normalized.root)
     contested_requirements = {
@@ -117,17 +182,22 @@ def evaluate_program(
         for requirements in contested.values()
         for requirement in requirements
     }
-    if contested and _conflict_requires_joint_allocation(
+    allocation_required = contested and _conflict_requires_joint_allocation(
         normalized.root,
         contested_requirements,
-    ):
+    )
+    if graph.effective_policy.overlap_rules and contested:
+        allocation_required = True
+    if overlay.forced_assignments:
+        allocation_required = True
+    if allocation_required:
         diagnostics.append(
             Diagnostic(
                 code="EVAL-W001",
                 severity=Severity.WARNING,
                 message=(
-                    "ALLOCATION_REQUIRED: contested evidence is eligible for multiple consuming "
-                    "requirements; direct evaluation will not guess an allocation."
+                    "ALLOCATION_REQUIRED: contested evidence or relational policy requires "
+                    "joint allocation; direct evaluation will not guess a solution."
                 ),
                 entity_refs=tuple(sorted(contested)),
                 details={"contested": contested},
@@ -151,14 +221,19 @@ def evaluate_program(
         )
 
     result_data = {
-        "program": compilation.semantic_fingerprint,
-        "evidence": snapshot,
-        "policies": effective_policies,
+        "program": effective_compilation.semantic_fingerprint,
+        "evidence": overlay.effective_evidence,
+        "policies": policy_resolution.semantic_fingerprint,
+        "exceptions": overlay.semantic_fingerprint,
+        "context": context,
         "outcome": root,
     }
     return EvaluationResult(
         status=root.status,
         compilation=compilation,
+        effective_compilation=effective_compilation,
+        policy_resolution=policy_resolution,
+        exception_overlay=overlay,
         eligibility_graph=graph,
         root_outcome=root,
         diagnostics=tuple(diagnostics),

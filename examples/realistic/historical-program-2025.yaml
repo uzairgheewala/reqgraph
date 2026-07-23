@@ -1,0 +1,16 @@
+schema_version: requirement-program.v1
+program_id: demo:historical
+version: "2025"
+title: Historical program
+catalog_id: catalog:2025
+effective_interval:
+  valid_from: 2025-01-01
+  valid_until: 2025-12-31
+courses:
+  - course_id: DEMO:OLD:100
+    version: "2025"
+    units: 4
+root:
+  kind: exact_course
+  node_id: historical-core
+  course_id: DEMO:OLD:100

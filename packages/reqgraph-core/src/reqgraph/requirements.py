@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
 from reqgraph.common import FrozenModel, SemanticId, SourceSpan, VersionId
+from reqgraph.temporal import EffectiveInterval
 
 
 class CourseIdentity(FrozenModel):
@@ -17,22 +19,29 @@ class CourseVersion(FrozenModel):
     course_id: SemanticId
     version: VersionId = "1"
     title: str | None = None
+    subject: str | None = None
+    number: str | None = None
     units: float = Field(default=0, ge=0)
     level: int | None = None
     tags: frozenset[str] = frozenset()
     residency: str | None = None
+    effective_interval: EffectiveInterval = EffectiveInterval()
 
 
 class EvidenceConstraints(FrozenModel):
     minimum_grade: str | None = None
     minimum_units: float | None = Field(default=None, ge=0)
     allowed_residencies: frozenset[str] = frozenset()
+    allowed_origins: frozenset[str] = frozenset()
 
 
 class NodeBase(FrozenModel):
     node_id: SemanticId
     label: str | None = None
     description: str | None = None
+    scope_id: SemanticId = "program"
+    consumption_dimension: SemanticId = "exclusive_slot"
+    priority_weight: int = Field(default=1, ge=0)
     source: SourceSpan | None = None
 
 
@@ -72,28 +81,33 @@ SelectorNode = Annotated[
 
 class AllOfNode(NodeBase):
     kind: Literal["all_of"] = "all_of"
+    consumption_dimension: SemanticId = "composite"
     children: tuple["RequirementNode", ...]
 
 
 class AnyOfNode(NodeBase):
     kind: Literal["any_of"] = "any_of"
+    consumption_dimension: SemanticId = "composite"
     children: tuple["RequirementNode", ...]
 
 
 class AtLeastNode(NodeBase):
     kind: Literal["at_least"] = "at_least"
+    consumption_dimension: SemanticId = "composite"
     count: int = Field(ge=0)
     children: tuple["RequirementNode", ...]
 
 
 class AtMostNode(NodeBase):
     kind: Literal["at_most"] = "at_most"
+    consumption_dimension: SemanticId = "composite"
     count: int = Field(ge=0)
     children: tuple["RequirementNode", ...]
 
 
 class ExactlyNode(NodeBase):
     kind: Literal["exactly"] = "exactly"
+    consumption_dimension: SemanticId = "composite"
     count: int = Field(ge=0)
     children: tuple["RequirementNode", ...]
 
@@ -102,13 +116,31 @@ class CourseCountNode(NodeBase):
     kind: Literal["course_count"] = "course_count"
     count: int = Field(ge=0)
     selector: SelectorNode
-    distinct_by: Literal["course", "attempt"] = "course"
+    distinct_by: Literal["course", "attempt", "subject"] = "course"
 
 
 class CreditMinimumNode(NodeBase):
     kind: Literal["credit_minimum"] = "credit_minimum"
+    consumption_dimension: SemanticId = "credit_aggregate"
     credits: float = Field(ge=0)
     selector: SelectorNode | None = None
+    credit_kind: SemanticId = "earned"
+
+
+class GpaMinimumNode(NodeBase):
+    kind: Literal["gpa_minimum"] = "gpa_minimum"
+    consumption_dimension: SemanticId = "gpa_aggregate"
+    minimum_gpa: float = Field(ge=0, le=5)
+    selector: SelectorNode | None = None
+    minimum_graded_credits: float = Field(default=0, ge=0)
+
+
+class DistinctCountNode(NodeBase):
+    kind: Literal["distinct_count"] = "distinct_count"
+    consumption_dimension: SemanticId = "distinct_aggregate"
+    count: int = Field(ge=0)
+    selector: SelectorNode | None = None
+    distinct_by: Literal["course", "attempt", "subject", "residency", "origin"] = "course"
 
 
 RequirementNode = Annotated[
@@ -123,6 +155,8 @@ RequirementNode = Annotated[
         ExactlyNode,
         CourseCountNode,
         CreditMinimumNode,
+        GpaMinimumNode,
+        DistinctCountNode,
     ],
     Field(discriminator="kind"),
 ]
@@ -145,6 +179,9 @@ class RequirementProgramVersion(FrozenModel):
     program_id: SemanticId
     version: VersionId
     title: str
+    catalog_id: SemanticId | None = None
+    published_at: datetime | None = None
+    effective_interval: EffectiveInterval = EffectiveInterval()
     courses: tuple[CourseVersion, ...] = ()
     groups: tuple[CourseGroup, ...] = ()
     root: RequirementNode

@@ -1,0 +1,4 @@
+schema_version: temporal-context.v1
+as_of: 2026-07-01
+requested_catalog_id: catalog:2026
+requested_program_version: "2026"

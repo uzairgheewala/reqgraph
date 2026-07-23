@@ -23,6 +23,7 @@ jobs:
       - run: pytest --cov=reqgraph --cov-report=term-missing
       - run: python -m compileall -q packages/reqgraph-core/src apps/server
       - run: python tooling/validate_milestone_b.py
+      - run: python tooling/validate_milestone_c.py
 
   studio:
     runs-on: ubuntu-latest

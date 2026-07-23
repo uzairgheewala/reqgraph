@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import defaultdict
 from time import perf_counter
 
+from reqgraph.aggregates import measure_aggregate
 from reqgraph.allocation import (
     AllocationProblem,
     Assignment,
@@ -17,12 +18,15 @@ from reqgraph.allocation import (
 )
 from reqgraph.common import Diagnostic, Severity
 from reqgraph.eligibility import EligibilityState
+from reqgraph.policies import OverlapMode
 from reqgraph.requirements import (
     AllOfNode,
     AnyOfNode,
     AtLeastNode,
     AtMostNode,
     CreditMinimumNode,
+    DistinctCountNode,
+    GpaMinimumNode,
     ExactlyNode,
     RequirementNode,
 )
@@ -62,10 +66,10 @@ class CpSatBackend:
             backend=self.name,
             reasons=tuple(reasons),
             capability_region=(
-                "General finite requirement composition, course-count demand, distinctness, "
-                "exclusive evidence capacity, nonexclusive credit leaves, exact lexicographic "
-                "objective optimization, and deterministic canonical tie-breaking for fully "
-                "known eligibility graphs."
+                "General finite requirement composition, scope-local capacity, cross-scope "
+                "overlap, forced assignments, waivers, credit/GPA/distinct aggregates, exact "
+                "lexicographic objective optimization, and deterministic canonical tie-breaking "
+                "for fully known eligibility graphs."
             ),
         )
 
@@ -98,7 +102,7 @@ class CpSatBackend:
         demand_map = problem.demand_map()
         evidence_map = problem.evidence_map()
         assignment_vars: dict[tuple[str, str], object] = {}
-        by_evidence: dict[str, list] = defaultdict(list)
+        by_resource: dict[tuple[str, str, str], list] = defaultdict(list)
         by_requirement: dict[str, list] = defaultdict(list)
 
         for demand in problem.leaf_demands:
@@ -107,22 +111,90 @@ class CpSatBackend:
                     f"x__{evidence_id.replace(':', '_')}__{demand.requirement_id.replace(':', '_')}"
                 )
                 assignment_vars[(evidence_id, demand.requirement_id)] = variable
-                by_evidence[evidence_id].append(variable)
+                by_resource[(evidence_id, demand.scope_id, demand.consumption_dimension)].append(variable)
                 by_requirement[demand.requirement_id].append(variable)
 
-        for variables in by_evidence.values():
+        for variables in by_resource.values():
             model.add(sum(variables) <= 1)
         for demand in problem.leaf_demands:
             variables = by_requirement[demand.requirement_id]
             model.add(sum(variables) <= demand.demand)
-            if demand.distinct_by == "course":
-                by_course: dict[str, list] = defaultdict(list)
+            if demand.distinct_by in {"course", "subject"}:
+                by_distinct: dict[str, list] = defaultdict(list)
                 for evidence_id in demand.candidate_evidence_ids:
-                    by_course[evidence_map[evidence_id].course_id].append(
+                    item = evidence_map[evidence_id]
+                    if demand.distinct_by == "course":
+                        value = item.course_id
+                    else:
+                        course = problem.program.course_map().get(item.course_id)
+                        value = (
+                            course.subject
+                            if course is not None and course.subject
+                            else item.course_id.split(":")[-2]
+                            if ":" in item.course_id
+                            else item.course_id
+                        )
+                    by_distinct[value].append(
                         assignment_vars[(evidence_id, demand.requirement_id)]
                     )
-                for course_variables in by_course.values():
-                    model.add(sum(course_variables) <= 1)
+                for distinct_variables in by_distinct.values():
+                    model.add(sum(distinct_variables) <= 1)
+
+        for forced in problem.forced_assignments:
+            variable = assignment_vars.get(forced.key)
+            if variable is not None:
+                model.add(variable == 1)
+
+        overlap_penalty_terms = []
+        demand_map_local = problem.demand_map()
+        for rule in problem.overlap_rules:
+            shared_variables = []
+            for evidence_id in evidence_map:
+                left_variables = [
+                    variable
+                    for (candidate_id, requirement_id), variable in assignment_vars.items()
+                    if candidate_id == evidence_id
+                    and demand_map_local[requirement_id].scope_id == rule.left_scope_id
+                    and demand_map_local[requirement_id].consumption_dimension == rule.consumption_dimension
+                ]
+                right_variables = [
+                    variable
+                    for (candidate_id, requirement_id), variable in assignment_vars.items()
+                    if candidate_id == evidence_id
+                    and demand_map_local[requirement_id].scope_id == rule.right_scope_id
+                    and demand_map_local[requirement_id].consumption_dimension == rule.consumption_dimension
+                ]
+                if not left_variables or not right_variables:
+                    continue
+                left_used = model.new_bool_var(f"left_used__{rule.rule_id}__{evidence_id}")
+                right_used = model.new_bool_var(f"right_used__{rule.rule_id}__{evidence_id}")
+                model.add(left_used == sum(left_variables))
+                model.add(right_used == sum(right_variables))
+                shared = model.new_bool_var(f"shared__{rule.rule_id}__{evidence_id}")
+                model.add(shared <= left_used)
+                model.add(shared <= right_used)
+                model.add(shared >= left_used + right_used - 1)
+                permitted = any(
+                    (
+                        tuple(sorted((permission.left_scope_id, permission.right_scope_id)))
+                        == tuple(sorted((rule.left_scope_id, rule.right_scope_id)))
+                    )
+                    and (
+                        permission.evidence_id in {evidence_id, *evidence_map[evidence_id].selected_attempt_ids}
+                        if permission.evidence_id is not None
+                        else permission.course_id == evidence_map[evidence_id].course_id
+                        if permission.course_id is not None
+                        else True
+                    )
+                    for permission in problem.sharing_permissions
+                )
+                if not permitted:
+                    shared_variables.append(shared)
+                if rule.mode == OverlapMode.DISCOURAGED:
+                    overlap_penalty_terms.append(rule.penalty_per_shared * shared)
+            if rule.mode in {OverlapMode.PROHIBITED, OverlapMode.BOUNDED}:
+                limit = 0 if rule.mode == OverlapMode.PROHIBITED else rule.max_shared
+                model.add(sum(shared_variables) <= limit)
 
         edge_map: dict[str, list] = defaultdict(list)
         for edge in problem.eligibility_graph.edges:
@@ -154,26 +226,24 @@ class CpSatBackend:
             children = getattr(node, "children", None)
             suffix = "completed" if completed_only else "any"
             if children is None:
-                if isinstance(node, CreditMinimumNode):
-                    eligible_edges = [
-                        edge
-                        for edge in edge_map[node.node_id]
-                        if edge.state == EligibilityState.ELIGIBLE
-                    ]
-                    if completed_only:
-                        eligible_edges = [
-                            edge
-                            for edge in eligible_edges
-                            if evidence_map[edge.evidence_id].status.value == "completed"
-                        ]
-                    credits = sum(
-                        evidence_map[edge.evidence_id].units_earned or 0
-                        for edge in eligible_edges
+                if node.node_id in problem.eligibility_graph.waived_requirement_ids:
+                    result = fixed_bool(True, f"{node.node_id}__{suffix}__waived")
+                elif isinstance(node, (CreditMinimumNode, GpaMinimumNode, DistinctCountNode)):
+                    measurement = measure_aggregate(node, problem.eligibility_graph)
+                    value = (
+                        measurement.completed_amount
+                        if completed_only
+                        else measurement.total_amount
                     )
-                    result = fixed_bool(
-                        credits >= node.credits,
-                        f"{node.node_id}__{suffix}",
-                    )
+                    enough = value >= measurement.required_amount
+                    if isinstance(node, GpaMinimumNode):
+                        credits_key = (
+                            "completed_graded_credits"
+                            if completed_only
+                            else "total_graded_credits"
+                        )
+                        enough = enough and float(measurement.metadata.get(credits_key, 0) or 0) >= node.minimum_graded_credits
+                    result = fixed_bool(enough, f"{node.node_id}__{suffix}")
                 else:
                     demand = demand_map[node.node_id]
                     variables = []
@@ -230,16 +300,43 @@ class CpSatBackend:
         provisional_count = any_count - completed_count
 
         # For fully known eligibility, root status is UNSATISFIED, PROVISIONAL,
-        # or SATISFIED. This expression exactly reproduces status_rank():
-        # 1 + completed + 2 * any -> 1, 3, or 4 respectively.
+        # or SATISFIED. This expression exactly reproduces status_rank().
         root_rank = 1 + root_completed + 2 * root_any
-        progress_score = completed_count + 3 * any_count
+        progress_score = sum(
+            node.priority_weight
+            * (completed_vars[node.node_id] + 3 * any_vars[node.node_id])
+            for node in nodes
+        )
         flexibility_cost = sum(
             max(0, problem.evidence_flexibility.get(evidence_id, 1) - 1)
             * variable
             for (evidence_id, _), variable in assignment_vars.items()
         )
         assignment_count = sum(assignment_vars.values())
+
+        exception_usage_vars = []
+        exception_to_vars: dict[str, list] = defaultdict(list)
+        for edge in problem.eligibility_graph.edges:
+            variable = assignment_vars.get((edge.evidence_id, edge.requirement_id))
+            if variable is None:
+                continue
+            for exception_ref in edge.exception_refs:
+                exception_to_vars[exception_ref].append(variable)
+        for exception_ref, variables in sorted(exception_to_vars.items()):
+            used = model.new_bool_var(f"exception_used__{exception_ref}")
+            for variable in variables:
+                model.add(used >= variable)
+            model.add(used <= sum(variables))
+            exception_usage_vars.append(used)
+        waiver_exception_count = len(
+            {
+                ref
+                for refs in problem.eligibility_graph.waiver_exception_map.values()
+                for ref in refs
+            }
+        )
+        exception_count = sum(exception_usage_vars) + waiver_exception_count
+        overlap_penalty = sum(overlap_penalty_terms)
 
         phases = [
             ("root_status_rank", root_rank),
@@ -248,6 +345,10 @@ class CpSatBackend:
         if objective.prefer_completed:
             phases.append(("completed_satisfied_nodes", completed_count))
         phases.append(("provisional_satisfied_nodes", provisional_count))
+        if objective.minimize_exception_use:
+            phases.append(("exception_restraint", -exception_count))
+        if objective.minimize_discouraged_overlap:
+            phases.append(("overlap_restraint", -overlap_penalty))
         if objective.preserve_flexible_evidence:
             phases.append(("scarcity_preservation", -flexibility_cost))
         if objective.minimize_assignments:

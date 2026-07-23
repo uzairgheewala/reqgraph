@@ -6,16 +6,24 @@ from reqgraph.allocation import (
     AllocationProblem,
     AllocationRun,
     AllocationSolution,
+    ObjectiveProfile,
     SolutionSet,
     SolutionValidation,
     SolverComparison,
 )
+from reqgraph.audit import AuditReplayResult, AuditResult
+from reqgraph.certificates import AuditCertificate, CertificateComparison
 from reqgraph.compiler import CompilationArtifact
+from reqgraph.contributions import ContributionLedger
 from reqgraph.eligibility import EligibilityGraph
 from reqgraph.evaluation import EvaluationResult
 from reqgraph.evidence import EvidenceSnapshot
+from reqgraph.exceptions import ExceptionOverlayArtifact, ExceptionSetVersion
+from reqgraph.explanations import ExplanationGraph, ExplanationProjection
+from reqgraph.policies import AcademicPolicySet, PolicyResolution, PolicyStack
 from reqgraph.requirements import RequirementProgramVersion
 from reqgraph.solvers.service import ProgramSolveResult, ProgramSolverComparison
+from reqgraph.temporal import TemporalContext
 
 SCHEMA_MODELS = {
     "requirement-program.v1": RequirementProgramVersion,
@@ -31,6 +39,20 @@ SCHEMA_MODELS = {
     "solver-comparison.v1": SolverComparison,
     "program-solve-result.v1": ProgramSolveResult,
     "program-solver-comparison.v1": ProgramSolverComparison,
+    "objective-profile.v1": ObjectiveProfile,
+    "academic-policy-set.v1": AcademicPolicySet,
+    "policy-stack.v1": PolicyStack,
+    "policy-resolution.v1": PolicyResolution,
+    "exception-set.v1": ExceptionSetVersion,
+    "exception-overlay.v1": ExceptionOverlayArtifact,
+    "temporal-context.v1": TemporalContext,
+    "contribution-ledger.v1": ContributionLedger,
+    "explanation-graph.v1": ExplanationGraph,
+    "explanation-projection.v1": ExplanationProjection,
+    "audit-certificate.v1": AuditCertificate,
+    "certificate-comparison.v1": CertificateComparison,
+    "audit-result.v1": AuditResult,
+    "audit-replay-result.v1": AuditReplayResult,
 }
 
 

@@ -2,11 +2,14 @@ import type { Edge, Node } from '@xyflow/react'
 import type { Assignment, Compilation, EligibilityGraph, RequirementNode } from './types'
 
 function visit(node: RequirementNode, depth: number, order: { value: number }, nodes: Node[], edges: Edge[]) {
-  const y = order.value++ * 105
+  const y = order.value++ * 118
+  const scope = node.scope_id && node.scope_id !== 'program' ? ` · ${node.scope_id}` : ''
+  const dimension = node.consumption_dimension && !['exclusive_slot', 'composite'].includes(node.consumption_dimension)
+    ? `\n${node.consumption_dimension}` : ''
   nodes.push({
     id: `req:${node.node_id}`,
-    position: { x: depth * 280, y },
-    data: { label: `${node.label ?? node.node_id}\n${node.kind}`, semantic: node },
+    position: { x: depth * 300, y },
+    data: { label: `${node.label ?? node.node_id}\n${node.kind}${scope}${dimension}`, semantic: node },
     className: `requirement-node kind-${node.kind}`
   })
   for (const child of node.children ?? []) {
@@ -34,20 +37,21 @@ export function buildGraph(
   const evidence = eligibility?.evidence ?? []
   evidence.forEach((item, index) => nodes.push({
     id: `ev:${item.canonical_id}`,
-    position: { x: 0, y: index * 115 },
-    data: { label: `${item.course_id}\n${item.grade ?? item.status}`, semantic: item },
+    position: { x: 0, y: index * 130 },
+    data: { label: `${item.course_id}\n${item.grade ?? item.status} · ${item.origin ?? 'home'}`, semantic: item },
     className: 'evidence-node'
   }))
   for (const edge of eligibility?.edges ?? []) {
     const assigned = selected.has(`${edge.evidence_id}::${edge.requirement_id}`)
+    const exception = (edge.exception_refs?.length ?? 0) > 0
     edges.push({
       id: `elig:${edge.evidence_id}:${edge.requirement_id}`,
       source: `ev:${edge.evidence_id}`,
       target: `req:${edge.requirement_id}`,
-      label: assigned ? 'assigned' : edge.state,
-      className: assigned ? 'allocation-edge' : `eligibility-edge state-${edge.state}`,
-      animated: assigned || edge.state === 'unknown',
-      zIndex: assigned ? 10 : 1
+      label: assigned ? (exception ? 'assigned · exception' : 'assigned') : exception ? `${edge.state} · exception` : edge.state,
+      className: assigned ? `allocation-edge ${exception ? 'exception-edge' : ''}` : `eligibility-edge state-${edge.state} ${exception ? 'exception-edge' : ''}`,
+      animated: assigned || edge.state === 'unknown' || exception,
+      zIndex: assigned ? 10 : exception ? 5 : 1
     })
   }
   return { nodes, edges }

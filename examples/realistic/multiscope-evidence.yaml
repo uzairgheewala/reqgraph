@@ -1,0 +1,22 @@
+schema_version: evidence-snapshot.v1
+snapshot_id: snapshot:major-minor
+version: "1"
+student_id: student:demo
+observed_at: 2026-07-01T12:00:00Z
+items:
+  - evidence_id: attempt:flexible
+    course_id: DEMO:CSE:151B
+    course_version: "2026"
+    status: completed
+    grade: A
+    units_earned: 4
+    residency: home
+    origin: home
+  - evidence_id: attempt:math
+    course_id: DEMO:MATH:180
+    course_version: "2026"
+    status: completed
+    grade: B
+    units_earned: 4
+    residency: home
+    origin: home

@@ -1,57 +1,101 @@
 export const defaultProgram = `schema_version: requirement-program.v1
-program_id: demo:alternating-path
-version: "1"
-title: Greedy Allocation Counterexample
+program_id: demo:major-minor-audit
+version: "2026"
+title: Multidimensional Major and Minor Audit
+catalog_id: catalog:2026
+effective_interval:
+  valid_from: 2026-01-01
+  valid_until: 2026-12-31
 courses:
   - course_id: DEMO:CSE:151B
-    version: "1"
+    version: "2026"
     title: Deep Learning
+    subject: CSE
+    number: 151B
     units: 4
     level: 151
     tags: [upper_division, ml]
-  - course_id: DEMO:PHIL:174
-    version: "1"
-    title: Philosophy of Science
-    units: 4
-    level: 174
-    tags: [upper_division]
 root:
   kind: all_of
   node_id: degree-root
   label: Degree requirements
   children:
-    - kind: course_selector
-      node_id: broad-elective
-      label: Upper-division elective
-      required_tags: [upper_division]
-    - kind: course_selector
-      node_id: ml-core
+    - kind: exact_course
+      node_id: major-core
       label: Machine-learning core
-      required_tags: [ml]
+      scope_id: major
+      course_id: DEMO:CSE:151B
+      constraints:
+        minimum_grade: C-
+    - kind: course_selector
+      node_id: minor-elective
+      label: Minor upper-division elective
+      scope_id: minor
+      required_tags: [upper_division]
+    - kind: credit_minimum
+      node_id: degree-credits
+      label: Degree credits
+      scope_id: degree
+      credits: 4
+    - kind: gpa_minimum
+      node_id: major-gpa
+      label: Major GPA
+      scope_id: major
+      minimum_gpa: 3.0
+      minimum_graded_credits: 4
+    - kind: distinct_count
+      node_id: subject-breadth
+      label: Subject breadth
+      scope_id: degree
+      count: 1
+      distinct_by: subject
 `
 
 export const defaultEvidence = `schema_version: evidence-snapshot.v1
-snapshot_id: snapshot:alternating-path
+snapshot_id: snapshot:major-minor
 version: "1"
 student_id: student:demo
+observed_at: 2026-07-01T12:00:00Z
 items:
   - evidence_id: attempt:flexible
     course_id: DEMO:CSE:151B
+    course_version: "2026"
     status: completed
     grade: A
     units_earned: 4
     residency: home
-  - evidence_id: attempt:general
-    course_id: DEMO:PHIL:174
-    status: completed
-    grade: A-
-    units_earned: 4
-    residency: home
+    origin: home
 `
 
-export const defaultPolicies = `schema_version: evidence-policy-set.v1
+export const defaultPolicies = `schema_version: academic-policy-set.v1
 policy_id: demo-policy
-version: "1"
+version: "2026"
 repeat_rule: highest_grade
 allow_in_progress_provisional: true
+overlap_rules:
+  - rule_id: major-minor-overlap
+    left_scope_id: major
+    right_scope_id: minor
+    consumption_dimension: exclusive_slot
+    mode: prohibited
+`
+
+export const defaultExceptions = `schema_version: exception-set.v1
+exception_set_id: demo-exceptions
+version: "1"
+student_id: student:demo
+exceptions:
+  - kind: sharing_permission
+    exception_id: exception:share-cse151b
+    evidence_id: attempt:flexible
+    left_scope_id: major
+    right_scope_id: minor
+    approved_by: Department committee
+    reason: Approved major/minor overlap
+`
+
+export const defaultContext = `schema_version: temporal-context.v1
+as_of: 2026-07-01
+requested_catalog_id: catalog:2026
+requested_program_version: "2026"
 `

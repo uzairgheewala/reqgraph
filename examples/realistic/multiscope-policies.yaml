@@ -1,0 +1,11 @@
+schema_version: academic-policy-set.v1
+policy_id: demo-policy
+version: "2026"
+repeat_rule: highest_grade
+allow_in_progress_provisional: true
+overlap_rules:
+  - rule_id: major-minor-overlap
+    left_scope_id: major
+    right_scope_id: minor
+    consumption_dimension: exclusive_slot
+    mode: prohibited

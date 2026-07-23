@@ -75,8 +75,9 @@ def main() -> None:
         "program-solve-result.v1",
         "program-solver-comparison.v1",
     }
-    if schemas.keys() != expected:
-        raise SystemExit(f"Schema registry mismatch: {sorted(schemas)}")
+    missing = expected - schemas.keys()
+    if missing:
+        raise SystemExit(f"Milestone B schemas missing from registry: {sorted(missing)}")
 
     print(
         json.dumps(

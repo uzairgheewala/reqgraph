@@ -1,0 +1,580 @@
+{
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "AuditInputFingerprints": {
+      "additionalProperties": false,
+      "properties": {
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "policy": {
+          "title": "Policy",
+          "type": "string"
+        },
+        "exceptions": {
+          "title": "Exceptions",
+          "type": "string"
+        },
+        "temporal_context": {
+          "title": "Temporal Context",
+          "type": "string"
+        },
+        "objective": {
+          "title": "Objective",
+          "type": "string"
+        }
+      },
+      "required": [
+        "program",
+        "evidence",
+        "policy",
+        "exceptions",
+        "temporal_context",
+        "objective"
+      ],
+      "title": "AuditInputFingerprints",
+      "type": "object"
+    },
+    "CertificateStatus": {
+      "enum": [
+        "certified",
+        "uncertified",
+        "invalid"
+      ],
+      "title": "CertificateStatus",
+      "type": "string"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "ExplanationFact": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "rule_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Refs",
+          "type": "array"
+        },
+        "exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ExplanationFact",
+      "type": "object"
+    },
+    "ObjectiveProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "objective-profile.v1",
+          "default": "objective-profile.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "profile_id": {
+          "default": "default-allocation",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "title": "Version",
+          "type": "string"
+        },
+        "prefer_completed": {
+          "default": true,
+          "title": "Prefer Completed",
+          "type": "boolean"
+        },
+        "minimize_exception_use": {
+          "default": true,
+          "title": "Minimize Exception Use",
+          "type": "boolean"
+        },
+        "minimize_discouraged_overlap": {
+          "default": true,
+          "title": "Minimize Discouraged Overlap",
+          "type": "boolean"
+        },
+        "preserve_flexible_evidence": {
+          "default": true,
+          "title": "Preserve Flexible Evidence",
+          "type": "boolean"
+        },
+        "minimize_assignments": {
+          "default": true,
+          "title": "Minimize Assignments",
+          "type": "boolean"
+        }
+      },
+      "title": "ObjectiveProfile",
+      "type": "object"
+    },
+    "OutcomeStatus": {
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "indeterminate",
+        "provisionally_satisfied",
+        "invalid_program"
+      ],
+      "title": "OutcomeStatus",
+      "type": "string"
+    },
+    "RequirementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "satisfied_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Satisfied Amount"
+        },
+        "required_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Amount"
+        },
+        "remaining_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remaining Amount"
+        },
+        "contributing_evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "applied_policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Policy Refs",
+          "type": "array"
+        },
+        "applied_exception_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Exception Refs",
+          "type": "array"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExplanationFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "child_outcomes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementOutcome"
+          },
+          "title": "Child Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "RequirementOutcome",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "TemporalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "temporal-context.v1",
+          "default": "temporal-context.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "requested_catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Catalog Id"
+        },
+        "requested_program_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Program Version"
+        },
+        "replay_certificate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replay Certificate Id"
+        }
+      },
+      "title": "TemporalContext",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "audit-certificate.v1",
+      "default": "audit-certificate.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "certificate_id": {
+      "title": "Certificate Id",
+      "type": "string"
+    },
+    "certificate_status": {
+      "$ref": "#/$defs/CertificateStatus"
+    },
+    "audit_status": {
+      "$ref": "#/$defs/OutcomeStatus"
+    },
+    "temporal_context": {
+      "$ref": "#/$defs/TemporalContext"
+    },
+    "input_fingerprints": {
+      "$ref": "#/$defs/AuditInputFingerprints"
+    },
+    "program_id": {
+      "title": "Program Id",
+      "type": "string"
+    },
+    "program_version": {
+      "title": "Program Version",
+      "type": "string"
+    },
+    "catalog_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Catalog Id"
+    },
+    "solver_backend": {
+      "title": "Solver Backend",
+      "type": "string"
+    },
+    "solver_status": {
+      "title": "Solver Status",
+      "type": "string"
+    },
+    "objective_profile": {
+      "$ref": "#/$defs/ObjectiveProfile"
+    },
+    "assignments": {
+      "items": {
+        "$ref": "#/$defs/Assignment"
+      },
+      "title": "Assignments",
+      "type": "array"
+    },
+    "root_outcome": {
+      "$ref": "#/$defs/RequirementOutcome"
+    },
+    "contribution_ledger_fingerprint": {
+      "title": "Contribution Ledger Fingerprint",
+      "type": "string"
+    },
+    "explanation_graph_fingerprint": {
+      "title": "Explanation Graph Fingerprint",
+      "type": "string"
+    },
+    "validation_passed": {
+      "title": "Validation Passed",
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "certificate_id",
+    "certificate_status",
+    "audit_status",
+    "temporal_context",
+    "input_fingerprints",
+    "program_id",
+    "program_version",
+    "solver_backend",
+    "solver_status",
+    "objective_profile",
+    "assignments",
+    "root_outcome",
+    "contribution_ledger_fingerprint",
+    "explanation_graph_fingerprint",
+    "validation_passed",
+    "semantic_fingerprint"
+  ],
+  "title": "AuditCertificate",
+  "type": "object"
+}

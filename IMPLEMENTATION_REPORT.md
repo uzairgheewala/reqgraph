@@ -1,57 +1,175 @@
-# Milestone B Implementation Report
+# ReqGraph Milestone C Implementation Report
 
-## Delivered
+## Delivery status
 
-Milestone A remains intact and Milestone B adds Phases 6–9:
+Milestone C is implemented as a delta over the Milestone B repository. The delivered archive contains only new or modified files in their original repository-relative paths.
 
-- allocation-problem compilation with demands, capacities, connected components, topology classification, evidence-flexibility metadata, and bounded state estimates;
-- deterministic greedy, bounded exhaustive, minimum-cost matching, and optional CP-SAT backends behind a shared protocol;
-- automatic authoritative backend selection with explicit capability contracts;
-- independent solution validation;
-- structured objective vectors, canonical assignment keys, traces, statistics, runs, and semantic comparison artifacts;
-- solver-oriented CLI and Django API operations;
-- Studio solver controls, backend cards, graph assignment overlays, traces, validation findings, and semantic-divergence inspection;
-- eight additional public JSON Schemas;
-- canonical alternating-path greedy-failure examples and four new ADRs.
+Version identifiers:
 
-## Validation completed in the build environment
+```text
+Python package: 0.3.0
+Semantic milestone: milestone-c.v1
+Public JSON schemas: 27
+```
 
-- Core semantic suite: **39 passed, 3 dependency-gated CP-SAT tests skipped**.
-- Complete configured suite: **39 passed, 4 skipped**; the additional skip is the dependency-gated Django API suite.
-- The matching backend was exhaustively checked against the exhaustive oracle across all **673 nonempty bipartite eligibility graphs under both enabled and disabled flexibility-preservation profiles** with one to three evidence vertices and one to three requirement vertices.
-- Canonical alternating-path case:
-  - greedy: `unsatisfied`;
-  - exhaustive: `satisfied`, optimal, independently valid;
-  - matching: `satisfied`, optimal, independently valid;
-  - auto: selected matching and returned `satisfied`.
-- Milestone A regression validation passed.
-- Milestone B semantic validation passed.
-- All **13** public JSON Schemas exported successfully.
-- Python byte-compilation passed.
-- CLI `solve` and `compare` smoke tests passed.
-- TypeScript/TSX transpilation passed for all Studio source files and Vite configuration.
-- Aggregate Python coverage was **78%**, including the locally unexecuted optional CP-SAT implementation and command/schema wrappers. The locally executable engine surface, excluding those dependency-gated or declarative wrappers, measured **93.70%** statement coverage.
+## Implemented scope
 
-## Deterministic solver conformance
+Milestone C completes the planned realistic-audit layer:
 
-A bounded differential sweep discovered that a conventional summed edge-rank cost could select a different primary matching than the exhaustive backend when several solutions had the same semantic objective. The matching cost model now encodes:
+1. **Policies, aggregates, and multidimensional consumption**
+   - effective policy stacks and field-source attribution;
+   - repeat, grade, provisional, overlap, and transfer-credit policies;
+   - credit, GPA, and distinct-value aggregate nodes;
+   - scope/dimension-aware exclusive capacity;
+   - cross-scope overlap observations and discouraged-overlap objectives;
+   - contribution ledger with evidence-level provenance.
 
-1. maximum assignment cardinality;
-2. minimum evidence-flexibility cost; and
-3. the exact canonical lexicographic assignment key.
+2. **Exceptions and temporal semantics**
+   - versioned waiver, substitution, exclusion, threshold, reclassification, sharing, forced-assignment, and catalog-override operations;
+   - explicit exception priority and deterministic conflict diagnostics;
+   - non-destructive base/effective program and evidence overlays;
+   - effective intervals for programs, courses, policies, rules, exception sets, and exceptions;
+   - temporal version selection and catalog-override-aware selection;
+   - rejection of directly supplied program versions outside their effective interval.
 
-The 1,346-run bounded conformance test across 673 graph structures and two objective profiles permanently verifies objective and canonical-key parity with exhaustive solving throughout matching's declared capability region.
+3. **Explanations and audit certificates**
+   - native decision-fact graph;
+   - explicit root-outcome, eligibility, allocation, policy, exception, uncertainty, overlap, and objective facts;
+   - student, advisor, administrator, and developer projections;
+   - deterministic audit certificates binding all input and derived-artifact fingerprints;
+   - replay and semantic certificate comparison.
 
-## CP-SAT validation status
+4. **Application surfaces**
+   - Django endpoints for policy resolution, exception overlays, full audit, replay, certificate comparison, and explanation projection;
+   - CLI audit, replay, and certificate-comparison commands;
+   - Studio editors for program, evidence, policy, exception, and temporal-context artifacts;
+   - Studio contribution, explanation, overlay, certificate, and replay workspaces.
 
-The CP-SAT implementation is complete behind the optional `solver` extra. It uses staged lexicographic optimization matching `ObjectiveVector`, followed by exact canonical tuple resolution. Its v1 capability contract explicitly declines eligibility graphs containing `UNKNOWN` edges because indeterminate optimization has not yet been encoded.
+## Important correctness decisions
 
-The packaging environment does not contain OR-Tools, so three runtime parity tests are skipped locally and run automatically wherever the `solver` extra is installed. The non-runtime capability boundary was validated locally: CP-SAT returns structured `UNSUPPORTED` diagnostics when the dependency is absent or the problem contains unknown eligibility, while automatic selection uses matching or bounded exhaustive solving where valid.
+### Evidence use is not a global boolean
 
-## Dependency-limited checks
+Capacity is enforced per:
 
-Django and the Studio npm dependency tree were not preinstalled in the packaging environment. Their test/build definitions are included in CI and in the acceptance commands. The Django test module skips explicitly when Django is absent; the Studio source was syntax-transpiled with the available TypeScript compiler, but a full Vite production bundle could not be executed without package installation.
+```text
+(evidence_id, scope_id, consumption_dimension)
+```
 
-## Delta package policy
+Aggregate contribution is separately recorded. This allows one course to contribute to total credits, GPA, and distinctness while occupying an exclusive slot, without permitting unauthorized major/minor sharing.
 
-The Milestone B zip contains only files that are new or changed relative to the delivered Milestone A repository. Paths are repository-relative so the archive can be overlaid directly onto the existing checkout. Deleted paths, if any, are recorded separately in the delta manifest rather than represented as empty archive entries.
+### Policy and exception application is non-destructive
+
+The system retains base and effective semantic artifacts. Every exception is classified as applied, ignored, or invalid. Conflicting field overrides emit `EXC-W002`; they do not silently depend on source order.
+
+### Historical semantics are explicit
+
+Audit date and requested versions are explicit inputs. A historical certificate reuses its original temporal context. Direct audit/solve/evaluate requests reject a program version that is not effective for that date.
+
+### Explanation prose is not authoritative
+
+The authoritative artifact is the structured explanation graph. Human-facing projections are derived from the graph, while the certificate binds its fingerprint.
+
+## Validation completed
+
+### Python semantic and regression suite
+
+```text
+58 passed
+4 dependency-gated skips
+```
+
+The skipped paths are:
+
+- Django API runtime suite, because Django is unavailable in the execution environment;
+- three OR-Tools CP-SAT runtime parity tests, because OR-Tools is unavailable.
+
+Attempts to install both dependencies were made, but the configured internal package index returned no matching distributions.
+
+### Solver conformance retained from Milestone B
+
+The bounded matching/exhaustive differential test still evaluates:
+
+```text
+673 nonempty bipartite graph structures
+× 2 objective profiles
+= 1,346 exact comparisons
+```
+
+All comparisons agree on semantic objective vectors and canonical primary assignments.
+
+### Coverage
+
+```text
+Aggregate reqgraph statement coverage: 78%
+Non-optional runtime surface, excluding CLI/schema emitters and dependency-gated CP-SAT: approximately 89%
+```
+
+The aggregate percentage includes unexecuted command dispatch, schema-registry accessors, and most CP-SAT lines that cannot execute without OR-Tools.
+
+### Additional acceptance checks
+
+- Milestone A validator passed;
+- Milestone B validator passed;
+- Milestone C validator passed;
+- Python byte-compilation passed;
+- 27 JSON Schemas exported successfully;
+- CLI full-audit smoke test returned `satisfied` and `certified`;
+- CLI replay reproduced the certificate with zero divergences;
+- TypeScript/TSX transpilation passed for 13 source files;
+- strict Studio type-checking passed using temporary external-module declarations;
+- Python wheel `reqgraph-0.3.0-py3-none-any.whl` built successfully with `pip wheel`;
+- source tree contains no generated bytecode, build directories, coverage files, or dependency caches.
+
+## Dependency-gated validation
+
+The repository CI remains configured to install:
+
+```text
+Django >= 6.0, < 6.1
+OR-Tools >= 9.14, < 10
+```
+
+and then execute the Django API tests, CP-SAT parity tests, full Vite build, schema-drift check, and all three milestone validators. Those runtime checks could not be reproduced locally because the environment's package indexes contained neither dependency and the Studio's npm packages were not installed.
+
+## Main added modules
+
+```text
+reqgraph/temporal.py
+reqgraph/policies.py
+reqgraph/exceptions.py
+reqgraph/aggregates.py
+reqgraph/contributions.py
+reqgraph/explanations.py
+reqgraph/certificates.py
+reqgraph/audit.py
+```
+
+## Main public artifacts
+
+```text
+AcademicPolicySet
+PolicyStack
+PolicyResolution
+ExceptionSetVersion
+ExceptionOverlayArtifact
+TemporalContext
+ContributionLedger
+ExplanationGraph
+ExplanationProjection
+AuditResult
+AuditCertificate
+AuditReplayResult
+CertificateComparison
+```
+
+## Deferred work
+
+Milestone C intentionally leaves the following to later milestones:
+
+- scenario language and semantic-kernel corpus;
+- constrained generation and transformations;
+- bounded-universe enumeration beyond solver conformance;
+- failure shrinking and coverage ledger;
+- future-course and term planning;
+- institution integrations and persistent workspace models;
+- natural-language catalog ingestion.

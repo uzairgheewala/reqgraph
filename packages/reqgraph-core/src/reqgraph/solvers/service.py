@@ -21,6 +21,9 @@ from reqgraph.common import Diagnostic, FrozenModel, Severity
 from reqgraph.compiler import CompilationArtifact, compile_program
 from reqgraph.eligibility import EligibilityGraph, build_eligibility_graph
 from reqgraph.evidence import EvidencePolicySet, EvidenceSnapshot
+from reqgraph.exceptions import ExceptionOverlayArtifact, ExceptionSetVersion, apply_exception_set
+from reqgraph.policies import PolicyResolution, PolicyStack, resolve_policy_stack
+from reqgraph.temporal import TemporalContext, effective_interval_diagnostic
 from reqgraph.outcomes import OutcomeStatus
 from reqgraph.requirements import RequirementProgramVersion
 from reqgraph.solvers.cp_sat import CpSatBackend
@@ -33,6 +36,9 @@ class ProgramSolveResult(FrozenModel):
     schema_version: Literal["program-solve-result.v1"] = "program-solve-result.v1"
     status: OutcomeStatus
     compilation: CompilationArtifact
+    effective_compilation: CompilationArtifact | None = None
+    policy_resolution: PolicyResolution | None = None
+    exception_overlay: ExceptionOverlayArtifact | None = None
     eligibility_graph: EligibilityGraph | None = None
     run: AllocationRun | None = None
     diagnostics: tuple[Diagnostic, ...] = ()
@@ -42,6 +48,9 @@ class ProgramSolveResult(FrozenModel):
 class ProgramSolverComparison(FrozenModel):
     schema_version: Literal["program-solver-comparison.v1"] = "program-solver-comparison.v1"
     compilation: CompilationArtifact
+    effective_compilation: CompilationArtifact | None = None
+    policy_resolution: PolicyResolution | None = None
+    exception_overlay: ExceptionOverlayArtifact | None = None
     eligibility_graph: EligibilityGraph | None = None
     comparison: SolverComparison | None = None
     diagnostics: tuple[Diagnostic, ...] = ()
@@ -176,7 +185,12 @@ def solve_program(
     backend: SolverBackendName | str = SolverBackendName.AUTO,
     objective: ObjectiveProfile | None = None,
     limits: SolveLimits | None = None,
+    *,
+    policy_stack: PolicyStack | None = None,
+    exceptions: ExceptionSetVersion | None = None,
+    context: TemporalContext | None = None,
 ) -> ProgramSolveResult:
+    context = context or TemporalContext()
     compilation = compile_program(program)
     if compilation.normalized_program is None:
         return ProgramSolveResult(
@@ -184,13 +198,57 @@ def solve_program(
             compilation=compilation,
             diagnostics=compilation.diagnostics,
         )
-    effective_policies = policies or EvidencePolicySet()
-    graph = build_eligibility_graph(
+    applicability = effective_interval_diagnostic(
+        compilation.normalized_program.effective_interval, context,
+        code="VER-E003", entity_type="Requirement program version",
+        entity_id=f"{compilation.normalized_program.program_id}:{compilation.normalized_program.version}",
+    )
+    if applicability is not None:
+        return ProgramSolveResult(
+            status=OutcomeStatus.INVALID_PROGRAM,
+            compilation=compilation,
+            diagnostics=(*compilation.diagnostics, applicability),
+        )
+    policy_resolution = resolve_policy_stack(
+        policy_stack,
+        context,
+        policies or EvidencePolicySet(),
+    )
+    overlay = apply_exception_set(
         compilation.normalized_program,
         snapshot,
-        effective_policies,
+        exceptions,
+        context,
     )
-    problem = build_allocation_problem(compilation.normalized_program, graph)
+    effective_compilation = compile_program(overlay.effective_program)
+    if effective_compilation.normalized_program is None:
+        diagnostics = (
+            *compilation.diagnostics,
+            *policy_resolution.diagnostics,
+            *overlay.diagnostics,
+            *effective_compilation.diagnostics,
+        )
+        return ProgramSolveResult(
+            status=OutcomeStatus.INVALID_PROGRAM,
+            compilation=compilation,
+            effective_compilation=effective_compilation,
+            policy_resolution=policy_resolution,
+            exception_overlay=overlay,
+            diagnostics=diagnostics,
+        )
+    effective_policies = policy_resolution.effective_policy
+    graph = build_eligibility_graph(
+        effective_compilation.normalized_program,
+        overlay.effective_evidence,
+        effective_policies,
+        overlay,
+        context,
+    )
+    problem = build_allocation_problem(
+        effective_compilation.normalized_program,
+        graph,
+        overlay,
+    )
     run = solve_allocation(problem, backend, objective, limits)
     status = (
         run.solution_set.primary.root_outcome.status
@@ -200,20 +258,28 @@ def solve_program(
     )
     diagnostics = (
         *compilation.diagnostics,
+        *effective_compilation.diagnostics,
+        *policy_resolution.diagnostics,
+        *overlay.diagnostics,
         *graph.diagnostics,
         *run.diagnostics,
     )
     return ProgramSolveResult(
         status=status,
         compilation=compilation,
+        effective_compilation=effective_compilation,
+        policy_resolution=policy_resolution,
+        exception_overlay=overlay,
         eligibility_graph=graph,
         run=run,
         diagnostics=diagnostics,
         semantic_fingerprint=semantic_fingerprint(
             {
-                "compilation": compilation.semantic_fingerprint,
-                "evidence": snapshot,
-                "policies": effective_policies,
+                "compilation": effective_compilation.semantic_fingerprint,
+                "evidence": overlay.effective_evidence,
+                "policies": policy_resolution.semantic_fingerprint,
+                "exceptions": overlay.semantic_fingerprint,
+                "context": context,
                 "run": run.semantic_fingerprint,
             }
         ),
@@ -331,23 +397,72 @@ def compare_program(
     ),
     objective: ObjectiveProfile | None = None,
     limits: SolveLimits | None = None,
+    *,
+    policy_stack: PolicyStack | None = None,
+    exceptions: ExceptionSetVersion | None = None,
+    context: TemporalContext | None = None,
 ) -> ProgramSolverComparison:
+    context = context or TemporalContext()
     compilation = compile_program(program)
     if compilation.normalized_program is None:
         return ProgramSolverComparison(
             compilation=compilation,
             diagnostics=compilation.diagnostics,
         )
-    effective_policies = policies or EvidencePolicySet()
-    graph = build_eligibility_graph(
+    applicability = effective_interval_diagnostic(
+        compilation.normalized_program.effective_interval, context,
+        code="VER-E003", entity_type="Requirement program version",
+        entity_id=f"{compilation.normalized_program.program_id}:{compilation.normalized_program.version}",
+    )
+    if applicability is not None:
+        return ProgramSolverComparison(
+            compilation=compilation,
+            diagnostics=(*compilation.diagnostics, applicability),
+        )
+    policy_resolution = resolve_policy_stack(
+        policy_stack,
+        context,
+        policies or EvidencePolicySet(),
+    )
+    overlay = apply_exception_set(
         compilation.normalized_program,
         snapshot,
-        effective_policies,
+        exceptions,
+        context,
     )
-    problem = build_allocation_problem(compilation.normalized_program, graph)
+    effective_compilation = compile_program(overlay.effective_program)
+    if effective_compilation.normalized_program is None:
+        diagnostics = (
+            *compilation.diagnostics,
+            *policy_resolution.diagnostics,
+            *overlay.diagnostics,
+            *effective_compilation.diagnostics,
+        )
+        return ProgramSolverComparison(
+            compilation=compilation,
+            effective_compilation=effective_compilation,
+            policy_resolution=policy_resolution,
+            exception_overlay=overlay,
+            diagnostics=diagnostics,
+        )
+    graph = build_eligibility_graph(
+        effective_compilation.normalized_program,
+        overlay.effective_evidence,
+        policy_resolution.effective_policy,
+        overlay,
+        context,
+    )
+    problem = build_allocation_problem(
+        effective_compilation.normalized_program,
+        graph,
+        overlay,
+    )
     comparison = compare_backends(problem, backends, objective, limits)
     diagnostics = (
         *compilation.diagnostics,
+        *effective_compilation.diagnostics,
+        *policy_resolution.diagnostics,
+        *overlay.diagnostics,
         *graph.diagnostics,
         *(
             diagnostic
@@ -357,15 +472,21 @@ def compare_program(
     )
     return ProgramSolverComparison(
         compilation=compilation,
+        effective_compilation=effective_compilation,
+        policy_resolution=policy_resolution,
+        exception_overlay=overlay,
         eligibility_graph=graph,
         comparison=comparison,
         diagnostics=diagnostics,
         semantic_fingerprint=semantic_fingerprint(
             {
-                "compilation": compilation.semantic_fingerprint,
-                "evidence": snapshot,
-                "policies": effective_policies,
+                "compilation": effective_compilation.semantic_fingerprint,
+                "evidence": overlay.effective_evidence,
+                "policies": policy_resolution.semantic_fingerprint,
+                "exceptions": overlay.semantic_fingerprint,
+                "context": context,
                 "comparison": comparison.semantic_fingerprint,
             }
         ),
     )
+
