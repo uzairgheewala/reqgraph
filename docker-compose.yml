@@ -3,11 +3,28 @@ services:
     build:
       context: .
       dockerfile: docker/server.Dockerfile
-    command: python apps/server/manage.py runserver 0.0.0.0:8000
+    environment:
+      REQGRAPH_SECRET_KEY: ${REQGRAPH_SECRET_KEY:-development-compose-secret}
+      REQGRAPH_RUNTIME_WORKERS: ${REQGRAPH_RUNTIME_WORKERS:-2}
+      REQGRAPH_MAX_REQUEST_BYTES: ${REQGRAPH_MAX_REQUEST_BYTES:-5000000}
+      REQGRAPH_MAX_ARTIFACT_BYTES: ${REQGRAPH_MAX_ARTIFACT_BYTES:-10000000}
+    volumes:
+      - reqgraph-data:/data
     ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   studio:
     build:
-      context: ./apps/studio
-      dockerfile: ../../docker/studio.Dockerfile
-    ports: ["5173:5173"]
-    depends_on: [server]
+      context: .
+      dockerfile: docker/studio.Dockerfile
+    ports: ["8080:80"]
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  reqgraph-data:

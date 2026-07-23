@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "scenario-benchmark-suite.v1",
+      "default": "scenario-benchmark-suite.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "suite_name": {
+      "default": "scenario-smoke",
+      "title": "Suite Name",
+      "type": "string"
+    },
+    "scenario_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Scenario Ids",
+      "type": "array"
+    },
+    "warmups": {
+      "default": 1,
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Warmups",
+      "type": "integer"
+    },
+    "iterations": {
+      "default": 5,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Iterations",
+      "type": "integer"
+    }
+  },
+  "title": "ScenarioBenchmarkSuiteSpec",
+  "type": "object"
+}

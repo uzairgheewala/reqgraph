@@ -1,0 +1,2009 @@
+{
+  "schema_version": "schema-compatibility-report.v1",
+  "baseline_version": "0.4.0",
+  "candidate_version": "1.0.0",
+  "compatible": true,
+  "changes": [
+    {
+      "schema_name": "benchmark-comparison.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "BenchmarkRegression": {
+            "additionalProperties": false,
+            "properties": {
+              "case_id": {
+                "title": "Case Id",
+                "type": "string"
+              },
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "baseline_ms": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Baseline Ms"
+              },
+              "candidate_ms": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Ms"
+              },
+              "change_percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Change Percent"
+              },
+              "status": {
+                "$ref": "#/$defs/RegressionStatus"
+              },
+              "threshold_percent": {
+                "title": "Threshold Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "case_id",
+              "stage",
+              "status",
+              "threshold_percent"
+            ],
+            "title": "BenchmarkRegression",
+            "type": "object"
+          },
+          "RegressionStatus": {
+            "enum": [
+              "improved",
+              "stable",
+              "regressed",
+              "missing"
+            ],
+            "title": "RegressionStatus",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "benchmark-comparison.v1",
+            "default": "benchmark-comparison.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "baseline_report_id": {
+            "title": "Baseline Report Id",
+            "type": "string"
+          },
+          "candidate_report_id": {
+            "title": "Candidate Report Id",
+            "type": "string"
+          },
+          "regressions": {
+            "items": {
+              "$ref": "#/$defs/BenchmarkRegression"
+            },
+            "title": "Regressions",
+            "type": "array"
+          },
+          "has_regressions": {
+            "title": "Has Regressions",
+            "type": "boolean"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "baseline_report_id",
+          "candidate_report_id",
+          "regressions",
+          "has_regressions",
+          "semantic_fingerprint"
+        ],
+        "title": "BenchmarkComparison",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "benchmark-report.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "BenchmarkCaseResult": {
+            "additionalProperties": false,
+            "properties": {
+              "case_id": {
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+                "title": "Case Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "backend": {
+                "$ref": "#/$defs/SolverBackendName"
+              },
+              "warmup_iterations": {
+                "minimum": 0,
+                "title": "Warmup Iterations",
+                "type": "integer"
+              },
+              "measured_iterations": {
+                "minimum": 1,
+                "title": "Measured Iterations",
+                "type": "integer"
+              },
+              "total": {
+                "$ref": "#/$defs/DistributionSummary"
+              },
+              "stages": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/DistributionSummary"
+                },
+                "title": "Stages",
+                "type": "object"
+              },
+              "samples": {
+                "items": {
+                  "$ref": "#/$defs/BenchmarkSample"
+                },
+                "title": "Samples",
+                "type": "array"
+              },
+              "last_trace": {
+                "$ref": "#/$defs/TraceBundle"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Tags",
+                "type": "array",
+                "uniqueItems": true
+              },
+              "semantic_fingerprint": {
+                "title": "Semantic Fingerprint",
+                "type": "string"
+              }
+            },
+            "required": [
+              "case_id",
+              "title",
+              "backend",
+              "warmup_iterations",
+              "measured_iterations",
+              "total",
+              "stages",
+              "samples",
+              "last_trace",
+              "tags",
+              "semantic_fingerprint"
+            ],
+            "title": "BenchmarkCaseResult",
+            "type": "object"
+          },
+          "BenchmarkEnvironment": {
+            "additionalProperties": false,
+            "properties": {
+              "python": {
+                "title": "Python",
+                "type": "string"
+              },
+              "implementation": {
+                "title": "Implementation",
+                "type": "string"
+              },
+              "platform": {
+                "title": "Platform",
+                "type": "string"
+              },
+              "machine": {
+                "title": "Machine",
+                "type": "string"
+              },
+              "processor": {
+                "title": "Processor",
+                "type": "string"
+              },
+              "reqgraph_version": {
+                "title": "Reqgraph Version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "python",
+              "implementation",
+              "platform",
+              "machine",
+              "processor",
+              "reqgraph_version"
+            ],
+            "title": "BenchmarkEnvironment",
+            "type": "object"
+          },
+          "BenchmarkSample": {
+            "additionalProperties": false,
+            "properties": {
+              "iteration": {
+                "minimum": 1,
+                "title": "Iteration",
+                "type": "integer"
+              },
+              "duration_ms": {
+                "minimum": 0,
+                "title": "Duration Ms",
+                "type": "number"
+              },
+              "stage_duration_ms": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "title": "Stage Duration Ms",
+                "type": "object"
+              },
+              "audit_status": {
+                "title": "Audit Status",
+                "type": "string"
+              },
+              "backend_selected": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Backend Selected"
+              },
+              "trace_id": {
+                "title": "Trace Id",
+                "type": "string"
+              },
+              "semantic_fingerprint": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Semantic Fingerprint"
+              }
+            },
+            "required": [
+              "iteration",
+              "duration_ms",
+              "stage_duration_ms",
+              "audit_status",
+              "trace_id"
+            ],
+            "title": "BenchmarkSample",
+            "type": "object"
+          },
+          "Diagnostic": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "severity": {
+                "$ref": "#/$defs/Severity"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourceSpan"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "entity_refs": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "title": "Entity Refs",
+                "type": "array"
+              },
+              "details": {
+                "additionalProperties": true,
+                "title": "Details",
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "severity",
+              "message"
+            ],
+            "title": "Diagnostic",
+            "type": "object"
+          },
+          "DistributionSummary": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "minimum": 0,
+                "title": "Count",
+                "type": "integer"
+              },
+              "minimum_ms": {
+                "minimum": 0,
+                "title": "Minimum Ms",
+                "type": "number"
+              },
+              "median_ms": {
+                "minimum": 0,
+                "title": "Median Ms",
+                "type": "number"
+              },
+              "mean_ms": {
+                "minimum": 0,
+                "title": "Mean Ms",
+                "type": "number"
+              },
+              "p95_ms": {
+                "minimum": 0,
+                "title": "P95 Ms",
+                "type": "number"
+              },
+              "maximum_ms": {
+                "minimum": 0,
+                "title": "Maximum Ms",
+                "type": "number"
+              },
+              "stdev_ms": {
+                "minimum": 0,
+                "title": "Stdev Ms",
+                "type": "number"
+              }
+            },
+            "required": [
+              "count",
+              "minimum_ms",
+              "median_ms",
+              "mean_ms",
+              "p95_ms",
+              "maximum_ms",
+              "stdev_ms"
+            ],
+            "title": "DistributionSummary",
+            "type": "object"
+          },
+          "Severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "SolverBackendName": {
+            "enum": [
+              "auto",
+              "greedy",
+              "exhaustive",
+              "matching",
+              "cp_sat"
+            ],
+            "title": "SolverBackendName",
+            "type": "string"
+          },
+          "SourcePosition": {
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "minimum": 1,
+                "title": "Line",
+                "type": "integer"
+              },
+              "column": {
+                "minimum": 1,
+                "title": "Column",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "line",
+              "column"
+            ],
+            "title": "SourcePosition",
+            "type": "object"
+          },
+          "SourceSpan": {
+            "additionalProperties": false,
+            "properties": {
+              "source_name": {
+                "default": "<memory>",
+                "title": "Source Name",
+                "type": "string"
+              },
+              "start": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourcePosition"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourcePosition"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "json_path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Json Path"
+              }
+            },
+            "title": "SourceSpan",
+            "type": "object"
+          },
+          "SpanStatus": {
+            "enum": [
+              "ok",
+              "error",
+              "cancelled"
+            ],
+            "title": "SpanStatus",
+            "type": "string"
+          },
+          "StageMetric": {
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "invocation": {
+                "minimum": 1,
+                "title": "Invocation",
+                "type": "integer"
+              },
+              "status": {
+                "$ref": "#/$defs/SpanStatus"
+              },
+              "started_offset_ms": {
+                "minimum": 0,
+                "title": "Started Offset Ms",
+                "type": "number"
+              },
+              "duration_ms": {
+                "minimum": 0,
+                "title": "Duration Ms",
+                "type": "number"
+              },
+              "attributes": {
+                "additionalProperties": true,
+                "title": "Attributes",
+                "type": "object"
+              }
+            },
+            "required": [
+              "stage",
+              "invocation",
+              "status",
+              "started_offset_ms",
+              "duration_ms"
+            ],
+            "title": "StageMetric",
+            "type": "object"
+          },
+          "TraceBundle": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "const": "trace-bundle.v1",
+                "default": "trace-bundle.v1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "trace_id": {
+                "title": "Trace Id",
+                "type": "string"
+              },
+              "operation": {
+                "title": "Operation",
+                "type": "string"
+              },
+              "started_at": {
+                "format": "date-time",
+                "title": "Started At",
+                "type": "string"
+              },
+              "ended_at": {
+                "format": "date-time",
+                "title": "Ended At",
+                "type": "string"
+              },
+              "duration_ms": {
+                "minimum": 0,
+                "title": "Duration Ms",
+                "type": "number"
+              },
+              "status": {
+                "$ref": "#/$defs/SpanStatus"
+              },
+              "stages": {
+                "items": {
+                  "$ref": "#/$defs/StageMetric"
+                },
+                "title": "Stages",
+                "type": "array"
+              },
+              "events": {
+                "items": {
+                  "$ref": "#/$defs/TraceEvent"
+                },
+                "title": "Events",
+                "type": "array"
+              },
+              "diagnostics": {
+                "default": [],
+                "items": {
+                  "$ref": "#/$defs/Diagnostic"
+                },
+                "title": "Diagnostics",
+                "type": "array"
+              },
+              "attributes": {
+                "additionalProperties": true,
+                "title": "Attributes",
+                "type": "object"
+              },
+              "semantic_fingerprint": {
+                "title": "Semantic Fingerprint",
+                "type": "string"
+              }
+            },
+            "required": [
+              "trace_id",
+              "operation",
+              "started_at",
+              "ended_at",
+              "duration_ms",
+              "status",
+              "stages",
+              "events",
+              "semantic_fingerprint"
+            ],
+            "title": "TraceBundle",
+            "type": "object"
+          },
+          "TraceEvent": {
+            "additionalProperties": false,
+            "properties": {
+              "sequence": {
+                "minimum": 1,
+                "title": "Sequence",
+                "type": "integer"
+              },
+              "timestamp": {
+                "format": "date-time",
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "offset_ms": {
+                "minimum": 0,
+                "title": "Offset Ms",
+                "type": "number"
+              },
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "event": {
+                "title": "Event",
+                "type": "string"
+              },
+              "attributes": {
+                "additionalProperties": true,
+                "title": "Attributes",
+                "type": "object"
+              }
+            },
+            "required": [
+              "sequence",
+              "timestamp",
+              "offset_ms",
+              "stage",
+              "event"
+            ],
+            "title": "TraceEvent",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "benchmark-report.v1",
+            "default": "benchmark-report.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "report_id": {
+            "title": "Report Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "suite_name": {
+            "title": "Suite Name",
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/$defs/BenchmarkEnvironment"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/$defs/BenchmarkCaseResult"
+            },
+            "title": "Cases",
+            "type": "array"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_id",
+          "created_at",
+          "suite_name",
+          "environment",
+          "cases",
+          "semantic_fingerprint"
+        ],
+        "title": "BenchmarkReport",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "compatibility-manifest.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "compatibility-manifest.v1",
+            "default": "compatibility-manifest.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "package_version": {
+            "title": "Package Version",
+            "type": "string"
+          },
+          "schema_fingerprints": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Schema Fingerprints",
+            "type": "object"
+          },
+          "public_schemas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Public Schemas",
+            "type": "array"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "package_version",
+          "schema_fingerprints",
+          "public_schemas",
+          "semantic_fingerprint"
+        ],
+        "title": "CompatibilityManifest",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "execution-artifact.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "ArtifactKind": {
+            "enum": [
+              "result",
+              "trace",
+              "error",
+              "log"
+            ],
+            "title": "ArtifactKind",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "execution-artifact.v1",
+            "default": "execution-artifact.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/$defs/ArtifactKind"
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "byte_size": {
+            "minimum": 0,
+            "title": "Byte Size",
+            "type": "integer"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "job_id",
+          "kind",
+          "content_type",
+          "payload",
+          "created_at",
+          "byte_size",
+          "semantic_fingerprint"
+        ],
+        "title": "ExecutionArtifact",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "execution-job.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "ExecutionStatus": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ],
+            "title": "ExecutionStatus",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "execution-job.v1",
+            "default": "execution-job.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/ExecutionStatus"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Finished At"
+          },
+          "cancel_requested": {
+            "default": false,
+            "title": "Cancel Requested",
+            "type": "boolean"
+          },
+          "progress": {
+            "default": 0.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress",
+            "type": "number"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Message"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Trace Id"
+          },
+          "result_artifact_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Result Artifact Id"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error Code"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error Message"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "kind",
+          "status",
+          "created_at",
+          "updated_at",
+          "semantic_fingerprint"
+        ],
+        "title": "ExecutionJob",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "execution-request.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "execution-request.v1",
+            "default": "execution-request.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          }
+        },
+        "required": [
+          "kind",
+          "payload"
+        ],
+        "title": "ExecutionRequest",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "scenario-benchmark-suite.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "scenario-benchmark-suite.v1",
+            "default": "scenario-benchmark-suite.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "suite_name": {
+            "default": "scenario-smoke",
+            "title": "Suite Name",
+            "type": "string"
+          },
+          "scenario_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Scenario Ids",
+            "type": "array"
+          },
+          "warmups": {
+            "default": 1,
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Warmups",
+            "type": "integer"
+          },
+          "iterations": {
+            "default": 5,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Iterations",
+            "type": "integer"
+          }
+        },
+        "title": "ScenarioBenchmarkSuiteSpec",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "schema-compatibility-report.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "CompatibilityImpact": {
+            "enum": [
+              "additive",
+              "breaking",
+              "informational"
+            ],
+            "title": "CompatibilityImpact",
+            "type": "string"
+          },
+          "SchemaChange": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_name": {
+                "title": "Schema Name",
+                "type": "string"
+              },
+              "path": {
+                "title": "Path",
+                "type": "string"
+              },
+              "impact": {
+                "$ref": "#/$defs/CompatibilityImpact"
+              },
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "before": {
+                "default": null,
+                "title": "Before"
+              },
+              "after": {
+                "default": null,
+                "title": "After"
+              }
+            },
+            "required": [
+              "schema_name",
+              "path",
+              "impact",
+              "code",
+              "message"
+            ],
+            "title": "SchemaChange",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "schema-compatibility-report.v1",
+            "default": "schema-compatibility-report.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "baseline_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Baseline Version"
+          },
+          "candidate_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Candidate Version"
+          },
+          "compatible": {
+            "title": "Compatible",
+            "type": "boolean"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/$defs/SchemaChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "breaking_count": {
+            "minimum": 0,
+            "title": "Breaking Count",
+            "type": "integer"
+          },
+          "additive_count": {
+            "minimum": 0,
+            "title": "Additive Count",
+            "type": "integer"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "compatible",
+          "changes",
+          "breaking_count",
+          "additive_count",
+          "semantic_fingerprint"
+        ],
+        "title": "SchemaCompatibilityReport",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "trace-bundle.v1",
+      "path": "/",
+      "impact": "additive",
+      "code": "PUBLIC_SCHEMA_ADDED",
+      "message": "A new public schema was added to the registry.",
+      "after": {
+        "$defs": {
+          "Diagnostic": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "severity": {
+                "$ref": "#/$defs/Severity"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourceSpan"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "entity_refs": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "title": "Entity Refs",
+                "type": "array"
+              },
+              "details": {
+                "additionalProperties": true,
+                "title": "Details",
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "severity",
+              "message"
+            ],
+            "title": "Diagnostic",
+            "type": "object"
+          },
+          "Severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "SourcePosition": {
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "minimum": 1,
+                "title": "Line",
+                "type": "integer"
+              },
+              "column": {
+                "minimum": 1,
+                "title": "Column",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "line",
+              "column"
+            ],
+            "title": "SourcePosition",
+            "type": "object"
+          },
+          "SourceSpan": {
+            "additionalProperties": false,
+            "properties": {
+              "source_name": {
+                "default": "<memory>",
+                "title": "Source Name",
+                "type": "string"
+              },
+              "start": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourcePosition"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourcePosition"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "json_path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Json Path"
+              }
+            },
+            "title": "SourceSpan",
+            "type": "object"
+          },
+          "SpanStatus": {
+            "enum": [
+              "ok",
+              "error",
+              "cancelled"
+            ],
+            "title": "SpanStatus",
+            "type": "string"
+          },
+          "StageMetric": {
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "invocation": {
+                "minimum": 1,
+                "title": "Invocation",
+                "type": "integer"
+              },
+              "status": {
+                "$ref": "#/$defs/SpanStatus"
+              },
+              "started_offset_ms": {
+                "minimum": 0,
+                "title": "Started Offset Ms",
+                "type": "number"
+              },
+              "duration_ms": {
+                "minimum": 0,
+                "title": "Duration Ms",
+                "type": "number"
+              },
+              "attributes": {
+                "additionalProperties": true,
+                "title": "Attributes",
+                "type": "object"
+              }
+            },
+            "required": [
+              "stage",
+              "invocation",
+              "status",
+              "started_offset_ms",
+              "duration_ms"
+            ],
+            "title": "StageMetric",
+            "type": "object"
+          },
+          "TraceEvent": {
+            "additionalProperties": false,
+            "properties": {
+              "sequence": {
+                "minimum": 1,
+                "title": "Sequence",
+                "type": "integer"
+              },
+              "timestamp": {
+                "format": "date-time",
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "offset_ms": {
+                "minimum": 0,
+                "title": "Offset Ms",
+                "type": "number"
+              },
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "event": {
+                "title": "Event",
+                "type": "string"
+              },
+              "attributes": {
+                "additionalProperties": true,
+                "title": "Attributes",
+                "type": "object"
+              }
+            },
+            "required": [
+              "sequence",
+              "timestamp",
+              "offset_ms",
+              "stage",
+              "event"
+            ],
+            "title": "TraceEvent",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "trace-bundle.v1",
+            "default": "trace-bundle.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "title": "Ended At",
+            "type": "string"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "status": {
+            "$ref": "#/$defs/SpanStatus"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/$defs/StageMetric"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/$defs/TraceEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "diagnostics": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Diagnostic"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "operation",
+          "started_at",
+          "ended_at",
+          "duration_ms",
+          "status",
+          "stages",
+          "events",
+          "semantic_fingerprint"
+        ],
+        "title": "TraceBundle",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-replay-result.v1",
+      "path": "/$defs/SpanStatus",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "enum": [
+          "ok",
+          "error",
+          "cancelled"
+        ],
+        "title": "SpanStatus",
+        "type": "string"
+      }
+    },
+    {
+      "schema_name": "audit-replay-result.v1",
+      "path": "/$defs/StageMetric",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "invocation": {
+            "minimum": 1,
+            "title": "Invocation",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/$defs/SpanStatus"
+          },
+          "started_offset_ms": {
+            "minimum": 0,
+            "title": "Started Offset Ms",
+            "type": "number"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "stage",
+          "invocation",
+          "status",
+          "started_offset_ms",
+          "duration_ms"
+        ],
+        "title": "StageMetric",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-replay-result.v1",
+      "path": "/$defs/TraceBundle",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "trace-bundle.v1",
+            "default": "trace-bundle.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "title": "Ended At",
+            "type": "string"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "status": {
+            "$ref": "#/$defs/SpanStatus"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/$defs/StageMetric"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/$defs/TraceEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "diagnostics": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Diagnostic"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "operation",
+          "started_at",
+          "ended_at",
+          "duration_ms",
+          "status",
+          "stages",
+          "events",
+          "semantic_fingerprint"
+        ],
+        "title": "TraceBundle",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-replay-result.v1",
+      "path": "/$defs/TraceEvent",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "sequence": {
+            "minimum": 1,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "offset_ms": {
+            "minimum": 0,
+            "title": "Offset Ms",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sequence",
+          "timestamp",
+          "offset_ms",
+          "stage",
+          "event"
+        ],
+        "title": "TraceEvent",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-replay-result.v1",
+      "path": "/$defs/AuditResult/properties/trace_bundle",
+      "impact": "additive",
+      "code": "SCHEMA_PROPERTY_ADDED",
+      "message": "A public property was added.",
+      "after": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TraceBundle"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    {
+      "schema_name": "audit-result.v1",
+      "path": "/properties/trace_bundle",
+      "impact": "additive",
+      "code": "SCHEMA_PROPERTY_ADDED",
+      "message": "A public property was added.",
+      "after": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TraceBundle"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    {
+      "schema_name": "audit-result.v1",
+      "path": "/$defs/SpanStatus",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "enum": [
+          "ok",
+          "error",
+          "cancelled"
+        ],
+        "title": "SpanStatus",
+        "type": "string"
+      }
+    },
+    {
+      "schema_name": "audit-result.v1",
+      "path": "/$defs/StageMetric",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "invocation": {
+            "minimum": 1,
+            "title": "Invocation",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/$defs/SpanStatus"
+          },
+          "started_offset_ms": {
+            "minimum": 0,
+            "title": "Started Offset Ms",
+            "type": "number"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "stage",
+          "invocation",
+          "status",
+          "started_offset_ms",
+          "duration_ms"
+        ],
+        "title": "StageMetric",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-result.v1",
+      "path": "/$defs/TraceBundle",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "trace-bundle.v1",
+            "default": "trace-bundle.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "title": "Ended At",
+            "type": "string"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "status": {
+            "$ref": "#/$defs/SpanStatus"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/$defs/StageMetric"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/$defs/TraceEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "diagnostics": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Diagnostic"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          },
+          "semantic_fingerprint": {
+            "title": "Semantic Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "operation",
+          "started_at",
+          "ended_at",
+          "duration_ms",
+          "status",
+          "stages",
+          "events",
+          "semantic_fingerprint"
+        ],
+        "title": "TraceBundle",
+        "type": "object"
+      }
+    },
+    {
+      "schema_name": "audit-result.v1",
+      "path": "/$defs/TraceEvent",
+      "impact": "additive",
+      "code": "SCHEMA_DEFINITION_ADDED",
+      "message": "A schema definition was added.",
+      "after": {
+        "additionalProperties": false,
+        "properties": {
+          "sequence": {
+            "minimum": 1,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "offset_ms": {
+            "minimum": 0,
+            "title": "Offset Ms",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sequence",
+          "timestamp",
+          "offset_ms",
+          "stage",
+          "event"
+        ],
+        "title": "TraceEvent",
+        "type": "object"
+      }
+    }
+  ],
+  "breaking_count": 0,
+  "additive_count": 19,
+  "semantic_fingerprint": "sha256:a4cd40edcb75a07da592b8aedf51dc5ecab7a2237745bc84b4c0106d4f899d6c"
+}

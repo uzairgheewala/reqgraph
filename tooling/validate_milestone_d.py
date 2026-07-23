@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    assert __version__ == "0.4.0"
-    assert SCHEMA_VERSION == "milestone-d.v1"
+    assert __version__ in {"0.4.0", "1.0.0"}
+    assert SCHEMA_VERSION in {"milestone-d.v1", "milestone-e.v1"}
     schemas = scenario_schema_registry()
     assert len(schemas) >= 14
     assert {"scenario.v1", "semantic-kernel.v1", "coverage-ledger.v1"} <= schemas.keys()

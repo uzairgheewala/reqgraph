@@ -1,0 +1,709 @@
+{
+  "schema_version": "milestone-e-delta-manifest.v1",
+  "milestone": "E",
+  "version": "1.0.0",
+  "base": {
+    "milestone": "D",
+    "version": "0.4.0",
+    "tree_sha256": "577530704f9ae3a7fb33af5b2ad6116ac7e4bf1352fb8117c0aea9c84f728191",
+    "tree_hash_algorithm": "sha256 over sorted path\\0file_sha256\\n records",
+    "milestone_d_delta_sha256": "81e9f55ca55fa4d21a2150a53ef37cbdf7f8871a0dbf7f94e6f67f5f4811b456"
+  },
+  "overlay_policy": "Apply at the root of a completed Milestone D repository. Only added and modified files are included.",
+  "counts": {
+    "added": 49,
+    "changed": 44,
+    "deleted": 0,
+    "payload_files": 93
+  },
+  "added": [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "apps/server/api/runtime.py",
+    "apps/studio/src/components/ReleaseLab.tsx",
+    "benchmarks/README.md",
+    "benchmarks/budgets.json",
+    "benchmarks/suites/smoke.yaml",
+    "benchmarks/suites/solver-core.yaml",
+    "compatibility/baselines/0.4.0.json",
+    "compatibility/latest-report.json",
+    "docker/nginx.conf",
+    "docs/BENCHMARKING.md",
+    "docs/DEPLOYMENT.md",
+    "docs/EXTENDING_REQGRAPH.md",
+    "docs/MIGRATION_1_0.md",
+    "docs/MILESTONE_E.md",
+    "docs/PUBLIC_API.md",
+    "docs/RELEASE_CHECKLIST.md",
+    "docs/adr/ADR-019.md",
+    "docs/adr/ADR-020.md",
+    "docs/adr/ADR-021.md",
+    "docs/adr/ADR-022.md",
+    "docs/adr/ADR-023.md",
+    "docs/adr/ADR-024.md",
+    "docs/architecture/OPERATIONS.md",
+    "packages/reqgraph-core/src/reqgraph/benchmarking.py",
+    "packages/reqgraph-core/src/reqgraph/compatibility.py",
+    "packages/reqgraph-core/src/reqgraph/py.typed",
+    "packages/reqgraph-core/src/reqgraph/runtime.py",
+    "packages/reqgraph-core/src/reqgraph/telemetry.py",
+    "packages/reqgraph-core/tests/test_runtime_benchmarking_and_compatibility.py",
+    "packages/reqgraph-scenarios/src/reqgraph_scenarios/benchmarking.py",
+    "packages/reqgraph-scenarios/src/reqgraph_scenarios/py.typed",
+    "schemas/benchmark-comparison.v1.json",
+    "schemas/benchmark-report.v1.json",
+    "schemas/compatibility-manifest.v1.json",
+    "schemas/execution-artifact.v1.json",
+    "schemas/execution-job.v1.json",
+    "schemas/execution-request.v1.json",
+    "schemas/scenario-benchmark-suite.v1.json",
+    "schemas/schema-compatibility-report.v1.json",
+    "schemas/trace-bundle.v1.json",
+    "tooling/check_schema_compatibility.py",
+    "tooling/compare_benchmarks.py",
+    "tooling/run_benchmarks.py",
+    "tooling/validate_milestone_e.py"
+  ],
+  "changed": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "IMPLEMENTATION_REPORT.md",
+    "MANIFEST.json",
+    "Makefile",
+    "README.md",
+    "apps/server/api/urls.py",
+    "apps/server/api/views.py",
+    "apps/server/config/middleware.py",
+    "apps/server/config/settings.py",
+    "apps/server/tests/test_api.py",
+    "apps/studio/package.json",
+    "apps/studio/src/App.tsx",
+    "apps/studio/src/api.ts",
+    "apps/studio/src/styles.css",
+    "apps/studio/src/types.ts",
+    "docker-compose.yml",
+    "docker/server.Dockerfile",
+    "docker/studio.Dockerfile",
+    "examples/scenarios/corpus/AGG-001.yaml",
+    "examples/scenarios/corpus/ALC-002.yaml",
+    "examples/scenarios/corpus/CON-001.yaml",
+    "examples/scenarios/corpus/ELG-001.yaml",
+    "examples/scenarios/corpus/EXC-001.yaml",
+    "examples/scenarios/corpus/EXP-001.yaml",
+    "examples/scenarios/corpus/OBJ-001.yaml",
+    "examples/scenarios/corpus/POL-001.yaml",
+    "examples/scenarios/corpus/REQ-001.yaml",
+    "examples/scenarios/corpus/UNK-001.yaml",
+    "packages/reqgraph-core/src/reqgraph/__init__.py",
+    "packages/reqgraph-core/src/reqgraph/audit.py",
+    "packages/reqgraph-core/src/reqgraph/cli.py",
+    "packages/reqgraph-core/src/reqgraph/schemas.py",
+    "packages/reqgraph-core/src/reqgraph/version.py",
+    "packages/reqgraph-scenarios/pyproject.toml",
+    "packages/reqgraph-scenarios/src/reqgraph_scenarios/__init__.py",
+    "packages/reqgraph-scenarios/src/reqgraph_scenarios/cli.py",
+    "packages/reqgraph-scenarios/src/reqgraph_scenarios/schemas.py",
+    "packages/reqgraph-scenarios/tests/test_scenarios.py",
+    "pyproject.toml",
+    "schemas/audit-replay-result.v1.json",
+    "schemas/audit-result.v1.json",
+    "tooling/validate_milestone_c.py",
+    "tooling/validate_milestone_d.py"
+  ],
+  "deleted": [],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "changed",
+      "size": 2559,
+      "sha256": "347ede60efe3cea6b96f6dc5c22b1b0fb09a4a3ae417c551051a33f3b3831f4e"
+    },
+    {
+      "path": ".gitignore",
+      "change": "changed",
+      "size": 181,
+      "sha256": "6e5dba5d8c8adef42c6f7badc9c56d511a59cff130cab3d6129247c2dfb22348"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "change": "added",
+      "size": 1408,
+      "sha256": "0c833ce1da99499cb25b393973685113d04236fb9117fe6dde3f0d9b856d2098"
+    },
+    {
+      "path": "CITATION.cff",
+      "change": "added",
+      "size": 366,
+      "sha256": "9b950aca934f27170e3d552813557d32a5625fabf2c383fa07397f99f50dbaec"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "change": "added",
+      "size": 526,
+      "sha256": "bcc6f48fdf5ba82edabc535830e4898776ed3d5aceedfad39bd6204d33e8c8fc"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "change": "added",
+      "size": 1000,
+      "sha256": "60f1d878ddb5b42192489dd33d6eb513cb259e6a6fadc13138156c044bbd42ff"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "change": "changed",
+      "size": 9145,
+      "sha256": "eedc87778728f2978b655b2d5b474f575b46f02d39be087d876a1fe3e614598c"
+    },
+    {
+      "path": "MANIFEST.json",
+      "change": "changed",
+      "size": 42937,
+      "sha256": "40dce3bd3f7138eff122b7947db29003d29d27da141950868ed70b0369ac27a2"
+    },
+    {
+      "path": "Makefile",
+      "change": "changed",
+      "size": 1599,
+      "sha256": "08e30811dccf7d8c0bddb418f801b0d97cfaa64eb869421c69ccd8a78167a2c9"
+    },
+    {
+      "path": "README.md",
+      "change": "changed",
+      "size": 7619,
+      "sha256": "d27dacd511f49e72ab7b7524a5f5e4a81af83970c043e1b7c3355cb57115fe20"
+    },
+    {
+      "path": "SECURITY.md",
+      "change": "added",
+      "size": 1075,
+      "sha256": "62ac97e17a09816dfa8e019c0fabcc3ec641d8f2317d97b5bbc2fceb7e44797d"
+    },
+    {
+      "path": "apps/server/api/runtime.py",
+      "change": "added",
+      "size": 4269,
+      "sha256": "d62a1eec2e55973f54b3e110b6f46a7f831cf3549dadb7bde21864268f86f8b2"
+    },
+    {
+      "path": "apps/server/api/urls.py",
+      "change": "changed",
+      "size": 2262,
+      "sha256": "d600aee8866d9ba50502b663920d14515f91532e43cb1ab3a269160afbdcbada"
+    },
+    {
+      "path": "apps/server/api/views.py",
+      "change": "changed",
+      "size": 26860,
+      "sha256": "b0bcb4c09574868f51f4bdaca7553f9ae95c73afcee5a5badc1a0e27d2ea918b"
+    },
+    {
+      "path": "apps/server/config/middleware.py",
+      "change": "changed",
+      "size": 2046,
+      "sha256": "a469b878e3d283d31bd590448586d91fe4fa349520e9ea5cab98bf3aa7d5bcab"
+    },
+    {
+      "path": "apps/server/config/settings.py",
+      "change": "changed",
+      "size": 1437,
+      "sha256": "5953238baab6b0d8472cbcf960742ddd83b3ed5bd3ae5612494272ca18c10770"
+    },
+    {
+      "path": "apps/server/tests/test_api.py",
+      "change": "changed",
+      "size": 13024,
+      "sha256": "1e461f1e4d0e18e95806dd6025b6d92339b7cec3948a9d100492da2b9aa0a7cd"
+    },
+    {
+      "path": "apps/studio/package.json",
+      "change": "changed",
+      "size": 615,
+      "sha256": "9d437ba1ae6d6b810e277c3a21500ee715a91608dced8cccffd9d82b20cb9f78"
+    },
+    {
+      "path": "apps/studio/src/App.tsx",
+      "change": "changed",
+      "size": 16376,
+      "sha256": "f3a41482ff7197eb91e35db4ce2c274c54dbdb4875ec8b0176d982e02a66ce81"
+    },
+    {
+      "path": "apps/studio/src/api.ts",
+      "change": "changed",
+      "size": 4564,
+      "sha256": "da027c6790a87095b6d017abc6c5333e955e2bcc8c3491e7752298422647dcf4"
+    },
+    {
+      "path": "apps/studio/src/components/ReleaseLab.tsx",
+      "change": "added",
+      "size": 7602,
+      "sha256": "ed29f82533e64e4dfa0782659a47ad599623967aa08be5913a31e29dd614fd7b"
+    },
+    {
+      "path": "apps/studio/src/styles.css",
+      "change": "changed",
+      "size": 13827,
+      "sha256": "c0cde6561c8e07f1848a3d703ea8a6fe34c7c6195a692c4e147eca11132816b1"
+    },
+    {
+      "path": "apps/studio/src/types.ts",
+      "change": "changed",
+      "size": 14959,
+      "sha256": "33a8e5122ad2070f327e5b629a7d77d7e3687747062071cfed3da28959528979"
+    },
+    {
+      "path": "benchmarks/README.md",
+      "change": "added",
+      "size": 842,
+      "sha256": "e3acbc727dfce24559ed423010370b7b48c704671e8efc9ca74c5a11f1003c58"
+    },
+    {
+      "path": "benchmarks/budgets.json",
+      "change": "added",
+      "size": 181,
+      "sha256": "cb7f67f964ca9d87db3ebfe62b14f05dd580a48bc6f0d7b0e67583912993049a"
+    },
+    {
+      "path": "benchmarks/suites/smoke.yaml",
+      "change": "added",
+      "size": 158,
+      "sha256": "ee3dd3ec0cb4ea03418cad269a7367130367da83bc5f5e656b508be48285f86c"
+    },
+    {
+      "path": "benchmarks/suites/solver-core.yaml",
+      "change": "added",
+      "size": 144,
+      "sha256": "4ef20cc0b096bafb57fd20242bbb34c3fa224b4dc9aa9fedfa032118350839f3"
+    },
+    {
+      "path": "compatibility/baselines/0.4.0.json",
+      "change": "added",
+      "size": 2434634,
+      "sha256": "f5ef9744251408c3feb4039263e67c683345c017ac7e4db3833d7dc83cc2c15a"
+    },
+    {
+      "path": "compatibility/latest-report.json",
+      "change": "added",
+      "size": 53917,
+      "sha256": "4b9152dbdd7c171c0698a074e2773a44c14b7649690221251d54ef9d1e2f0032"
+    },
+    {
+      "path": "docker-compose.yml",
+      "change": "changed",
+      "size": 854,
+      "sha256": "6b7e5f37ba7bce26c9b7b36ba98f6ee565e32934cfd1f1c49988ee0a3b26aaf3"
+    },
+    {
+      "path": "docker/nginx.conf",
+      "change": "added",
+      "size": 614,
+      "sha256": "a51cd16e1d5c71384ff5b9978fa89edbf05fdec5dc7721fe0643fe90eac5abc0"
+    },
+    {
+      "path": "docker/server.Dockerfile",
+      "change": "changed",
+      "size": 792,
+      "sha256": "7a4d2fa785e6f00ae440c2bf6abcbe9ea89a904658b14477a6b1ef3de5a5bd5e"
+    },
+    {
+      "path": "docker/studio.Dockerfile",
+      "change": "changed",
+      "size": 288,
+      "sha256": "834ca6542d7b8b0f33cb0bd487e10a535a9e3b5ded5b41700304f9cd213e041e"
+    },
+    {
+      "path": "docs/BENCHMARKING.md",
+      "change": "added",
+      "size": 1515,
+      "sha256": "34e6a7a4985b1c42d5de76417620052f60fda6f0caef0a31eca2aafbb2f2cb59"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "change": "added",
+      "size": 922,
+      "sha256": "4a846f5c1c8d2a3b74d0756b2e37f17ad253f9f588c9dd7b11e4c6ba3bf13fb9"
+    },
+    {
+      "path": "docs/EXTENDING_REQGRAPH.md",
+      "change": "added",
+      "size": 786,
+      "sha256": "f476d6b2c95dca634f68724d885f528a01121e5b37ed6e6f10ee3669c6e69a0f"
+    },
+    {
+      "path": "docs/MIGRATION_1_0.md",
+      "change": "added",
+      "size": 870,
+      "sha256": "51242c9ff4c40c3989bf54b4c1a51f1afb822daf12517d351e52ee705d6dcdfe"
+    },
+    {
+      "path": "docs/MILESTONE_E.md",
+      "change": "added",
+      "size": 6378,
+      "sha256": "9e596447ba276a5b771bb4d3d9424ea554e375ce5b3255279471eeca6f9b40e9"
+    },
+    {
+      "path": "docs/PUBLIC_API.md",
+      "change": "added",
+      "size": 1006,
+      "sha256": "62099f61aafdd37de72c785110a43b79989c683fe2cc702648283665457ccca1"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md",
+      "change": "added",
+      "size": 643,
+      "sha256": "27276e907adb8de6082019ff8f77164fc0f12c9449aee56400bb8ae5e6481218"
+    },
+    {
+      "path": "docs/adr/ADR-019.md",
+      "change": "added",
+      "size": 409,
+      "sha256": "55012441ebc1521f86f4e66361654035ddda8678a9f0d4f1dbd6f51f88112e11"
+    },
+    {
+      "path": "docs/adr/ADR-020.md",
+      "change": "added",
+      "size": 423,
+      "sha256": "e2a2bb6e5a0775e4be1eb2dd04ba1fc618dfda2c39df64ae3528676c7ce28fa8"
+    },
+    {
+      "path": "docs/adr/ADR-021.md",
+      "change": "added",
+      "size": 341,
+      "sha256": "0805d40502b181bfa9c1d83db4eb4746a4f6fa870f99287d7e7295e22956a265"
+    },
+    {
+      "path": "docs/adr/ADR-022.md",
+      "change": "added",
+      "size": 353,
+      "sha256": "c8123a6a85192c710440d6dba64624a8c161f28da055db10ef09328b43dacd87"
+    },
+    {
+      "path": "docs/adr/ADR-023.md",
+      "change": "added",
+      "size": 212,
+      "sha256": "a57b7d4aa713f99c6109768df87e1f272fb0a7283c4a52de8133c7285ec9cf85"
+    },
+    {
+      "path": "docs/adr/ADR-024.md",
+      "change": "added",
+      "size": 422,
+      "sha256": "6295926e9799b7720fb0ff6199a8f5273ba2bba684b782339f48a06c20eb14b2"
+    },
+    {
+      "path": "docs/architecture/OPERATIONS.md",
+      "change": "added",
+      "size": 1590,
+      "sha256": "567f9977627ab03e6185984ef58c898080508c2409725593b38653512cbc5c60"
+    },
+    {
+      "path": "examples/scenarios/corpus/AGG-001.yaml",
+      "change": "changed",
+      "size": 3169,
+      "sha256": "98fa57672d25f02ac95dd20ff9b2293213170517b35e439859a4ac73c74c7bbd"
+    },
+    {
+      "path": "examples/scenarios/corpus/ALC-002.yaml",
+      "change": "changed",
+      "size": 3325,
+      "sha256": "60a71ef78950fcf2e40ba8c27871feb1847b8c9bf1573c09742a1b95e96cddb5"
+    },
+    {
+      "path": "examples/scenarios/corpus/CON-001.yaml",
+      "change": "changed",
+      "size": 3133,
+      "sha256": "b417440b4e412b484ff862a73a75e65463d4d363519b5f1259d4677a6150c71d"
+    },
+    {
+      "path": "examples/scenarios/corpus/ELG-001.yaml",
+      "change": "changed",
+      "size": 2615,
+      "sha256": "76bc4140e087ce86f574f4a0b58dc5dac3fbe4114a3f6430a3e40a6dc71d116f"
+    },
+    {
+      "path": "examples/scenarios/corpus/EXC-001.yaml",
+      "change": "changed",
+      "size": 3240,
+      "sha256": "c5b392f74f131c043f4088dba0950dd2d3998c228fe04d21841c81b164fe9968"
+    },
+    {
+      "path": "examples/scenarios/corpus/EXP-001.yaml",
+      "change": "changed",
+      "size": 2892,
+      "sha256": "a0cb1d061bc27821b813dc98d06a6a41e44b48391d11f826eb52415dd7ce5269"
+    },
+    {
+      "path": "examples/scenarios/corpus/OBJ-001.yaml",
+      "change": "changed",
+      "size": 3132,
+      "sha256": "540971d572c4a36c91eca7e94e8d96e36cfda8d17ae77ee82060b667f63749ef"
+    },
+    {
+      "path": "examples/scenarios/corpus/POL-001.yaml",
+      "change": "changed",
+      "size": 3242,
+      "sha256": "1d30fbe898a2cdc4e3c232f33aeb5fb6ec299d3b9f287c6b9c209b32aef7d2db"
+    },
+    {
+      "path": "examples/scenarios/corpus/REQ-001.yaml",
+      "change": "changed",
+      "size": 2980,
+      "sha256": "53478cf318811654062f0c64bbece49cc65004840cac1a10f2b1620341dc6742"
+    },
+    {
+      "path": "examples/scenarios/corpus/UNK-001.yaml",
+      "change": "changed",
+      "size": 2645,
+      "sha256": "cf2f410c5f4563bce1c82b712c6e1b63b61fbec70553256870584716a51d87c8"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/__init__.py",
+      "change": "changed",
+      "size": 1794,
+      "sha256": "0fa937d01279d9b9b57fc68290aed4802c2ec3efd929ec964649dacee24adef3"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/audit.py",
+      "change": "changed",
+      "size": 15419,
+      "sha256": "45da086bf21ccdd0ca9b0b891d92e6e0b69a25050ccf96f090644cce0b9e5343"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/benchmarking.py",
+      "change": "added",
+      "size": 11682,
+      "sha256": "17daa03cdd69575743dab4c6dd3c6d0bea11479d717136fda5f75d3305a6a8fc"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/cli.py",
+      "change": "changed",
+      "size": 9724,
+      "sha256": "321ab7e5bdbe443698b83961ac1b0d39babfb5fb6a3cda3e54bc2e709fec1c17"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/compatibility.py",
+      "change": "added",
+      "size": 17637,
+      "sha256": "f90b91390ba1df2d32830d803e41aace9dd537f9c16ff0cd34201ac49f998504"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/py.typed",
+      "change": "added",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/runtime.py",
+      "change": "added",
+      "size": 22257,
+      "sha256": "2ad76be0dbd5aa2ab9b2ca5c745d8b9e05cd8a7f0a9eb4481379339deb9ed22f"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/schemas.py",
+      "change": "changed",
+      "size": 3312,
+      "sha256": "8c36d4081606494f569ac359e0c63736dd35b2d5278572ac974e4e1c8c233717"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/telemetry.py",
+      "change": "added",
+      "size": 7566,
+      "sha256": "2e9c9480581fd07ee4e585d1a80dc546fde6f001405f15c6aa9c8a31345c16dc"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/version.py",
+      "change": "changed",
+      "size": 56,
+      "sha256": "d9db73b4d5ab89c94357ceb2d8aa83b936d67bbedfdd6296d84e5e69d0dbf445"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_runtime_benchmarking_and_compatibility.py",
+      "change": "added",
+      "size": 9590,
+      "sha256": "172c039d540775f2102e2e1748c00df3304719f9923520e18fa94cd2f70e8e95"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/pyproject.toml",
+      "change": "changed",
+      "size": 1183,
+      "sha256": "8ac2aebf44f241ba1d84a78d517075f5560ec4ca5deaefde690e693d6583fb6a"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/src/reqgraph_scenarios/__init__.py",
+      "change": "changed",
+      "size": 2640,
+      "sha256": "f048ae59ce5fdbeb0db3e9a1e8572ddc23aaa781f58edcba3981efe36fdaae55"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/src/reqgraph_scenarios/benchmarking.py",
+      "change": "added",
+      "size": 2507,
+      "sha256": "01d1232baab2738f8fb18ae1020e31dab4d3ad10583bfaa1cde0750610c0afa9"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/src/reqgraph_scenarios/cli.py",
+      "change": "changed",
+      "size": 6175,
+      "sha256": "b3259c927c27841f8d616fb52b69d9e16aa24016934e9153c6bf3abacbd56581"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/src/reqgraph_scenarios/py.typed",
+      "change": "added",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/src/reqgraph_scenarios/schemas.py",
+      "change": "changed",
+      "size": 1575,
+      "sha256": "c46fecdb2e98f592cca1bf2eda429b43e20f0f361dc06afdc88b86a3ce8b8902"
+    },
+    {
+      "path": "packages/reqgraph-scenarios/tests/test_scenarios.py",
+      "change": "changed",
+      "size": 5770,
+      "sha256": "a6935562fb248ecd8ac6640fda910daa82ec1010912becebc0e54788a1ba8fb3"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "changed",
+      "size": 2037,
+      "sha256": "15812835dadb4b862ff52f4b955c788c3b9916128ed108712f0d57368b0a35d2"
+    },
+    {
+      "path": "schemas/audit-replay-result.v1.json",
+      "change": "changed",
+      "size": 156584,
+      "sha256": "c3b696a3c149cc0b9b751eb924e1eeacef5250a05a34361c038c29ece7975756"
+    },
+    {
+      "path": "schemas/audit-result.v1.json",
+      "change": "changed",
+      "size": 153178,
+      "sha256": "365bb4e872493f50628ba15a38e80ee608f97ba3c7ddbe046d04025c0e3bcd3b"
+    },
+    {
+      "path": "schemas/benchmark-comparison.v1.json",
+      "change": "added",
+      "size": 2553,
+      "sha256": "7d7da8b71c87f14939ff0c4cff9291d6520a86c6142f22be2f4d1e283a9f4c1e"
+    },
+    {
+      "path": "schemas/benchmark-report.v1.json",
+      "change": "added",
+      "size": 13161,
+      "sha256": "42f1bf99b772ce2f0d60d00300c37c5145584639816c40b1c2189aa7d50b427c"
+    },
+    {
+      "path": "schemas/compatibility-manifest.v1.json",
+      "change": "added",
+      "size": 898,
+      "sha256": "217bdc9e9049486621d7688ccbca09a8d254db09bbb2d0c830b4e3f21cdbb324"
+    },
+    {
+      "path": "schemas/execution-artifact.v1.json",
+      "change": "added",
+      "size": 1339,
+      "sha256": "3ad61c242b46d0b82f5a59aba7db57002e139d8bc2ee859e8fe4e0ac8bcef36f"
+    },
+    {
+      "path": "schemas/execution-job.v1.json",
+      "change": "added",
+      "size": 3164,
+      "sha256": "9ad13ad0114cd28b4660cab00a1fac2f682bae603b413b6b3e4c6a6734d69886"
+    },
+    {
+      "path": "schemas/execution-request.v1.json",
+      "change": "added",
+      "size": 870,
+      "sha256": "4ff88f97904454a6026cfe5aaa65bf15070ccb25548288e6faab8dbc27f27678"
+    },
+    {
+      "path": "schemas/scenario-benchmark-suite.v1.json",
+      "change": "added",
+      "size": 844,
+      "sha256": "ab6b2ce6faf04a1e242405942bea9c9c87780d15a926f561be1f46286574d9c1"
+    },
+    {
+      "path": "schemas/schema-compatibility-report.v1.json",
+      "change": "added",
+      "size": 2455,
+      "sha256": "ed4084290f1f59ff5e8f1e142720c1b3d329a0ed192030573a088b1b4f6ea3fc"
+    },
+    {
+      "path": "schemas/trace-bundle.v1.json",
+      "change": "added",
+      "size": 6213,
+      "sha256": "167f5f7de491f9371e10dcf9ce0e12df85fd6bc0dd05dfb4f47e2f46193cc210"
+    },
+    {
+      "path": "tooling/check_schema_compatibility.py",
+      "change": "added",
+      "size": 1351,
+      "sha256": "7ee01dd51b0204e149a1ffd15032661487ee4396438082cb833790dde5aa7a22"
+    },
+    {
+      "path": "tooling/compare_benchmarks.py",
+      "change": "added",
+      "size": 1328,
+      "sha256": "4580083c5aa737593a93e7e38d7f32b079a81e29b521e4d5d1c20eee5741ffb8"
+    },
+    {
+      "path": "tooling/run_benchmarks.py",
+      "change": "added",
+      "size": 1105,
+      "sha256": "ab7c99bfea3a21d1c275e3466ec0ea6d736ee6e1c172957afde8b42595200326"
+    },
+    {
+      "path": "tooling/validate_milestone_c.py",
+      "change": "changed",
+      "size": 3765,
+      "sha256": "7f1f0d7952c14850d8f45d19923b5486734b03953d84816eaca78793c0951ba6"
+    },
+    {
+      "path": "tooling/validate_milestone_d.py",
+      "change": "changed",
+      "size": 3458,
+      "sha256": "e3471cc9a6e4b86c92b8427c0c928f8beec6b6da65e74acd3d41f41236283f7c"
+    },
+    {
+      "path": "tooling/validate_milestone_e.py",
+      "change": "added",
+      "size": 4879,
+      "sha256": "7ace066a12ab15e3178a2a1a5a0994eadf920c096174a125046ab9ca1440a851"
+    }
+  ],
+  "validation": {
+    "tests_collected": 80,
+    "tests_passed": 76,
+    "dependency_gated_skips": 4,
+    "statement_coverage_percent": 81,
+    "resource_warning_as_error": "passed",
+    "milestone_validators": {
+      "A": "passed",
+      "B": "passed",
+      "C": "passed",
+      "D": "passed",
+      "E": "passed"
+    },
+    "matching_exhaustive_comparisons": 1346,
+    "corpus_scenarios_passed": 12,
+    "semantic_families_covered": 12,
+    "public_schema_count": 50,
+    "schema_compatibility": {
+      "breaking": 0,
+      "additive": 19,
+      "compatible": true
+    },
+    "benchmark_smoke_cases": 4,
+    "benchmark_self_comparison_regressions": 0,
+    "typescript_transpile_files": 15,
+    "strict_typescript_contract": "passed",
+    "core_wheel": "passed",
+    "scenario_wheel": "passed",
+    "installed_wheel_cli_modules": "passed",
+    "python_compileall": "passed",
+    "overlay_reconstruction": "passed: 253/253 source files matched"
+  }
+}

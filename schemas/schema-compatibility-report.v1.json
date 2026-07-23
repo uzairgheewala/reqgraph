@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "CompatibilityImpact": {
+      "enum": [
+        "additive",
+        "breaking",
+        "informational"
+      ],
+      "title": "CompatibilityImpact",
+      "type": "string"
+    },
+    "SchemaChange": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_name": {
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "impact": {
+          "$ref": "#/$defs/CompatibilityImpact"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "before": {
+          "default": null,
+          "title": "Before"
+        },
+        "after": {
+          "default": null,
+          "title": "After"
+        }
+      },
+      "required": [
+        "schema_name",
+        "path",
+        "impact",
+        "code",
+        "message"
+      ],
+      "title": "SchemaChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "schema-compatibility-report.v1",
+      "default": "schema-compatibility-report.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "baseline_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Baseline Version"
+    },
+    "candidate_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Version"
+    },
+    "compatible": {
+      "title": "Compatible",
+      "type": "boolean"
+    },
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/SchemaChange"
+      },
+      "title": "Changes",
+      "type": "array"
+    },
+    "breaking_count": {
+      "minimum": 0,
+      "title": "Breaking Count",
+      "type": "integer"
+    },
+    "additive_count": {
+      "minimum": 0,
+      "title": "Additive Count",
+      "type": "integer"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "compatible",
+    "changes",
+    "breaking_count",
+    "additive_count",
+    "semantic_fingerprint"
+  ],
+  "title": "SchemaCompatibilityReport",
+  "type": "object"
+}

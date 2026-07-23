@@ -323,3 +323,63 @@ def test_coverage_api_finds_all_builtin_families():
     )
     assert plan_response.status_code == 200
     assert plan_response.json()["missing_families"] == []
+
+
+def test_milestone_e_benchmark_and_compatibility_endpoints():
+    client = Client()
+    benchmark = client.post(
+        "/api/benchmarks/run",
+        data=json.dumps(
+            {
+                "spec": {
+                    "suite_name": "api-smoke",
+                    "scenario_ids": ["REQ-001"],
+                    "warmups": 0,
+                    "iterations": 1,
+                }
+            }
+        ),
+        content_type="application/json",
+    )
+    assert benchmark.status_code == 200
+    assert benchmark.json()["cases"][0]["last_trace"]["stages"]
+
+    manifest = client.get("/api/compatibility/manifest")
+    assert manifest.status_code == 200
+    assert "trace-bundle.v1" in manifest.json()["public_schemas"]
+
+
+def test_milestone_e_durable_operation_api():
+    import time
+
+    client = Client()
+    response = client.post(
+        "/api/operations/submit",
+        data=json.dumps(
+            {
+                "kind": "benchmark",
+                "payload": {
+                    "spec": {
+                        "suite_name": "queued-api-smoke",
+                        "scenario_ids": ["REQ-001"],
+                        "warmups": 0,
+                        "iterations": 1,
+                    }
+                },
+                "idempotency_key": f"api-test-{time.time_ns()}",
+            }
+        ),
+        content_type="application/json",
+    )
+    assert response.status_code == 202
+    job_id = response.json()["job_id"]
+    deadline = time.monotonic() + 5
+    payload = None
+    while time.monotonic() < deadline:
+        payload = client.get(f"/api/operations/{job_id}").json()
+        if payload["status"] in {"succeeded", "failed", "cancelled"}:
+            break
+        time.sleep(0.02)
+    assert payload is not None and payload["status"] == "succeeded"
+    artifacts = client.get(f"/api/operations/{job_id}/artifacts").json()["artifacts"]
+    assert {item["kind"] for item in artifacts} == {"result", "trace"}

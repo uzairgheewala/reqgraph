@@ -12,6 +12,8 @@ from reqgraph.allocation import (
     SolverComparison,
 )
 from reqgraph.audit import AuditReplayResult, AuditResult
+from reqgraph.benchmarking import BenchmarkComparison, BenchmarkReport
+from reqgraph.compatibility import CompatibilityManifest, SchemaCompatibilityReport
 from reqgraph.certificates import AuditCertificate, CertificateComparison
 from reqgraph.compiler import CompilationArtifact
 from reqgraph.contributions import ContributionLedger
@@ -22,7 +24,9 @@ from reqgraph.exceptions import ExceptionOverlayArtifact, ExceptionSetVersion
 from reqgraph.explanations import ExplanationGraph, ExplanationProjection
 from reqgraph.policies import AcademicPolicySet, PolicyResolution, PolicyStack
 from reqgraph.requirements import RequirementProgramVersion
+from reqgraph.runtime import ExecutionArtifact, ExecutionJob, ExecutionRequest
 from reqgraph.solvers.service import ProgramSolveResult, ProgramSolverComparison
+from reqgraph.telemetry import TraceBundle
 from reqgraph.temporal import TemporalContext
 
 SCHEMA_MODELS = {
@@ -53,6 +57,14 @@ SCHEMA_MODELS = {
     "certificate-comparison.v1": CertificateComparison,
     "audit-result.v1": AuditResult,
     "audit-replay-result.v1": AuditReplayResult,
+    "trace-bundle.v1": TraceBundle,
+    "benchmark-report.v1": BenchmarkReport,
+    "benchmark-comparison.v1": BenchmarkComparison,
+    "compatibility-manifest.v1": CompatibilityManifest,
+    "schema-compatibility-report.v1": SchemaCompatibilityReport,
+    "execution-request.v1": ExecutionRequest,
+    "execution-job.v1": ExecutionJob,
+    "execution-artifact.v1": ExecutionArtifact,
 }
 
 

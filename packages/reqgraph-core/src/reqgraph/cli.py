@@ -9,12 +9,24 @@ import yaml
 
 from reqgraph.allocation import ObjectiveProfile, SolveLimits, SolverBackendName
 from reqgraph.audit import replay_audit, run_audit
+from reqgraph.benchmarking import (
+    BenchmarkCase,
+    BenchmarkReport,
+    compare_benchmark_reports,
+    run_benchmark_suite,
+)
+from reqgraph.compatibility import (
+    build_compatibility_manifest,
+    compare_schema_registries,
+)
 from reqgraph.certificates import AuditCertificate, compare_certificates
 from reqgraph.compiler import compile_program
 from reqgraph.evaluation import evaluate_program
 from reqgraph.evidence import EvidenceSnapshot
 from reqgraph.exceptions import ExceptionSetVersion
 from reqgraph.policies import AcademicPolicySet, PolicyStack
+from reqgraph.requirements import RequirementProgramVersion
+from reqgraph.schemas import schema_registry
 from reqgraph.solvers.service import compare_program, solve_program
 from reqgraph.temporal import TemporalContext
 
@@ -108,6 +120,28 @@ def main() -> None:
     replay_cmd.add_argument("--policy-stack")
     replay_cmd.add_argument("--exceptions")
 
+
+    benchmark_cmd = sub.add_parser("benchmark")
+    benchmark_cmd.add_argument("program")
+    benchmark_cmd.add_argument("evidence")
+    benchmark_cmd.add_argument("--backend", choices=["auto", "greedy", "exhaustive", "matching", "cp_sat"], default="auto")
+    benchmark_cmd.add_argument("--warmups", type=int, default=1)
+    benchmark_cmd.add_argument("--iterations", type=int, default=5)
+    benchmark_cmd.add_argument("--output")
+    _add_semantic_options(benchmark_cmd)
+
+    compare_bench_cmd = sub.add_parser("compare-benchmarks")
+    compare_bench_cmd.add_argument("baseline")
+    compare_bench_cmd.add_argument("candidate")
+    compare_bench_cmd.add_argument("--threshold-percent", type=float, default=20.0)
+
+    compat_manifest_cmd = sub.add_parser("compatibility-manifest")
+    compat_manifest_cmd.add_argument("--output")
+
+    compat_report_cmd = sub.add_parser("compatibility-report")
+    compat_report_cmd.add_argument("baseline")
+    compat_report_cmd.add_argument("candidate", nargs="?")
+
     compare_cert_cmd = sub.add_parser("compare-certificates")
     compare_cert_cmd.add_argument("left")
     compare_cert_cmd.add_argument("right")
@@ -115,6 +149,23 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "compile":
         result = compile_program(_load(args.program))
+    elif args.command == "compatibility-manifest":
+        result = build_compatibility_manifest(schema_registry())
+        if args.output:
+            Path(args.output).write_text(
+                json.dumps(result.model_dump(mode="json", exclude_none=True), indent=2),
+                encoding="utf-8",
+            )
+    elif args.command == "compatibility-report":
+        baseline = _load(args.baseline)
+        candidate = _load(args.candidate) if args.candidate else schema_registry()
+        result = compare_schema_registries(baseline, candidate)
+    elif args.command == "compare-benchmarks":
+        result = compare_benchmark_reports(
+            BenchmarkReport.model_validate(_load(args.baseline)),
+            BenchmarkReport.model_validate(_load(args.candidate)),
+            threshold_percent=args.threshold_percent,
+        )
     elif args.command == "compare-certificates":
         result = compare_certificates(
             AuditCertificate.model_validate(_load(args.left)),
@@ -141,6 +192,32 @@ def main() -> None:
             )
         else:
             policies, policy_stack, exceptions, context = _semantic_inputs(args)
+            if args.command == "benchmark":
+                program = RequirementProgramVersion.model_validate(_load(args.program))
+                case = BenchmarkCase(
+                    case_id=f"cli:{program.program_id}",
+                    title=program.title,
+                    program=program,
+                    evidence=evidence,
+                    policies=policies,
+                    policy_stack=policy_stack,
+                    exceptions=exceptions or ExceptionSetVersion(),
+                    context=context,
+                    backend=args.backend,
+                )
+                result = run_benchmark_suite(
+                    "cli",
+                    (case,),
+                    warmups=args.warmups,
+                    iterations=args.iterations,
+                )
+                if args.output:
+                    Path(args.output).write_text(
+                        json.dumps(result.model_dump(mode="json", exclude_none=True), indent=2),
+                        encoding="utf-8",
+                    )
+                _dump(result)
+                return
             kwargs = {
                 "policy_stack": policy_stack,
                 "exceptions": exceptions,

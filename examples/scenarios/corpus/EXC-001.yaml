@@ -134,5 +134,5 @@ expectations:
   - EXCEPTION_APPLIED
 tags:
 - EXP
-- builtin
 - EXC
+- builtin

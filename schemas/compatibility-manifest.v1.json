@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "compatibility-manifest.v1",
+      "default": "compatibility-manifest.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "package_version": {
+      "title": "Package Version",
+      "type": "string"
+    },
+    "schema_fingerprints": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Schema Fingerprints",
+      "type": "object"
+    },
+    "public_schemas": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Public Schemas",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_version",
+    "schema_fingerprints",
+    "public_schemas",
+    "semantic_fingerprint"
+  ],
+  "title": "CompatibilityManifest",
+  "type": "object"
+}

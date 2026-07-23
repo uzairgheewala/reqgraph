@@ -140,3 +140,28 @@ h3 { margin: 0 0 10px; font-size: 13px; }
   .scenario-controls > * { width: 100%; }
   .scenario-controls select { width: 100%; }
 }
+
+.release-lab-shell { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; min-height: 0; background: #30363d; overflow: auto; }
+.release-grid > article { min-width: 0; overflow: auto; background: #0d1117; padding: 14px 16px; }
+.release-grid > article p { color: #8b949e; line-height: 1.5; }
+.operation-list { display: grid; gap: 7px; }
+.operation-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: #161b22; }
+.operation-row.selected { border-color: #58a6ff; box-shadow: inset 0 0 0 1px #58a6ff; }
+.operation-row > span { display: grid; gap: 3px; }
+.operation-row > span:last-child { text-align: right; }
+.operation-row small { color: #8b949e; }
+.operation-detail { margin-top: 12px; border-top: 1px solid #30363d; padding-top: 12px; }
+.artifact-row { border: 1px solid #30363d; border-radius: 8px; margin-bottom: 8px; background: #161b22; }
+.artifact-row summary { cursor: pointer; display: flex; justify-content: space-between; padding: 10px 12px; }
+.artifact-row summary span { color: #8b949e; }
+.artifact-row pre { max-height: 380px; overflow: auto; border-top: 1px solid #30363d; margin: 0; padding: 12px; }
+.schema-list { display: grid; gap: 5px; }
+.schema-list > div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 9px; background: #161b22; border-radius: 6px; }
+.schema-list code { color: #79c0ff; }
+.status.queued { color: #d29922; }
+.status.running { color: #79c0ff; }
+.status.succeeded { color: #7ee787; }
+.status.failed { color: #ff7b72; }
+.status.cancelled { color: #8b949e; }
+@media (max-width: 900px) { .release-grid { grid-template-columns: 1fr; } }

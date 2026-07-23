@@ -1,5 +1,10 @@
 """ReqGraph scenario calculus public API."""
 
+from reqgraph_scenarios.benchmarking import (
+    ScenarioBenchmarkSuiteSpec,
+    run_scenario_benchmark_suite,
+    scenario_to_benchmark_case,
+)
 from reqgraph_scenarios.corpus import builtin_corpus, export_builtin_corpus, load_corpus
 from reqgraph_scenarios.coverage import (
     build_coverage_ledger,
@@ -59,6 +64,7 @@ __all__ = [
     "MetamorphicRelation",
     "OracleKind",
     "OracleSpec",
+    "ScenarioBenchmarkSuiteSpec",
     "ScenarioExecution",
     "ScenarioFamily",
     "ScenarioRunStatus",
@@ -83,6 +89,8 @@ __all__ = [
     "load_corpus",
     "materialize_scenario",
     "plan_coverage",
+    "run_scenario_benchmark_suite",
+    "scenario_to_benchmark_case",
     "shrink_scenario",
     "transform_scenario",
 ]

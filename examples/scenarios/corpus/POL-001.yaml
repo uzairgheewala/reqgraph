@@ -4,8 +4,8 @@ version: '1'
 title: Institution minimum-grade policy
 intent:
   families:
-  - POL
   - ELG
+  - POL
   behaviors_under_test: []
   bug_classes: []
   semantic_claims: []
@@ -133,6 +133,6 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
+- ELG
 - builtin
 - POL
-- ELG

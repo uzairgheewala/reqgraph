@@ -4,19 +4,36 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqgraph-scenarios"
-version = "0.4.0"
-description = "Scenario calculus, generators, oracles, shrinking, and semantic coverage for ReqGraph"
+version = "1.0.0"
+description = "Scenario calculus, generators, oracles, shrinking, coverage, and benchmarks for ReqGraph"
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "Apache-2.0"}
 authors = [{name = "Uzair Gheewala"}]
-dependencies = ["reqgraph>=0.4.0,<0.5"]
+keywords = ["property-testing", "constraint-solving", "semantic-testing", "degree-audit"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = ["reqgraph>=1.0.0,<2"]
 
 [project.scripts]
 reqgraph-scenarios = "reqgraph_scenarios.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/ugheewala/reqgraph/tree/main/docs"
+Repository = "https://github.com/ugheewala/reqgraph"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+reqgraph_scenarios = ["py.typed"]

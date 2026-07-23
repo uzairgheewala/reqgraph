@@ -1458,6 +1458,17 @@
           ],
           "default": null,
           "title": "Semantic Fingerprint"
+        },
+        "trace_bundle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TraceBundle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -5694,6 +5705,56 @@
       "title": "SourceSpan",
       "type": "object"
     },
+    "SpanStatus": {
+      "enum": [
+        "ok",
+        "error",
+        "cancelled"
+      ],
+      "title": "SpanStatus",
+      "type": "string"
+    },
+    "StageMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "invocation": {
+          "minimum": 1,
+          "title": "Invocation",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/SpanStatus"
+        },
+        "started_offset_ms": {
+          "minimum": 0,
+          "title": "Started Offset Ms",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "stage",
+        "invocation",
+        "status",
+        "started_offset_ms",
+        "duration_ms"
+      ],
+      "title": "StageMetric",
+      "type": "object"
+    },
     "SubstitutionException": {
       "additionalProperties": false,
       "properties": {
@@ -6011,6 +6072,129 @@
         "value"
       ],
       "title": "ThresholdOverrideException",
+      "type": "object"
+    },
+    "TraceBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "trace-bundle.v1",
+          "default": "trace-bundle.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "ended_at": {
+          "format": "date-time",
+          "title": "Ended At",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/SpanStatus"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageMetric"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TraceEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace_id",
+        "operation",
+        "started_at",
+        "ended_at",
+        "duration_ms",
+        "status",
+        "stages",
+        "events",
+        "semantic_fingerprint"
+      ],
+      "title": "TraceBundle",
+      "type": "object"
+    },
+    "TraceEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "offset_ms": {
+          "minimum": 0,
+          "title": "Offset Ms",
+          "type": "number"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "timestamp",
+        "offset_ms",
+        "stage",
+        "event"
+      ],
+      "title": "TraceEvent",
       "type": "object"
     },
     "TransferCreditLimit": {

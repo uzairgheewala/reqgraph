@@ -4,8 +4,8 @@ version: '1'
 title: Scope-aware exclusive consumption
 intent:
   families:
-  - CON
   - ALC
+  - CON
   behaviors_under_test:
   - CON-001
   bug_classes: []
@@ -109,8 +109,8 @@ execution_profiles:
 oracle:
   kinds:
   - expectation
-  - exhaustive
   - differential
+  - exhaustive
   authoritative_backend: exhaustive
   compare_backends:
   - greedy
@@ -129,6 +129,6 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
-- CON
-- ALC
 - builtin
+- ALC
+- CON

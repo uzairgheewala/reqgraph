@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ReqGraph in research or engineering work, please cite this software."
+title: "ReqGraph: Explainable Versioned Requirement Evaluation"
+type: software
+authors:
+  - family-names: Gheewala
+    given-names: Uzair
+version: 1.0.0
+date-released: 2026-07-23
+license: Apache-2.0
+repository-code: "https://github.com/ugheewala/reqgraph"

@@ -24,8 +24,8 @@ def load(name: str):
 
 
 def main() -> None:
-    assert __version__ == "0.4.0"
-    assert SCHEMA_VERSION == "milestone-d.v1"
+    assert __version__ in {"0.4.0", "1.0.0"}
+    assert SCHEMA_VERSION in {"milestone-d.v1", "milestone-e.v1"}
     assert len(schema_registry()) >= 26
 
     program = load("multiscope-program.yaml")

@@ -1,2 +1,2 @@
-__version__ = "0.4.0"
-SCHEMA_VERSION = "milestone-d.v1"
+__version__ = "1.0.0"
+SCHEMA_VERSION = "milestone-e.v1"

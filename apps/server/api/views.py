@@ -10,6 +10,11 @@ from pydantic import ValidationError
 
 from reqgraph.allocation import ObjectiveProfile, SolveLimits, SolverBackendName, build_allocation_problem
 from reqgraph.audit import replay_audit, run_audit
+from reqgraph.benchmarking import BenchmarkReport, compare_benchmark_reports
+from reqgraph.compatibility import (
+    build_compatibility_manifest,
+    compare_schema_registries,
+)
 from reqgraph.certificates import AuditCertificate, compare_certificates
 from reqgraph.compiler import compile_program, parse_document
 from reqgraph.evaluation import evaluate_program
@@ -18,7 +23,12 @@ from reqgraph.eligibility import build_eligibility_graph
 from reqgraph.exceptions import ExceptionSetVersion, apply_exception_set
 from reqgraph.explanations import ExplanationAudience, ExplanationGraph, project_explanation
 from reqgraph.policies import PolicyStack, resolve_policy_stack
+from reqgraph.runtime import ExecutionRequest, ExecutionStatus
 from reqgraph.schemas import get_schema, schema_registry
+from reqgraph_scenarios.benchmarking import (
+    ScenarioBenchmarkSuiteSpec,
+    run_scenario_benchmark_suite,
+)
 from reqgraph_scenarios.corpus import builtin_corpus
 from reqgraph_scenarios.coverage import build_coverage_ledger, plan_coverage
 from reqgraph_scenarios.diffing import compare_scenario_executions
@@ -40,6 +50,8 @@ from reqgraph_scenarios.transformations import transform_scenario
 from reqgraph.solvers.service import backend_support, compare_program, solve_program
 from reqgraph.temporal import TemporalContext
 from reqgraph.version import SCHEMA_VERSION, __version__
+
+from api.runtime import get_execution_manager
 
 
 def _json(model, status=200):
@@ -588,3 +600,131 @@ def enumerate_universe_view(request):
         return _json(enumerate_bounded_universe(BoundedUniverseSpec.model_validate(body.get("spec", body))))
     except (ValidationError, ValueError) as exc:
         return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def run_benchmark_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        spec = ScenarioBenchmarkSuiteSpec.model_validate(body.get("spec", body))
+        return _json(run_scenario_benchmark_suite(spec))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def compare_benchmarks_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        result = compare_benchmark_reports(
+            BenchmarkReport.model_validate(body["baseline"]),
+            BenchmarkReport.model_validate(body["candidate"]),
+            threshold_percent=float(body.get("threshold_percent", 20.0)),
+        )
+        return _json(result)
+    except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@require_http_methods(["GET"])
+def compatibility_manifest_view(request):
+    registry = {**schema_registry(), **scenario_schema_registry()}
+    return _json(build_compatibility_manifest(registry))
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def compatibility_report_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        current = {**schema_registry(), **scenario_schema_registry()}
+        baseline = body.get("baseline", {})
+        candidate = body.get("candidate", current)
+        return _json(
+            compare_schema_registries(
+                baseline,
+                candidate,
+                baseline_version=body.get("baseline_version"),
+                candidate_version=body.get("candidate_version", __version__),
+            )
+        )
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def submit_operation_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        operation = ExecutionRequest.model_validate(_body(request))
+        job, created = get_execution_manager().submit(operation)
+        payload = job.model_dump(mode="json", exclude_none=True)
+        payload["created"] = created
+        return JsonResponse(payload, status=202 if created else 200)
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@require_http_methods(["GET"])
+def list_operations_view(request):
+    status_value = request.GET.get("status")
+    try:
+        status = ExecutionStatus(status_value) if status_value else None
+        limit = int(request.GET.get("limit", "100"))
+        jobs = get_execution_manager().store.list_jobs(status=status, limit=limit)
+        return JsonResponse(
+            {"jobs": [item.model_dump(mode="json", exclude_none=True) for item in jobs]}
+        )
+    except (ValueError, TypeError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@require_http_methods(["GET"])
+def operation_detail_view(request, job_id):
+    job = get_execution_manager().store.get_job(job_id)
+    if job is None:
+        return JsonResponse({"error": "unknown_job", "job_id": job_id}, status=404)
+    return _json(job)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def cancel_operation_view(request, job_id):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        return _json(get_execution_manager().cancel(job_id))
+    except KeyError:
+        return JsonResponse({"error": "unknown_job", "job_id": job_id}, status=404)
+
+
+@require_http_methods(["GET"])
+def operation_artifacts_view(request, job_id):
+    job = get_execution_manager().store.get_job(job_id)
+    if job is None:
+        return JsonResponse({"error": "unknown_job", "job_id": job_id}, status=404)
+    artifacts = get_execution_manager().store.list_artifacts(job_id)
+    return JsonResponse(
+        {"artifacts": [item.model_dump(mode="json", exclude_none=True) for item in artifacts]}
+    )
+
+
+@require_http_methods(["GET"])
+def artifact_detail_view(request, artifact_id):
+    artifact = get_execution_manager().store.get_artifact(artifact_id)
+    if artifact is None:
+        return JsonResponse(
+            {"error": "unknown_artifact", "artifact_id": artifact_id},
+            status=404,
+        )
+    return _json(artifact)

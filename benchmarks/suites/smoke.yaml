@@ -1,0 +1,9 @@
+schema_version: scenario-benchmark-suite.v1
+suite_name: reqgraph-smoke
+scenario_ids:
+  - REQ-001
+  - ALC-002
+  - AGG-001
+  - UNK-001
+warmups: 1
+iterations: 5

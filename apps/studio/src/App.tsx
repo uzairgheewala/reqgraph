@@ -14,6 +14,7 @@ import { OutcomeTree } from './components/OutcomeTree'
 import { OverlayPanel } from './components/OverlayPanel'
 import { SolverPanel } from './components/SolverPanel'
 import { ScenarioLab } from './components/ScenarioLab'
+import { ReleaseLab } from './components/ReleaseLab'
 import {
   defaultContext,
   defaultEvidence,
@@ -51,7 +52,7 @@ type BottomTab =
 const solverChoices: SolverBackend[] = ['auto', 'greedy', 'exhaustive', 'matching', 'cp_sat']
 
 export default function App() {
-  const [workspaceMode, setWorkspaceMode] = useState<'audit' | 'scenarios'>('audit')
+  const [workspaceMode, setWorkspaceMode] = useState<'audit' | 'scenarios' | 'release'>('audit')
   const [program, setProgram] = useState(defaultProgram)
   const [evidence, setEvidence] = useState(defaultEvidence)
   const [policies, setPolicies] = useState(defaultPolicies)
@@ -267,12 +268,14 @@ export default function App() {
   const exceptionOverlay = auditResult?.exception_overlay ?? solveResult?.exception_overlay ?? comparison?.exception_overlay ?? evaluation?.exception_overlay
 
   if (workspaceMode === 'scenarios') return <ScenarioLab onExit={() => setWorkspaceMode('audit')} />
+  if (workspaceMode === 'release') return <ReleaseLab onExit={() => setWorkspaceMode('audit')} />
 
   return <main className="app-shell">
     <header className="topbar">
-      <div><h1>ReqGraph Studio</h1><p>Milestone D audit engine and scenario-calculus laboratory</p></div>
+      <div><h1>ReqGraph Studio</h1><p>Milestone E production-ready audit, scenario, and operations laboratory</p></div>
       <div className="actions solver-actions">
         <button onClick={() => setWorkspaceMode('scenarios')}>Scenario Lab</button>
+        <button onClick={() => setWorkspaceMode('release')}>Release Lab</button>
         <button onClick={compile} disabled={busy}>Compile</button>
         <button onClick={evaluate} disabled={busy}>Direct</button>
         <label className="backend-select">Backend

@@ -105,8 +105,8 @@ execution_profiles:
 oracle:
   kinds:
   - expectation
-  - exhaustive
   - differential
+  - exhaustive
   authoritative_backend: exhaustive
   compare_backends:
   - greedy

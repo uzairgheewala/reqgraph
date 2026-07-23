@@ -100,8 +100,8 @@ execution_profiles:
 oracle:
   kinds:
   - expectation
-  - exhaustive
   - differential
+  - exhaustive
   authoritative_backend: exhaustive
   compare_backends:
   - greedy
@@ -119,9 +119,9 @@ expectations:
   forbidden_divergence_codes: []
   required_diagnostic_codes: []
   required_explanation_codes:
-  - ASSIGNMENT_SELECTED
   - ELIGIBLE_NOT_SELECTED
+  - ASSIGNMENT_SELECTED
 tags:
 - OBJ
-- EXP
 - builtin
+- EXP

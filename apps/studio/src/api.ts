@@ -11,7 +11,11 @@ import type {
   CoverageLedger,
   CoveragePlan,
   BoundedUniverseResult,
-  ShrinkResult
+  ShrinkResult,
+  BenchmarkReport,
+  CompatibilityManifest,
+  ExecutionJob,
+  ExecutionArtifact
 } from './types'
 
 async function get<T>(path: string): Promise<T> {
@@ -90,5 +94,15 @@ export const api = {
   coverageLedger: (scenarios: ScenarioSpec[]) => post<CoverageLedger>('/api/coverage/ledger', { scenarios }),
   coveragePlan: (scenarios: ScenarioSpec[]) => post<CoveragePlan>('/api/coverage/plan', { scenarios }),
   enumerateUniverse: (spec: Record<string, unknown>) =>
-    post<BoundedUniverseResult>('/api/universe/enumerate', { spec })
+    post<BoundedUniverseResult>('/api/universe/enumerate', { spec }),
+  runBenchmark: (spec: Record<string, unknown>) =>
+    post<BenchmarkReport>('/api/benchmarks/run', { spec }),
+  compatibilityManifest: () => get<CompatibilityManifest>('/api/compatibility/manifest'),
+  submitOperation: (kind: string, payload: Record<string, unknown>, idempotencyKey?: string) =>
+    post<ExecutionJob>('/api/operations/submit', { kind, payload, idempotency_key: idempotencyKey }),
+  listOperations: () => get<{ jobs: ExecutionJob[] }>('/api/operations'),
+  operation: (jobId: string) => get<ExecutionJob>(`/api/operations/${jobId}`),
+  cancelOperation: (jobId: string) => post<ExecutionJob>(`/api/operations/${jobId}/cancel`, {}),
+  operationArtifacts: (jobId: string) =>
+    get<{ artifacts: ExecutionArtifact[] }>(`/api/operations/${jobId}/artifacts`)
 }

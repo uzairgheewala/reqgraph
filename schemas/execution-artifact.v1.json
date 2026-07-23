@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "result",
+        "trace",
+        "error",
+        "log"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "execution-artifact.v1",
+      "default": "execution-artifact.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "artifact_id": {
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ArtifactKind"
+    },
+    "content_type": {
+      "title": "Content Type",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "byte_size": {
+      "minimum": 0,
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "job_id",
+    "kind",
+    "content_type",
+    "payload",
+    "created_at",
+    "byte_size",
+    "semantic_fingerprint"
+  ],
+  "title": "ExecutionArtifact",
+  "type": "object"
+}

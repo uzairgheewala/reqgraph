@@ -130,5 +130,5 @@ expectations:
   required_diagnostic_codes: []
   required_explanation_codes: []
 tags:
-- AGG
 - builtin
+- AGG

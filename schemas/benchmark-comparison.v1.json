@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "BenchmarkRegression": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "baseline_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Ms"
+        },
+        "candidate_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Ms"
+        },
+        "change_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Percent"
+        },
+        "status": {
+          "$ref": "#/$defs/RegressionStatus"
+        },
+        "threshold_percent": {
+          "title": "Threshold Percent",
+          "type": "number"
+        }
+      },
+      "required": [
+        "case_id",
+        "stage",
+        "status",
+        "threshold_percent"
+      ],
+      "title": "BenchmarkRegression",
+      "type": "object"
+    },
+    "RegressionStatus": {
+      "enum": [
+        "improved",
+        "stable",
+        "regressed",
+        "missing"
+      ],
+      "title": "RegressionStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "benchmark-comparison.v1",
+      "default": "benchmark-comparison.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "baseline_report_id": {
+      "title": "Baseline Report Id",
+      "type": "string"
+    },
+    "candidate_report_id": {
+      "title": "Candidate Report Id",
+      "type": "string"
+    },
+    "regressions": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkRegression"
+      },
+      "title": "Regressions",
+      "type": "array"
+    },
+    "has_regressions": {
+      "title": "Has Regressions",
+      "type": "boolean"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "baseline_report_id",
+    "candidate_report_id",
+    "regressions",
+    "has_regressions",
+    "semantic_fingerprint"
+  ],
+  "title": "BenchmarkComparison",
+  "type": "object"
+}

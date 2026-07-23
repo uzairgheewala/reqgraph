@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from reqgraph_scenarios.benchmarking import ScenarioBenchmarkSuiteSpec
 from reqgraph_scenarios.models import (
     BoundedUniverseResult,
     BoundedUniverseSpec,
@@ -34,6 +35,7 @@ SCENARIO_SCHEMA_MODELS = {
     "coverage-plan.v1": CoveragePlan,
     "bounded-universe.v1": BoundedUniverseSpec,
     "bounded-universe-result.v1": BoundedUniverseResult,
+    "scenario-benchmark-suite.v1": ScenarioBenchmarkSuiteSpec,
 }
 
 

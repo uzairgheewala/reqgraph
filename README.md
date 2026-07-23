@@ -1,30 +1,59 @@
-# ReqGraph — Milestone D
+# ReqGraph 1.0
 
-ReqGraph is a framework-independent semantic engine for compiling, allocating, validating, explaining, replaying, and systematically testing versioned academic requirement audits.
+ReqGraph is a typed, explainable, versioned requirements engine for evaluating academic programs, allocating contested evidence, validating solver results, reproducing historical audits, and systematically exploring the semantic scenario universe.
 
-Milestone D adds a complete **scenario calculus** around the Milestone C audit engine:
-
-- generic `ScenarioSpec` and domain-neutral `SemanticKernel` contracts;
-- a stable twelve-family semantic registry and executable seed corpus;
-- academic materialization through the normal ReqGraph public models;
-- explicit expectation, exhaustive, differential, and metamorphic oracles;
-- reproducible constrained generators and semantics-aware transformations;
-- bounded exhaustive enumeration with bipartite-isomorphism reduction;
-- failure shrinking into minimal regression kernels;
-- semantic execution diffing;
-- automatically derived coverage signatures, ledgers, and gap plans;
-- Django APIs and a visual Studio Scenario Lab.
-
-The scenario machinery is a separately installable package. `reqgraph-core` remains independent of Django, React, PostgreSQL, institution-specific degree models, and adversarial-generation dependencies.
+The project was designed around a harder problem than “does this transcript contain these courses?” It handles nested requirements, contested course allocation, multidimensional counting, policy precedence, student-specific exceptions, historical versions, uncertainty, multiple solver backends, native explanations, and durable audit certificates.
 
 ## Repository products
 
 ```text
-packages/reqgraph-core/       deterministic audit and allocation engine
-packages/reqgraph-scenarios/  scenario language, oracles, generation, shrinking, coverage
-apps/server/                  Django API shell
-apps/studio/                  React/TypeScript semantic workbench and Scenario Lab
+packages/reqgraph-core/       semantic compiler, audit engine, solvers, telemetry, runtime
+packages/reqgraph-scenarios/  kernels, corpus, generators, oracles, shrinking, coverage, benchmarks
+apps/server/                  Django API and durable local operation service
+apps/studio/                  React/TypeScript Audit, Scenario, Solver, and Release Labs
 ```
+
+## 1.0 capabilities
+
+### Semantic engine
+
+- typed discriminated-union requirement IR;
+- structural and semantic compiler diagnostics;
+- canonical normalization and stable fingerprints;
+- evidence normalization and repeat policies;
+- eligible, ineligible, and unknown candidate relations;
+- direct, greedy, exhaustive, matching, and optional CP-SAT execution;
+- independent post-solve validation;
+- multidimensional consumption and overlap limits;
+- credit, GPA, residency, and distinctness aggregates;
+- waivers, substitutions, exclusions, threshold overrides, sharing permissions, forced assignments, and catalog overrides;
+- immutable versions and historical replay;
+- structured explanation facts and audience projections;
+- reproducible audit certificates.
+
+### Scenario calculus
+
+- generic `ScenarioSpec` and domain-neutral `SemanticKernel`;
+- twelve semantic families;
+- explicit, exhaustive, differential, and metamorphic oracles;
+- constrained motif generation;
+- semantics-aware transformations;
+- bounded non-isomorphic universe enumeration;
+- failure shrinking;
+- semantic diffing;
+- coverage ledgers and gap planning.
+
+### Production engineering
+
+- per-stage `TraceBundle` telemetry for every audit;
+- cooperative cancellation boundaries;
+- scenario-based benchmark suites and regression comparison;
+- SQLite-backed durable jobs, idempotency, progress, restart recovery, and immutable artifacts;
+- public-schema compatibility manifests;
+- environment-driven Django hardening;
+- production Gunicorn and Nginx containers;
+- CI packaging, typing, compatibility, benchmark, and release gates;
+- a visual Release Lab.
 
 ## Quick start
 
@@ -34,196 +63,148 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -e '.[dev,server,solver]'
 python -m pip install --no-deps -e packages/reqgraph-scenarios
 pytest
-python tooling/validate_milestone_d.py
+python tooling/validate_milestone_e.py
 ```
 
-The `solver` extra installs OR-Tools. Without it, direct evaluation, bounded exhaustive solving, and matching remain available while CP-SAT reports an explicit unsupported capability.
+The `solver` extra installs OR-Tools. Without it, direct evaluation, exhaustive solving, and matching remain available while CP-SAT reports explicit unsupported capability.
 
-### Django API
+## Python API
+
+```python
+import yaml
+
+from reqgraph import run_audit
+from reqgraph.evidence import EvidenceSnapshot
+from reqgraph.requirements import RequirementProgramVersion
+
+program = RequirementProgramVersion.model_validate(
+    yaml.safe_load(open("examples/minimal/program.yaml"))
+)
+evidence = EvidenceSnapshot.model_validate(
+    yaml.safe_load(open("examples/minimal/evidence.yaml"))
+)
+
+result = run_audit(program, evidence, backend="exhaustive")
+print(result.status)
+print(result.certificate.certificate_id)
+print(result.trace_bundle.duration_ms)
+```
+
+## Command line
+
+```bash
+reqgraph compile examples/minimal/program.yaml
+reqgraph audit examples/minimal/program.yaml examples/minimal/evidence.yaml --backend exhaustive
+reqgraph benchmark examples/minimal/program.yaml examples/minimal/evidence.yaml --iterations 5
+reqgraph compatibility-manifest --output compatibility.json
+
+reqgraph-scenarios run examples/scenarios/corpus/ALC-002.yaml
+reqgraph-scenarios generate --motif alternating_path --requirements 2 --evidence 2 --seed 23
+reqgraph-scenarios enumerate --requirements 2 --evidence 2
+reqgraph-scenarios benchmark --scenario ALC-002 --iterations 5
+```
+
+## Server and Studio
+
+Development:
 
 ```bash
 cd apps/server
-python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
-```
 
-### Studio
-
-```bash
 cd apps/studio
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api` to Django on port 8000.
-
-## Scenario CLI
-
-Execute an adversarial corpus scenario:
+Container deployment:
 
 ```bash
-reqgraph-scenarios run examples/scenarios/corpus/ALC-002.yaml
+docker compose up --build
 ```
 
-Generate a reproducible semantic motif:
+Open the Studio at `http://localhost:8080`. The development Vite server remains available at `http://localhost:5173` when run directly.
+
+The Studio contains:
+
+- **Audit Workbench** — source, evidence, policies, exceptions, solvers, allocations, contributions, explanations, and certificates;
+- **Scenario Lab** — corpus, generators, transformations, shrinking, bounded universes, differential oracles, and coverage;
+- **Release Lab** — benchmark stage latency, durable jobs, cancellation, artifacts, traces, and compatibility fingerprints.
+
+## Durable operations API
 
 ```bash
-reqgraph-scenarios generate \
-  --motif alternating_path \
-  --requirements 2 \
-  --evidence 2 \
-  --seed 23
+curl -X POST http://localhost:8000/api/operations/submit \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "kind": "benchmark",
+    "idempotency_key": "demo-smoke-1",
+    "payload": {
+      "spec": {
+        "suite_name": "demo",
+        "scenario_ids": ["REQ-001", "ALC-002"],
+        "warmups": 0,
+        "iterations": 3
+      }
+    }
+  }'
 ```
 
-Enumerate a bounded eligibility-graph universe:
+Retrieve `/api/operations/{job_id}` and `/api/operations/{job_id}/artifacts` to inspect status, result, trace, or error artifacts.
+
+## Benchmarks
 
 ```bash
-reqgraph-scenarios enumerate --requirements 2 --evidence 2
+python tooling/run_benchmarks.py benchmarks/suites/smoke.yaml --output candidate.json
+python tooling/compare_benchmarks.py baseline.json candidate.json --threshold-percent 20
 ```
 
-Execute the corpus and calculate semantic coverage:
+Reports separate compilation, policy resolution, exception application, eligibility, allocation construction, solving, contributions, explanations, and certificate construction.
+
+## Compatibility
+
+Milestone D's schema registry is retained at `compatibility/baselines/0.4.0.json`.
 
 ```bash
-reqgraph-scenarios corpus \
-  --path examples/scenarios/corpus \
-  --execute
+python tooling/export_schemas.py
+python tooling/check_schema_compatibility.py
 ```
 
-Shrink and compare scenarios:
+The compatibility gate reports removed schemas or properties, newly required properties, changed types, narrowed enums, stricter bounds, and other contract changes.
+
+## Validation
 
 ```bash
-reqgraph-scenarios shrink failing.yaml --failure-kind differential
-reqgraph-scenarios diff left.yaml right.yaml
-```
-
-The original engine CLI remains available:
-
-```bash
-reqgraph compile examples/minimal/program.yaml
-reqgraph evaluate examples/minimal/program.yaml examples/minimal/evidence.yaml
-reqgraph solve examples/adversarial/alternating-path-program.yaml examples/adversarial/alternating-path-evidence.yaml --backend auto
-reqgraph audit examples/realistic/multiscope-program.yaml examples/realistic/multiscope-evidence.yaml --backend exhaustive
-```
-
-## Scenario execution model
-
-```text
-ScenarioSpec
-    ↓
-explicit world or domain-neutral SemanticKernel
-    ↓
-academic materialization
-    ↓
-normal ReqGraph compiler, policy, exception, eligibility, and solver path
-    ↓
-execution profiles
-    ↓
-expectation / exhaustive / differential / metamorphic oracle
-    ↓
-ScenarioExecution + CoverageSignature + semantic fingerprint
-```
-
-Testing representations do not bypass production semantics. A kernel is materialized into the same versioned requirement, evidence, policy, exception, and temporal artifacts consumed by ordinary audits.
-
-## Semantic families
-
-```text
-REQ  requirement composition       ELG  eligibility
-ALC  allocation                    CON  consumption
-AGG  aggregates                    EVD  evidence normalization
-POL  policy                        EXC  exceptions
-VER  temporal/versioning           UNK  uncertainty
-OBJ  optimization                  EXP  explanation
-```
-
-The built-in corpus includes one executable seed for every family. Coverage signatures are derived automatically and can span several families, graph motifs, primitives, interactions, statuses, and solver capabilities.
-
-## Expected versus erroneous divergence
-
-Differential disagreement is not automatically classified as failure. A scenario declares:
-
-- required divergence codes;
-- forbidden divergence codes;
-- whether compatible backends must agree;
-- which backend is authoritative.
-
-The canonical alternating-path scenario intentionally requires greedy status and objective divergence while exhaustive and matching produce independently validated authoritative results.
-
-## Bounded-universe verification
-
-For configured small bounds, ReqGraph enumerates every labeled bipartite eligibility graph, rejects graphs outside the declared universe, deduplicates isomorphic representatives, classifies motifs, and solves each representative authoritatively.
-
-The default 2×2 universe contains:
-
-```text
-16 labeled graphs
- 9 accepted labeled graphs
- 4 non-isomorphic representatives
- 3 feasible representatives
- 1 infeasible representative
-```
-
-Beyond exhaustive bounds, seeded generators and metamorphic transformations provide reproducible exploration.
-
-## API additions
-
-```text
-GET  /api/scenarios/families
-GET  /api/scenarios/corpus
-POST /api/scenarios/materialize
-POST /api/scenarios/run
-POST /api/scenarios/generate
-POST /api/scenarios/transform
-POST /api/scenarios/shrink
-POST /api/scenarios/diff
-POST /api/coverage/ledger
-POST /api/coverage/plan
-POST /api/universe/enumerate
-```
-
-## Studio Scenario Lab
-
-The Studio includes:
-
-- editable YAML `ScenarioSpec` source;
-- built-in corpus browsing;
-- semantic-kernel requirement/evidence graph;
-- authoritative assignment overlays;
-- backend support, outcome, objective, and divergence views;
-- expectation and oracle findings;
-- motif generation;
-- structured transformations;
-- failure shrinking;
-- bounded-universe exploration;
-- coverage ledger and uncovered-region planning.
-
-The original audit workbench remains available for programs, evidence, policies, exceptions, allocation, contributions, explanations, certificates, and replay.
-
-## Public schemas
-
-`tooling/export_schemas.py` exports both core and scenario contracts. Scenario schemas include:
-
-```text
-scenario.v1
-semantic-kernel.v1
-materialized-scenario.v1
-scenario-execution.v1
-scenario-semantic-diff.v1
-scenario-generator.v1
-scenario-shrink-result.v1
-bounded-universe.v1
-bounded-universe-result.v1
-coverage-signature.v1
-coverage-ledger.v1
-coverage-plan.v1
-transformation-request.v1
-shrink-request.v1
+python tooling/export_schemas.py
+python tooling/export_scenario_corpus.py
+pytest --cov=reqgraph --cov=reqgraph_scenarios --cov-report=term-missing
+python tooling/check_schema_compatibility.py
+python tooling/validate_milestone_b.py
+python tooling/validate_milestone_c.py
+python tooling/validate_milestone_d.py
+python tooling/validate_milestone_e.py
+cd apps/studio && npm run build
+python -m build
+cd packages/reqgraph-scenarios && python -m build
 ```
 
 ## Documentation
 
-- `docs/MILESTONE_A.md` — visual semantic evaluator foundation
-- `docs/MILESTONE_B.md` — allocation and solver architecture
-- `docs/MILESTONE_C.md` — policies, exceptions, explanations, and certificates
-- `docs/MILESTONE_D.md` — scenario calculus, bounded universes, and coverage
-- `docs/adr/` — architecture decision records
+- [Milestone E architecture](docs/MILESTONE_E.md)
+- [Public API](docs/PUBLIC_API.md)
+- [Extension guide](docs/EXTENDING_REQGRAPH.md)
+- [Benchmark methodology](docs/BENCHMARKING.md)
+- [Operations architecture](docs/architecture/OPERATIONS.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Migration to 1.0](docs/MIGRATION_1_0.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
+- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Scope boundary
+
+ReqGraph 1.0 evaluates current evidence against versioned requirements. It does not yet implement future-term course scheduling, SIS ingestion, OCR, advisor workflow software, tenant authorization, or distributed exactly-once execution. Those systems can consume the stable semantic, scenario, operation, artifact, and certificate contracts without changing the core engine.
+
+## License
+
+Apache-2.0.

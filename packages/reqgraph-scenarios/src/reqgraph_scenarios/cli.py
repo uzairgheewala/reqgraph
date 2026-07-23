@@ -6,6 +6,7 @@ from pathlib import Path
 
 import yaml
 
+from reqgraph_scenarios.benchmarking import ScenarioBenchmarkSuiteSpec, run_scenario_benchmark_suite
 from reqgraph_scenarios.corpus import builtin_corpus, export_builtin_corpus, load_corpus
 from reqgraph_scenarios.coverage import build_coverage_ledger, plan_coverage
 from reqgraph_scenarios.diffing import compare_scenario_executions
@@ -70,6 +71,13 @@ def main() -> None:
     corpus_cmd.add_argument("--export")
     corpus_cmd.add_argument("--execute", action="store_true")
 
+    benchmark_cmd = sub.add_parser("benchmark")
+    benchmark_cmd.add_argument("--scenario", action="append", default=[])
+    benchmark_cmd.add_argument("--warmups", type=int, default=1)
+    benchmark_cmd.add_argument("--iterations", type=int, default=5)
+    benchmark_cmd.add_argument("--suite-name", default="scenario-smoke")
+    benchmark_cmd.add_argument("--output")
+
     diff_cmd = sub.add_parser("diff")
     diff_cmd.add_argument("left")
     diff_cmd.add_argument("right")
@@ -122,6 +130,20 @@ def main() -> None:
             }
         else:
             result = {"scenarios": [item.model_dump(mode="json", exclude_none=True) for item in scenarios]}
+    elif args.command == "benchmark":
+        result = run_scenario_benchmark_suite(
+            ScenarioBenchmarkSuiteSpec(
+                suite_name=args.suite_name,
+                scenario_ids=tuple(args.scenario),
+                warmups=args.warmups,
+                iterations=args.iterations,
+            )
+        )
+        if args.output:
+            Path(args.output).write_text(
+                json.dumps(result.model_dump(mode="json", exclude_none=True), indent=2),
+                encoding="utf-8",
+            )
     else:
         left = execute_scenario(ScenarioSpec.model_validate(_load(args.left)))
         right = execute_scenario(ScenarioSpec.model_validate(_load(args.right)))

@@ -119,3 +119,25 @@ def test_coverage_plan_proposes_missing_motifs() -> None:
     values = {(item.axis, item.value) for item in plan.gaps}
     assert ("eligibility_motif", "alternating_path") in values
     assert ("family", ScenarioFamily.VERSIONING.value) in values
+
+
+def test_scenario_benchmark_suite_runs_selected_corpus_cases():
+    from reqgraph_scenarios.benchmarking import (
+        ScenarioBenchmarkSuiteSpec,
+        run_scenario_benchmark_suite,
+    )
+
+    report = run_scenario_benchmark_suite(
+        ScenarioBenchmarkSuiteSpec(
+            suite_name="test-smoke",
+            scenario_ids=("REQ-001", "ALC-002"),
+            warmups=0,
+            iterations=1,
+        )
+    )
+    assert report.suite_name == "test-smoke"
+    assert {case.case_id for case in report.cases} == {
+        "scenario:REQ-001",
+        "scenario:ALC-002",
+    }
+    assert all(case.last_trace.stages for case in report.cases)

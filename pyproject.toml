@@ -4,19 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqgraph"
-version = "0.4.0"
-description = "Explainable, versioned academic requirement evaluation engine"
+version = "1.0.0"
+description = "Explainable, versioned academic requirement evaluation and allocation engine"
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "Apache-2.0"}
 authors = [{name = "Uzair Gheewala"}]
+keywords = ["requirements", "constraint-solving", "degree-audit", "explainability", "education"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
 dependencies = [
   "pydantic>=2.13,<3",
   "PyYAML>=6.0,<7",
 ]
 
 [project.optional-dependencies]
-server = ["Django>=6.0,<6.1"]
+server = ["Django>=6.0,<6.1", "gunicorn>=23,<24"]
 solver = ["ortools>=9.14,<10"]
 dev = [
   "pytest>=9,<10",
@@ -25,10 +35,17 @@ dev = [
   "mypy>=1.18,<2",
   "Django>=6.0,<6.1",
   "ortools>=9.14,<10",
+  "build>=1.3,<2",
+  "twine>=6,<7",
 ]
 
 [project.scripts]
 reqgraph = "reqgraph.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/ugheewala/reqgraph/tree/main/docs"
+Issues = "https://github.com/ugheewala/reqgraph/issues"
+Repository = "https://github.com/ugheewala/reqgraph"
 
 [tool.setuptools]
 package-dir = {"" = "packages/reqgraph-core/src"}
@@ -54,3 +71,6 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 exclude = ["apps/server/manage.py"]
+
+[tool.setuptools.package-data]
+reqgraph = ["py.typed"]

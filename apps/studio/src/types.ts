@@ -329,6 +329,7 @@ export type AuditResult = {
   certificate?: AuditCertificate
   diagnostics: Diagnostic[]
   semantic_fingerprint?: string
+  trace_bundle?: TraceBundle
 }
 
 export type AuditReplayResult = {
@@ -502,4 +503,90 @@ export type ShrinkResult = {
   removed_edges: number
   failure_preserved: boolean
   execution: ScenarioExecution
+}
+
+export type TraceStage = {
+  stage: string
+  invocation: number
+  status: 'ok' | 'error' | 'cancelled'
+  started_offset_ms: number
+  duration_ms: number
+  attributes: Record<string, unknown>
+}
+
+export type TraceBundle = {
+  trace_id: string
+  operation: string
+  started_at: string
+  ended_at: string
+  duration_ms: number
+  status: 'ok' | 'error' | 'cancelled'
+  stages: TraceStage[]
+  events: Array<Record<string, unknown>>
+  attributes: Record<string, unknown>
+  semantic_fingerprint: string
+}
+
+export type DistributionSummary = {
+  count: number
+  minimum_ms: number
+  median_ms: number
+  mean_ms: number
+  p95_ms: number
+  maximum_ms: number
+  stdev_ms: number
+}
+
+export type BenchmarkReport = {
+  report_id: string
+  created_at: string
+  suite_name: string
+  environment: Record<string, string>
+  cases: Array<{
+    case_id: string
+    title: string
+    backend: string
+    total: DistributionSummary
+    stages: Record<string, DistributionSummary>
+    last_trace: TraceBundle
+    tags: string[]
+  }>
+  metadata: Record<string, unknown>
+  semantic_fingerprint: string
+}
+
+export type CompatibilityManifest = {
+  package_version: string
+  schema_fingerprints: Record<string, string>
+  public_schemas: string[]
+  semantic_fingerprint: string
+}
+
+export type ExecutionJob = {
+  job_id: string
+  kind: string
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'
+  created_at: string
+  updated_at: string
+  started_at?: string
+  finished_at?: string
+  cancel_requested: boolean
+  progress: number
+  message?: string
+  trace_id?: string
+  result_artifact_id?: string
+  error_code?: string
+  error_message?: string
+  semantic_fingerprint: string
+}
+
+export type ExecutionArtifact = {
+  artifact_id: string
+  job_id: string
+  kind: 'result' | 'trace' | 'error' | 'log'
+  content_type: string
+  payload: Record<string, unknown>
+  created_at: string
+  byte_size: number
+  semantic_fingerprint: string
 }

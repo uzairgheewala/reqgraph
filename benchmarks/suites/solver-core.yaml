@@ -1,0 +1,8 @@
+schema_version: scenario-benchmark-suite.v1
+suite_name: solver-core
+scenario_ids:
+  - ALC-002
+  - CON-001
+  - OBJ-001
+warmups: 2
+iterations: 10

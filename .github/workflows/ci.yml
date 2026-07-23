@@ -21,12 +21,16 @@ jobs:
       - run: python tooling/export_schemas.py
       - run: python tooling/export_scenario_corpus.py
       - run: git diff --exit-code schemas examples/scenarios/corpus
-      - run: ruff check packages/reqgraph-core/src packages/reqgraph-core/tests packages/reqgraph-scenarios/src packages/reqgraph-scenarios/tests apps/server
+      - run: ruff check packages/reqgraph-core/src packages/reqgraph-core/tests packages/reqgraph-scenarios/src packages/reqgraph-scenarios/tests apps/server tooling
+      - run: mypy packages/reqgraph-core/src packages/reqgraph-scenarios/src
       - run: pytest --cov=reqgraph --cov=reqgraph_scenarios --cov-report=term-missing
-      - run: python -m compileall -q packages/reqgraph-core/src packages/reqgraph-scenarios/src apps/server
+      - run: python -m compileall -q packages/reqgraph-core/src packages/reqgraph-scenarios/src apps/server tooling
+      - run: python tooling/check_schema_compatibility.py
       - run: python tooling/validate_milestone_b.py
       - run: python tooling/validate_milestone_c.py
       - run: python tooling/validate_milestone_d.py
+      - run: python tooling/validate_milestone_e.py
+      - run: python tooling/run_benchmarks.py benchmarks/suites/smoke.yaml --output /tmp/reqgraph-smoke.json
 
   studio:
     runs-on: ubuntu-latest
@@ -40,4 +44,26 @@ jobs:
       - working-directory: apps/studio
         run: npm install --no-audit --no-fund
       - working-directory: apps/studio
+        run: npm run typecheck
+      - working-directory: apps/studio
         run: npm run build
+
+  package:
+    runs-on: ubuntu-latest
+    needs: [python, studio]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade build twine
+      - run: python -m build
+      - working-directory: packages/reqgraph-scenarios
+        run: python -m build
+      - run: python -m twine check dist/* packages/reqgraph-scenarios/dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: |
+            dist/*
+            packages/reqgraph-scenarios/dist/*

@@ -1,0 +1,4 @@
+{
+  "comparison_threshold_percent": 20.0,
+  "notes": "ReqGraph CI uses relative release-to-release comparisons. Absolute local timings are informational because machines differ."
+}

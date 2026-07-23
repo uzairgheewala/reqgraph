@@ -1,0 +1,590 @@
+{
+  "$defs": {
+    "BenchmarkCaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "warmup_iterations": {
+          "minimum": 0,
+          "title": "Warmup Iterations",
+          "type": "integer"
+        },
+        "measured_iterations": {
+          "minimum": 1,
+          "title": "Measured Iterations",
+          "type": "integer"
+        },
+        "total": {
+          "$ref": "#/$defs/DistributionSummary"
+        },
+        "stages": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DistributionSummary"
+          },
+          "title": "Stages",
+          "type": "object"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/BenchmarkSample"
+          },
+          "title": "Samples",
+          "type": "array"
+        },
+        "last_trace": {
+          "$ref": "#/$defs/TraceBundle"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "title",
+        "backend",
+        "warmup_iterations",
+        "measured_iterations",
+        "total",
+        "stages",
+        "samples",
+        "last_trace",
+        "tags",
+        "semantic_fingerprint"
+      ],
+      "title": "BenchmarkCaseResult",
+      "type": "object"
+    },
+    "BenchmarkEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "python": {
+          "title": "Python",
+          "type": "string"
+        },
+        "implementation": {
+          "title": "Implementation",
+          "type": "string"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "machine": {
+          "title": "Machine",
+          "type": "string"
+        },
+        "processor": {
+          "title": "Processor",
+          "type": "string"
+        },
+        "reqgraph_version": {
+          "title": "Reqgraph Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "implementation",
+        "platform",
+        "machine",
+        "processor",
+        "reqgraph_version"
+      ],
+      "title": "BenchmarkEnvironment",
+      "type": "object"
+    },
+    "BenchmarkSample": {
+      "additionalProperties": false,
+      "properties": {
+        "iteration": {
+          "minimum": 1,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "stage_duration_ms": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Stage Duration Ms",
+          "type": "object"
+        },
+        "audit_status": {
+          "title": "Audit Status",
+          "type": "string"
+        },
+        "backend_selected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backend Selected"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "semantic_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Fingerprint"
+        }
+      },
+      "required": [
+        "iteration",
+        "duration_ms",
+        "stage_duration_ms",
+        "audit_status",
+        "trace_id"
+      ],
+      "title": "BenchmarkSample",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "DistributionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "minimum_ms": {
+          "minimum": 0,
+          "title": "Minimum Ms",
+          "type": "number"
+        },
+        "median_ms": {
+          "minimum": 0,
+          "title": "Median Ms",
+          "type": "number"
+        },
+        "mean_ms": {
+          "minimum": 0,
+          "title": "Mean Ms",
+          "type": "number"
+        },
+        "p95_ms": {
+          "minimum": 0,
+          "title": "P95 Ms",
+          "type": "number"
+        },
+        "maximum_ms": {
+          "minimum": 0,
+          "title": "Maximum Ms",
+          "type": "number"
+        },
+        "stdev_ms": {
+          "minimum": 0,
+          "title": "Stdev Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "count",
+        "minimum_ms",
+        "median_ms",
+        "mean_ms",
+        "p95_ms",
+        "maximum_ms",
+        "stdev_ms"
+      ],
+      "title": "DistributionSummary",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SolverBackendName": {
+      "enum": [
+        "auto",
+        "greedy",
+        "exhaustive",
+        "matching",
+        "cp_sat"
+      ],
+      "title": "SolverBackendName",
+      "type": "string"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "SpanStatus": {
+      "enum": [
+        "ok",
+        "error",
+        "cancelled"
+      ],
+      "title": "SpanStatus",
+      "type": "string"
+    },
+    "StageMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "invocation": {
+          "minimum": 1,
+          "title": "Invocation",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/SpanStatus"
+        },
+        "started_offset_ms": {
+          "minimum": 0,
+          "title": "Started Offset Ms",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "stage",
+        "invocation",
+        "status",
+        "started_offset_ms",
+        "duration_ms"
+      ],
+      "title": "StageMetric",
+      "type": "object"
+    },
+    "TraceBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "trace-bundle.v1",
+          "default": "trace-bundle.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "ended_at": {
+          "format": "date-time",
+          "title": "Ended At",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/SpanStatus"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageMetric"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TraceEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace_id",
+        "operation",
+        "started_at",
+        "ended_at",
+        "duration_ms",
+        "status",
+        "stages",
+        "events",
+        "semantic_fingerprint"
+      ],
+      "title": "TraceBundle",
+      "type": "object"
+    },
+    "TraceEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "offset_ms": {
+          "minimum": 0,
+          "title": "Offset Ms",
+          "type": "number"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "timestamp",
+        "offset_ms",
+        "stage",
+        "event"
+      ],
+      "title": "TraceEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "benchmark-report.v1",
+      "default": "benchmark-report.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "suite_name": {
+      "title": "Suite Name",
+      "type": "string"
+    },
+    "environment": {
+      "$ref": "#/$defs/BenchmarkEnvironment"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkCaseResult"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "created_at",
+    "suite_name",
+    "environment",
+    "cases",
+    "semantic_fingerprint"
+  ],
+  "title": "BenchmarkReport",
+  "type": "object"
+}
