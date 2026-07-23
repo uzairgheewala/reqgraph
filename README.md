@@ -1,29 +1,34 @@
-# ReqGraph — Milestone A
+# ReqGraph — Milestone B
 
-ReqGraph is a framework-independent semantic engine for compiling, inspecting, and directly evaluating versioned academic requirement programs. Milestone A implements the complete first vertical slice:
+ReqGraph is a framework-independent semantic engine for compiling, inspecting, allocating, and explaining versioned academic requirement programs.
 
-- canonical identifiers, diagnostics, provenance, serialization, and fingerprints;
-- typed requirement IR with composition, selectors, groups, counts, and credit thresholds;
-- compiler pipeline with structural and semantic validation, symbol resolution, normalization, and capability extraction;
-- raw and canonical evidence models with repeat resolution;
-- three-valued eligibility graphs (`ELIGIBLE`, `INELIGIBLE`, `UNKNOWN`);
-- direct evaluation for uncontested cases with structured explanations;
-- explicit `ALLOCATION_REQUIRED` safety boundary for contested evidence;
-- Django JSON API;
-- React/TypeScript Studio with YAML editors, requirement/evidence graph, diagnostics, normalized IR, eligibility, and outcomes.
+Milestone B extends the Milestone A author → compile → visualize → evaluate loop with a correctness-oriented allocation layer:
+
+- versioned allocation-problem and solution artifacts;
+- deterministic greedy baseline with decision traces;
+- bounded exhaustive correctness oracle;
+- minimum-cost maximum matching with alternating-path reassignment;
+- optional general CP-SAT backend;
+- explicit backend capability assessments;
+- independent solution validation;
+- semantic objective vectors and deterministic tie-breaking;
+- solver comparison and divergence reports;
+- Studio solver laboratory with assignment overlays.
 
 ## Quick start
 
-### 1. Python
+### Python and server
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
-pip install -e '.[dev,server]'
+pip install -e '.[dev,server,solver]'
 pytest
 ```
 
-### 2. Server
+The `solver` extra installs OR-Tools. Without it, matching and bounded exhaustive solving remain operational, while CP-SAT reports an explicit unsupported capability.
+
+### Django API
 
 ```bash
 cd apps/server
@@ -31,7 +36,7 @@ python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
 ```
 
-### 3. Studio
+### Studio
 
 ```bash
 cd apps/studio
@@ -46,10 +51,31 @@ Open `http://localhost:5173`. Vite proxies `/api` to Django on port 8000.
 ```bash
 reqgraph compile examples/minimal/program.yaml
 reqgraph evaluate examples/minimal/program.yaml examples/minimal/evidence.yaml
+
+reqgraph solve \
+  examples/adversarial/alternating-path-program.yaml \
+  examples/adversarial/alternating-path-evidence.yaml \
+  --backend auto
+
+reqgraph compare \
+  examples/adversarial/alternating-path-program.yaml \
+  examples/adversarial/alternating-path-evidence.yaml
 ```
 
-## Safety boundary
+## Solver authority model
 
-Milestone A does **not** allocate contested evidence. If one canonical evidence item is simultaneously eligible for multiple consuming requirements that must all be considered, the result is `INDETERMINATE` with diagnostic `EVAL-W001: ALLOCATION_REQUIRED`. Milestone B will replace this boundary with greedy, exhaustive, matching, and CP-SAT backends.
+- `greedy` is intentionally non-authoritative and useful for counterexamples and playback;
+- `exhaustive` is exact within configured state/time bounds;
+- `matching` is exact inside its declared all-of/unit-demand capability region;
+- `cp_sat` is the general finite solver when OR-Tools is installed;
+- `auto` never silently chooses greedy.
 
-See `docs/MILESTONE_A.md` for phase-by-phase details and acceptance commands.
+Every primary solution is independently revalidated before being surfaced as a valid run.
+
+See `docs/MILESTONE_A.md` for the semantic evaluator foundation and `docs/MILESTONE_B.md` for the allocation implementation.
+
+
+## Validation
+
+The delivered Milestone B delta was validated with 39 passing core tests, bounded matching/exhaustive parity across 673 nonempty graphs up to 3×3, all 13 schema exports, both milestone validation scripts, CLI solve/compare smoke tests, Python byte-compilation, and TypeScript/TSX transpilation. Optional OR-Tools and Django runtime tests remain dependency-gated when those packages are absent.
+

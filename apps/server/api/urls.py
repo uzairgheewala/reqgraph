@@ -10,4 +10,7 @@ urlpatterns = [
     path("compiler/compile", views.compile_program_view),
     path("eligibility/build", views.eligibility_view),
     path("evaluate", views.evaluate_view),
+    path("allocations/build", views.allocation_problem_view),
+    path("solvers/run", views.solve_view),
+    path("solvers/compare", views.compare_solvers_view),
 ]

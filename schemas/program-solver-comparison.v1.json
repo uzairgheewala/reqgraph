@@ -1,0 +1,2658 @@
+{
+  "$defs": {
+    "AllOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "all_of",
+          "default": "all_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AllOfNode",
+      "type": "object"
+    },
+    "AllocationComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "title": "Component Id",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "edge_count": {
+          "minimum": 0,
+          "title": "Edge Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component_id",
+        "requirement_ids",
+        "evidence_ids",
+        "edge_count"
+      ],
+      "title": "AllocationComponent",
+      "type": "object"
+    },
+    "AllocationProblem": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "allocation-problem.v1",
+          "default": "allocation-problem.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "program": {
+          "$ref": "#/$defs/RequirementProgramVersion"
+        },
+        "eligibility_graph": {
+          "$ref": "#/$defs/EligibilityGraph"
+        },
+        "leaf_demands": {
+          "items": {
+            "$ref": "#/$defs/LeafDemand"
+          },
+          "title": "Leaf Demands",
+          "type": "array"
+        },
+        "exclusive_requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusive Requirement Ids",
+          "type": "array"
+        },
+        "evidence_flexibility": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Evidence Flexibility",
+          "type": "object"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/AllocationComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "topology": {
+          "$ref": "#/$defs/AllocationTopology"
+        },
+        "estimated_state_count": {
+          "minimum": 1,
+          "title": "Estimated State Count",
+          "type": "integer"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "program",
+        "eligibility_graph",
+        "leaf_demands",
+        "exclusive_requirement_ids",
+        "evidence_flexibility",
+        "components",
+        "topology",
+        "estimated_state_count",
+        "semantic_fingerprint"
+      ],
+      "title": "AllocationProblem",
+      "type": "object"
+    },
+    "AllocationRun": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "allocation-run.v1",
+          "default": "allocation-run.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "backend_requested": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "backend_selected": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "problem": {
+          "$ref": "#/$defs/AllocationProblem"
+        },
+        "solution_set": {
+          "$ref": "#/$defs/SolutionSet"
+        },
+        "validation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SolutionValidation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend_requested",
+        "backend_selected",
+        "problem",
+        "solution_set",
+        "semantic_fingerprint"
+      ],
+      "title": "AllocationRun",
+      "type": "object"
+    },
+    "AllocationSolution": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "allocation-solution.v1",
+          "default": "allocation-solution.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "solve_status": {
+          "$ref": "#/$defs/SolveStatus"
+        },
+        "is_optimal": {
+          "title": "Is Optimal",
+          "type": "boolean"
+        },
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        },
+        "root_outcome": {
+          "$ref": "#/$defs/RequirementOutcome"
+        },
+        "objective": {
+          "$ref": "#/$defs/ObjectiveVector"
+        },
+        "canonical_key": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Canonical Key",
+          "type": "array"
+        },
+        "trace": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SolverTraceStep"
+          },
+          "title": "Trace",
+          "type": "array"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend",
+        "solve_status",
+        "is_optimal",
+        "assignments",
+        "root_outcome",
+        "objective",
+        "canonical_key",
+        "semantic_fingerprint"
+      ],
+      "title": "AllocationSolution",
+      "type": "object"
+    },
+    "AllocationTopology": {
+      "enum": [
+        "direct",
+        "bipartite_matching",
+        "general"
+      ],
+      "title": "AllocationTopology",
+      "type": "string"
+    },
+    "AnyOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "any_of",
+          "default": "any_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AnyOfNode",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "valid",
+        "invalid"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "AtLeastNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_least",
+          "default": "at_least",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtLeastNode",
+      "type": "object"
+    },
+    "AtMostNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_most",
+          "default": "at_most",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtMostNode",
+      "type": "object"
+    },
+    "AttemptStatus": {
+      "enum": [
+        "completed",
+        "in_progress",
+        "failed",
+        "withdrawn",
+        "pending"
+      ],
+      "title": "AttemptStatus",
+      "type": "string"
+    },
+    "CanonicalEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Canonical Id",
+          "type": "string"
+        },
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "selected_attempt_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Selected Attempt Ids",
+          "type": "array"
+        },
+        "shadowed_attempt_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Shadowed Attempt Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/AttemptStatus"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "units_earned": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Earned"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "source_systems": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Systems",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "canonical_id",
+        "course_id",
+        "selected_attempt_ids",
+        "status"
+      ],
+      "title": "CanonicalEvidence",
+      "type": "object"
+    },
+    "CompilationArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "compilation-artifact.v1",
+          "default": "compilation-artifact.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "normalized_program": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementProgramVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "capabilities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CompilerCapabilities"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "semantic_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Fingerprint"
+        }
+      },
+      "required": [
+        "status",
+        "diagnostics"
+      ],
+      "title": "CompilationArtifact",
+      "type": "object"
+    },
+    "CompilerCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "node_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Node Kinds",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "uses_nested_composition": {
+          "default": false,
+          "title": "Uses Nested Composition",
+          "type": "boolean"
+        },
+        "uses_course_groups": {
+          "default": false,
+          "title": "Uses Course Groups",
+          "type": "boolean"
+        },
+        "uses_cardinality": {
+          "default": false,
+          "title": "Uses Cardinality",
+          "type": "boolean"
+        },
+        "uses_credit_aggregation": {
+          "default": false,
+          "title": "Uses Credit Aggregation",
+          "type": "boolean"
+        },
+        "requires_allocation_backend": {
+          "default": false,
+          "title": "Requires Allocation Backend",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "node_kinds"
+      ],
+      "title": "CompilerCapabilities",
+      "type": "object"
+    },
+    "CourseCountNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_count",
+          "default": "course_count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "selector": {
+          "discriminator": {
+            "mapping": {
+              "course_group": "#/$defs/CourseGroupNode",
+              "course_selector": "#/$defs/CourseSelectorNode",
+              "exact_course": "#/$defs/ExactCourseNode"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCourseNode"
+            },
+            {
+              "$ref": "#/$defs/CourseSelectorNode"
+            },
+            {
+              "$ref": "#/$defs/CourseGroupNode"
+            }
+          ],
+          "title": "Selector"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "selector"
+      ],
+      "title": "CourseCountNode",
+      "type": "object"
+    },
+    "CourseGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "course_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Course Ids",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "group_id",
+        "course_ids"
+      ],
+      "title": "CourseGroup",
+      "type": "object"
+    },
+    "CourseGroupNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_group",
+          "default": "course_group",
+          "title": "Kind",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "group_id"
+      ],
+      "title": "CourseGroupNode",
+      "type": "object"
+    },
+    "CourseSelectorNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_selector",
+          "default": "course_selector",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subjects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Subjects",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "min_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Number"
+        },
+        "max_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Number"
+        },
+        "required_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id"
+      ],
+      "title": "CourseSelectorNode",
+      "type": "object"
+    },
+    "CourseVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Units",
+          "type": "number"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        }
+      },
+      "required": [
+        "course_id"
+      ],
+      "title": "CourseVersion",
+      "type": "object"
+    },
+    "CreditMinimumNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "credit_minimum",
+          "default": "credit_minimum",
+          "title": "Kind",
+          "type": "string"
+        },
+        "credits": {
+          "minimum": 0,
+          "title": "Credits",
+          "type": "number"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        }
+      },
+      "required": [
+        "node_id",
+        "credits"
+      ],
+      "title": "CreditMinimumNode",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "EligibilityEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/EligibilityState"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/PredicateFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id",
+        "state",
+        "facts"
+      ],
+      "title": "EligibilityEdge",
+      "type": "object"
+    },
+    "EligibilityGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "eligibility-graph.v1",
+          "default": "eligibility-graph.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/CanonicalEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/EligibilityEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence",
+        "requirement_ids",
+        "edges"
+      ],
+      "title": "EligibilityGraph",
+      "type": "object"
+    },
+    "EligibilityState": {
+      "enum": [
+        "eligible",
+        "ineligible",
+        "unknown"
+      ],
+      "title": "EligibilityState",
+      "type": "string"
+    },
+    "EvidenceConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Grade"
+        },
+        "minimum_units": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Units"
+        },
+        "allowed_residencies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Residencies",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "EvidenceConstraints",
+      "type": "object"
+    },
+    "ExactCourseNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exact_course",
+          "default": "exact_course",
+          "title": "Kind",
+          "type": "string"
+        },
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "course_id"
+      ],
+      "title": "ExactCourseNode",
+      "type": "object"
+    },
+    "ExactlyNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exactly",
+          "default": "exactly",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "ExactlyNode",
+      "type": "object"
+    },
+    "ExplanationFact": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ExplanationFact",
+      "type": "object"
+    },
+    "LeafDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "demand": {
+          "minimum": 0,
+          "title": "Demand",
+          "type": "integer"
+        },
+        "distinct_by": {
+          "default": "attempt",
+          "enum": [
+            "course",
+            "attempt"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        },
+        "candidate_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Evidence Ids",
+          "type": "array"
+        },
+        "unknown_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "demand"
+      ],
+      "title": "LeafDemand",
+      "type": "object"
+    },
+    "ObjectiveVector": {
+      "additionalProperties": false,
+      "properties": {
+        "root_status_rank": {
+          "title": "Root Status Rank",
+          "type": "integer"
+        },
+        "progress_score": {
+          "title": "Progress Score",
+          "type": "integer"
+        },
+        "completed_satisfied_nodes": {
+          "title": "Completed Satisfied Nodes",
+          "type": "integer"
+        },
+        "provisional_satisfied_nodes": {
+          "title": "Provisional Satisfied Nodes",
+          "type": "integer"
+        },
+        "scarcity_preservation": {
+          "title": "Scarcity Preservation",
+          "type": "integer"
+        },
+        "assignment_efficiency": {
+          "title": "Assignment Efficiency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "root_status_rank",
+        "progress_score",
+        "completed_satisfied_nodes",
+        "provisional_satisfied_nodes",
+        "scarcity_preservation",
+        "assignment_efficiency"
+      ],
+      "title": "ObjectiveVector",
+      "type": "object"
+    },
+    "OutcomeStatus": {
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "indeterminate",
+        "provisionally_satisfied",
+        "invalid_program"
+      ],
+      "title": "OutcomeStatus",
+      "type": "string"
+    },
+    "PredicateFact": {
+      "additionalProperties": false,
+      "properties": {
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/EligibilityState"
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicate",
+        "state",
+        "message"
+      ],
+      "title": "PredicateFact",
+      "type": "object"
+    },
+    "RequirementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "satisfied_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Satisfied Amount"
+        },
+        "required_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Amount"
+        },
+        "contributing_evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExplanationFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "child_outcomes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementOutcome"
+          },
+          "title": "Child Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "RequirementOutcome",
+      "type": "object"
+    },
+    "RequirementProgramVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "requirement-program.v1",
+          "default": "requirement-program.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "program_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Program Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "courses": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CourseVersion"
+          },
+          "title": "Courses",
+          "type": "array"
+        },
+        "groups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CourseGroup"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "root": {
+          "discriminator": {
+            "mapping": {
+              "all_of": "#/$defs/AllOfNode",
+              "any_of": "#/$defs/AnyOfNode",
+              "at_least": "#/$defs/AtLeastNode",
+              "at_most": "#/$defs/AtMostNode",
+              "course_count": "#/$defs/CourseCountNode",
+              "course_group": "#/$defs/CourseGroupNode",
+              "course_selector": "#/$defs/CourseSelectorNode",
+              "credit_minimum": "#/$defs/CreditMinimumNode",
+              "exact_course": "#/$defs/ExactCourseNode",
+              "exactly": "#/$defs/ExactlyNode"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCourseNode"
+            },
+            {
+              "$ref": "#/$defs/CourseSelectorNode"
+            },
+            {
+              "$ref": "#/$defs/CourseGroupNode"
+            },
+            {
+              "$ref": "#/$defs/AllOfNode"
+            },
+            {
+              "$ref": "#/$defs/AnyOfNode"
+            },
+            {
+              "$ref": "#/$defs/AtLeastNode"
+            },
+            {
+              "$ref": "#/$defs/AtMostNode"
+            },
+            {
+              "$ref": "#/$defs/ExactlyNode"
+            },
+            {
+              "$ref": "#/$defs/CourseCountNode"
+            },
+            {
+              "$ref": "#/$defs/CreditMinimumNode"
+            }
+          ],
+          "title": "Root"
+        }
+      },
+      "required": [
+        "program_id",
+        "version",
+        "title",
+        "root"
+      ],
+      "title": "RequirementProgramVersion",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SolutionSet": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "solution-set.v1",
+          "default": "solution-set.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "solve_status": {
+          "$ref": "#/$defs/SolveStatus"
+        },
+        "support": {
+          "$ref": "#/$defs/SupportAssessment"
+        },
+        "primary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AllocationSolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternatives": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AllocationSolution"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "stats": {
+          "$ref": "#/$defs/SolverStats",
+          "default": {
+            "states_explored": 0,
+            "candidate_edges": 0,
+            "assignments_selected": 0,
+            "components": 0,
+            "wall_time_ms": 0.0,
+            "backend_details": {}
+          }
+        }
+      },
+      "required": [
+        "backend",
+        "solve_status",
+        "support"
+      ],
+      "title": "SolutionSet",
+      "type": "object"
+    },
+    "SolutionValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "solution-validation.v1",
+          "default": "solution-validation.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "recomputed_outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recomputed_objective": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectiveVector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "valid",
+        "diagnostics"
+      ],
+      "title": "SolutionValidation",
+      "type": "object"
+    },
+    "SolveStatus": {
+      "enum": [
+        "optimal",
+        "feasible",
+        "limit_reached",
+        "unsupported",
+        "infeasible",
+        "error"
+      ],
+      "title": "SolveStatus",
+      "type": "string"
+    },
+    "SolverBackendName": {
+      "enum": [
+        "auto",
+        "greedy",
+        "exhaustive",
+        "matching",
+        "cp_sat"
+      ],
+      "title": "SolverBackendName",
+      "type": "string"
+    },
+    "SolverComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "solver-comparison.v1",
+          "default": "solver-comparison.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/AllocationRun"
+          },
+          "title": "Runs",
+          "type": "array"
+        },
+        "divergences": {
+          "items": {
+            "$ref": "#/$defs/SolverDivergence"
+          },
+          "title": "Divergences",
+          "type": "array"
+        },
+        "consensus_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutcomeStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "runs",
+        "divergences",
+        "semantic_fingerprint"
+      ],
+      "title": "SolverComparison",
+      "type": "object"
+    },
+    "SolverDivergence": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "backends": {
+          "items": {
+            "$ref": "#/$defs/SolverBackendName"
+          },
+          "title": "Backends",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "backends"
+      ],
+      "title": "SolverDivergence",
+      "type": "object"
+    },
+    "SolverStats": {
+      "additionalProperties": false,
+      "properties": {
+        "states_explored": {
+          "default": 0,
+          "minimum": 0,
+          "title": "States Explored",
+          "type": "integer"
+        },
+        "candidate_edges": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Candidate Edges",
+          "type": "integer"
+        },
+        "assignments_selected": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Assignments Selected",
+          "type": "integer"
+        },
+        "components": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Components",
+          "type": "integer"
+        },
+        "wall_time_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Wall Time Ms",
+          "type": "number"
+        },
+        "backend_details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Backend Details",
+          "type": "object"
+        }
+      },
+      "title": "SolverStats",
+      "type": "object"
+    },
+    "SolverTraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "code",
+        "message"
+      ],
+      "title": "SolverTraceStep",
+      "type": "object"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "SupportAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "capability_region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capability Region"
+        }
+      },
+      "required": [
+        "supported",
+        "backend"
+      ],
+      "title": "SupportAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "program-solver-comparison.v1",
+      "default": "program-solver-comparison.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "compilation": {
+      "$ref": "#/$defs/CompilationArtifact"
+    },
+    "eligibility_graph": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EligibilityGraph"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SolverComparison"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Fingerprint"
+    }
+  },
+  "required": [
+    "compilation"
+  ],
+  "title": "ProgramSolverComparison",
+  "type": "object"
+}

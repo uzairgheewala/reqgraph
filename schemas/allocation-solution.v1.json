@@ -1,0 +1,347 @@
+{
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "ExplanationFact": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ExplanationFact",
+      "type": "object"
+    },
+    "ObjectiveVector": {
+      "additionalProperties": false,
+      "properties": {
+        "root_status_rank": {
+          "title": "Root Status Rank",
+          "type": "integer"
+        },
+        "progress_score": {
+          "title": "Progress Score",
+          "type": "integer"
+        },
+        "completed_satisfied_nodes": {
+          "title": "Completed Satisfied Nodes",
+          "type": "integer"
+        },
+        "provisional_satisfied_nodes": {
+          "title": "Provisional Satisfied Nodes",
+          "type": "integer"
+        },
+        "scarcity_preservation": {
+          "title": "Scarcity Preservation",
+          "type": "integer"
+        },
+        "assignment_efficiency": {
+          "title": "Assignment Efficiency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "root_status_rank",
+        "progress_score",
+        "completed_satisfied_nodes",
+        "provisional_satisfied_nodes",
+        "scarcity_preservation",
+        "assignment_efficiency"
+      ],
+      "title": "ObjectiveVector",
+      "type": "object"
+    },
+    "OutcomeStatus": {
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "indeterminate",
+        "provisionally_satisfied",
+        "invalid_program"
+      ],
+      "title": "OutcomeStatus",
+      "type": "string"
+    },
+    "RequirementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "satisfied_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Satisfied Amount"
+        },
+        "required_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Amount"
+        },
+        "contributing_evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExplanationFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "child_outcomes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementOutcome"
+          },
+          "title": "Child Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "RequirementOutcome",
+      "type": "object"
+    },
+    "SolveStatus": {
+      "enum": [
+        "optimal",
+        "feasible",
+        "limit_reached",
+        "unsupported",
+        "infeasible",
+        "error"
+      ],
+      "title": "SolveStatus",
+      "type": "string"
+    },
+    "SolverBackendName": {
+      "enum": [
+        "auto",
+        "greedy",
+        "exhaustive",
+        "matching",
+        "cp_sat"
+      ],
+      "title": "SolverBackendName",
+      "type": "string"
+    },
+    "SolverTraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "code",
+        "message"
+      ],
+      "title": "SolverTraceStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "allocation-solution.v1",
+      "default": "allocation-solution.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "backend": {
+      "$ref": "#/$defs/SolverBackendName"
+    },
+    "solve_status": {
+      "$ref": "#/$defs/SolveStatus"
+    },
+    "is_optimal": {
+      "title": "Is Optimal",
+      "type": "boolean"
+    },
+    "assignments": {
+      "items": {
+        "$ref": "#/$defs/Assignment"
+      },
+      "title": "Assignments",
+      "type": "array"
+    },
+    "root_outcome": {
+      "$ref": "#/$defs/RequirementOutcome"
+    },
+    "objective": {
+      "$ref": "#/$defs/ObjectiveVector"
+    },
+    "canonical_key": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Canonical Key",
+      "type": "array"
+    },
+    "trace": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SolverTraceStep"
+      },
+      "title": "Trace",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "backend",
+    "solve_status",
+    "is_optimal",
+    "assignments",
+    "root_outcome",
+    "objective",
+    "canonical_key",
+    "semantic_fingerprint"
+  ],
+  "title": "AllocationSolution",
+  "type": "object"
+}

@@ -1,0 +1,633 @@
+{
+  "$defs": {
+    "AllocationSolution": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "allocation-solution.v1",
+          "default": "allocation-solution.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "solve_status": {
+          "$ref": "#/$defs/SolveStatus"
+        },
+        "is_optimal": {
+          "title": "Is Optimal",
+          "type": "boolean"
+        },
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        },
+        "root_outcome": {
+          "$ref": "#/$defs/RequirementOutcome"
+        },
+        "objective": {
+          "$ref": "#/$defs/ObjectiveVector"
+        },
+        "canonical_key": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Canonical Key",
+          "type": "array"
+        },
+        "trace": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SolverTraceStep"
+          },
+          "title": "Trace",
+          "type": "array"
+        },
+        "semantic_fingerprint": {
+          "title": "Semantic Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend",
+        "solve_status",
+        "is_optimal",
+        "assignments",
+        "root_outcome",
+        "objective",
+        "canonical_key",
+        "semantic_fingerprint"
+      ],
+      "title": "AllocationSolution",
+      "type": "object"
+    },
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "ExplanationFact": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ExplanationFact",
+      "type": "object"
+    },
+    "ObjectiveVector": {
+      "additionalProperties": false,
+      "properties": {
+        "root_status_rank": {
+          "title": "Root Status Rank",
+          "type": "integer"
+        },
+        "progress_score": {
+          "title": "Progress Score",
+          "type": "integer"
+        },
+        "completed_satisfied_nodes": {
+          "title": "Completed Satisfied Nodes",
+          "type": "integer"
+        },
+        "provisional_satisfied_nodes": {
+          "title": "Provisional Satisfied Nodes",
+          "type": "integer"
+        },
+        "scarcity_preservation": {
+          "title": "Scarcity Preservation",
+          "type": "integer"
+        },
+        "assignment_efficiency": {
+          "title": "Assignment Efficiency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "root_status_rank",
+        "progress_score",
+        "completed_satisfied_nodes",
+        "provisional_satisfied_nodes",
+        "scarcity_preservation",
+        "assignment_efficiency"
+      ],
+      "title": "ObjectiveVector",
+      "type": "object"
+    },
+    "OutcomeStatus": {
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "indeterminate",
+        "provisionally_satisfied",
+        "invalid_program"
+      ],
+      "title": "OutcomeStatus",
+      "type": "string"
+    },
+    "RequirementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "satisfied_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Satisfied Amount"
+        },
+        "required_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Amount"
+        },
+        "contributing_evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExplanationFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "child_outcomes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementOutcome"
+          },
+          "title": "Child Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "RequirementOutcome",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SolveStatus": {
+      "enum": [
+        "optimal",
+        "feasible",
+        "limit_reached",
+        "unsupported",
+        "infeasible",
+        "error"
+      ],
+      "title": "SolveStatus",
+      "type": "string"
+    },
+    "SolverBackendName": {
+      "enum": [
+        "auto",
+        "greedy",
+        "exhaustive",
+        "matching",
+        "cp_sat"
+      ],
+      "title": "SolverBackendName",
+      "type": "string"
+    },
+    "SolverStats": {
+      "additionalProperties": false,
+      "properties": {
+        "states_explored": {
+          "default": 0,
+          "minimum": 0,
+          "title": "States Explored",
+          "type": "integer"
+        },
+        "candidate_edges": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Candidate Edges",
+          "type": "integer"
+        },
+        "assignments_selected": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Assignments Selected",
+          "type": "integer"
+        },
+        "components": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Components",
+          "type": "integer"
+        },
+        "wall_time_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Wall Time Ms",
+          "type": "number"
+        },
+        "backend_details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Backend Details",
+          "type": "object"
+        }
+      },
+      "title": "SolverStats",
+      "type": "object"
+    },
+    "SolverTraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "code",
+        "message"
+      ],
+      "title": "SolverTraceStep",
+      "type": "object"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "SupportAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "backend": {
+          "$ref": "#/$defs/SolverBackendName"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "capability_region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capability Region"
+        }
+      },
+      "required": [
+        "supported",
+        "backend"
+      ],
+      "title": "SupportAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "solution-set.v1",
+      "default": "solution-set.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "backend": {
+      "$ref": "#/$defs/SolverBackendName"
+    },
+    "solve_status": {
+      "$ref": "#/$defs/SolveStatus"
+    },
+    "support": {
+      "$ref": "#/$defs/SupportAssessment"
+    },
+    "primary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AllocationSolution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "alternatives": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AllocationSolution"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "stats": {
+      "$ref": "#/$defs/SolverStats",
+      "default": {
+        "states_explored": 0,
+        "candidate_edges": 0,
+        "assignments_selected": 0,
+        "components": 0,
+        "wall_time_ms": 0.0,
+        "backend_details": {}
+      }
+    }
+  },
+  "required": [
+    "backend",
+    "solve_status",
+    "support"
+  ],
+  "title": "SolutionSet",
+  "type": "object"
+}

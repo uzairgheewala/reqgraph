@@ -37,8 +37,9 @@ def main() -> None:
         "eligibility-graph.v1",
         "evaluation-result.v1",
     }
-    if schemas.keys() != expected_schemas:
-        raise SystemExit(f"Schema registry mismatch: {sorted(schemas)}")
+    missing_schemas = expected_schemas - schemas.keys()
+    if missing_schemas:
+        raise SystemExit(f"Milestone A schemas missing: {sorted(missing_schemas)}")
 
     print(
         json.dumps(

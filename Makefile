@@ -1,7 +1,7 @@
-.PHONY: install test lint server studio-build schemas demo
+.PHONY: install test lint server studio-build schemas demo validate-b
 
 install:
-	python -m pip install -e '.[dev,server]'
+	python -m pip install -e '.[dev,server,solver]'
 
 schemas:
 	python tooling/export_schemas.py
@@ -20,3 +20,6 @@ studio-build:
 
 demo:
 	reqgraph evaluate examples/minimal/program.yaml examples/minimal/evidence.yaml
+
+validate-b:
+	python tooling/validate_milestone_b.py

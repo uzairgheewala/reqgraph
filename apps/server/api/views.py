@@ -7,11 +7,13 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from pydantic import ValidationError
 
+from reqgraph.allocation import ObjectiveProfile, SolveLimits, SolverBackendName, build_allocation_problem
 from reqgraph.compiler import compile_program, parse_document
 from reqgraph.evaluation import evaluate_program
 from reqgraph.evidence import EvidencePolicySet, EvidenceSnapshot
 from reqgraph.eligibility import build_eligibility_graph
 from reqgraph.schemas import get_schema, schema_registry
+from reqgraph.solvers.service import backend_support, compare_program, solve_program
 from reqgraph.version import SCHEMA_VERSION, __version__
 
 
@@ -118,5 +120,111 @@ def evaluate_view(request):
         policies = EvidencePolicySet.model_validate(body.get("policies", {}))
         result = evaluate_program(program, evidence, policies)
         return _json(result, 200 if result.status.value != "invalid_program" else 422)
+    except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def allocation_problem_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        program, parse_diagnostics = _program_from_body(body)
+        if program is None:
+            return JsonResponse(
+                {
+                    "status": "invalid",
+                    "diagnostics": [d.model_dump(mode="json") for d in parse_diagnostics],
+                },
+                status=422,
+            )
+        compiled = compile_program(program)
+        if compiled.normalized_program is None:
+            return _json(compiled, 422)
+        evidence = EvidenceSnapshot.model_validate(body["evidence"])
+        policies = EvidencePolicySet.model_validate(body.get("policies", {}))
+        graph = build_eligibility_graph(compiled.normalized_program, evidence, policies)
+        problem = build_allocation_problem(compiled.normalized_program, graph)
+        payload = problem.model_dump(mode="json", exclude_none=True)
+        payload["backend_support"] = {
+            name: assessment.model_dump(mode="json", exclude_none=True)
+            for name, assessment in backend_support(problem).items()
+        }
+        return JsonResponse(payload)
+    except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def solve_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        program, parse_diagnostics = _program_from_body(body)
+        if program is None:
+            return JsonResponse(
+                {
+                    "status": "invalid_program",
+                    "diagnostics": [d.model_dump(mode="json") for d in parse_diagnostics],
+                },
+                status=422,
+            )
+        evidence = EvidenceSnapshot.model_validate(body["evidence"])
+        policies = EvidencePolicySet.model_validate(body.get("policies", {}))
+        objective = ObjectiveProfile.model_validate(body.get("objective", {}))
+        limits = SolveLimits.model_validate(body.get("limits", {}))
+        backend = SolverBackendName(body.get("backend", "auto"))
+        result = solve_program(
+            program,
+            evidence,
+            policies,
+            backend=backend,
+            objective=objective,
+            limits=limits,
+        )
+        status = 422 if result.status.value == "invalid_program" else 200
+        return _json(result, status)
+    except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def compare_solvers_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        program, parse_diagnostics = _program_from_body(body)
+        if program is None:
+            return JsonResponse(
+                {
+                    "status": "invalid_program",
+                    "diagnostics": [d.model_dump(mode="json") for d in parse_diagnostics],
+                },
+                status=422,
+            )
+        evidence = EvidenceSnapshot.model_validate(body["evidence"])
+        policies = EvidencePolicySet.model_validate(body.get("policies", {}))
+        objective = ObjectiveProfile.model_validate(body.get("objective", {}))
+        limits = SolveLimits.model_validate(body.get("limits", {}))
+        backend_values = body.get(
+            "backends",
+            ["greedy", "exhaustive", "matching", "cp_sat"],
+        )
+        backends = tuple(SolverBackendName(value) for value in backend_values)
+        result = compare_program(
+            program,
+            evidence,
+            policies,
+            backends=backends,
+            objective=objective,
+            limits=limits,
+        )
+        return _json(result, 200 if result.comparison is not None else 422)
     except (KeyError, ValidationError, ValueError) as exc:
         return JsonResponse({"error": str(exc)}, status=422)

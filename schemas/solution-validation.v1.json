@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "ExplanationFact": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ExplanationFact",
+      "type": "object"
+    },
+    "ObjectiveVector": {
+      "additionalProperties": false,
+      "properties": {
+        "root_status_rank": {
+          "title": "Root Status Rank",
+          "type": "integer"
+        },
+        "progress_score": {
+          "title": "Progress Score",
+          "type": "integer"
+        },
+        "completed_satisfied_nodes": {
+          "title": "Completed Satisfied Nodes",
+          "type": "integer"
+        },
+        "provisional_satisfied_nodes": {
+          "title": "Provisional Satisfied Nodes",
+          "type": "integer"
+        },
+        "scarcity_preservation": {
+          "title": "Scarcity Preservation",
+          "type": "integer"
+        },
+        "assignment_efficiency": {
+          "title": "Assignment Efficiency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "root_status_rank",
+        "progress_score",
+        "completed_satisfied_nodes",
+        "provisional_satisfied_nodes",
+        "scarcity_preservation",
+        "assignment_efficiency"
+      ],
+      "title": "ObjectiveVector",
+      "type": "object"
+    },
+    "OutcomeStatus": {
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "indeterminate",
+        "provisionally_satisfied",
+        "invalid_program"
+      ],
+      "title": "OutcomeStatus",
+      "type": "string"
+    },
+    "RequirementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "satisfied_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Satisfied Amount"
+        },
+        "required_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Amount"
+        },
+        "contributing_evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributing Evidence",
+          "type": "array"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExplanationFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "child_outcomes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementOutcome"
+          },
+          "title": "Child Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "RequirementOutcome",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "solution-validation.v1",
+      "default": "solution-validation.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "recomputed_outcome": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RequirementOutcome"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recomputed_objective": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObjectiveVector"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "valid",
+    "diagnostics"
+  ],
+  "title": "SolutionValidation",
+  "type": "object"
+}

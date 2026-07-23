@@ -1,0 +1,27 @@
+schema_version: requirement-program.v1
+program_id: demo:alternating-path
+version: "1"
+title: Alternating-path allocation counterexample
+courses:
+  - course_id: DEMO:CSE:151B
+    version: "1"
+    title: Deep Learning
+    units: 4
+    tags: [upper_division, ml]
+  - course_id: DEMO:PHIL:174
+    version: "1"
+    title: Philosophy of Science
+    units: 4
+    tags: [upper_division]
+root:
+  kind: all_of
+  node_id: degree-root
+  children:
+    - kind: course_selector
+      node_id: broad-elective
+      label: Upper-division elective
+      required_tags: [upper_division]
+    - kind: course_selector
+      node_id: ml-core
+      label: Machine-learning core
+      required_tags: [ml]

@@ -1,0 +1,421 @@
+{
+  "schema_version": "reqgraph-delta-manifest.v1",
+  "artifact": "reqgraph-milestone-b-delta",
+  "version": "0.2.0",
+  "milestone": "B",
+  "base_artifact": {
+    "artifact": "reqgraph-milestone-a",
+    "version": "0.1.0",
+    "zip_filename": "reqgraph-milestone-a.zip",
+    "zip_sha256": "d257deea33c4baa7ab6f5ed1ae106a356f54fa49b3309eee012659d71f1e9f29"
+  },
+  "application": {
+    "mode": "overlay",
+    "target": "Milestone A repository root",
+    "preserve_relative_paths": true,
+    "deleted_paths_must_be_removed_separately": false
+  },
+  "manifest_excludes_from_hash_records": [
+    "MANIFEST.json",
+    "MILESTONE_B_DELTA_MANIFEST.json"
+  ],
+  "summary": {
+    "added_files": 30,
+    "modified_files": 24,
+    "deleted_files": 0,
+    "hashed_payload_files": 52,
+    "payload_bytes_excluding_control_manifests": 548941
+  },
+  "added_paths": [
+    "MILESTONE_B_DELTA_MANIFEST.json",
+    "apps/studio/src/components/SolverPanel.tsx",
+    "docs/MILESTONE_B.md",
+    "docs/adr/ADR-007.md",
+    "docs/adr/ADR-008.md",
+    "docs/adr/ADR-009.md",
+    "docs/adr/ADR-010.md",
+    "examples/adversarial/alternating-path-evidence.yaml",
+    "examples/adversarial/alternating-path-program.yaml",
+    "packages/reqgraph-core/src/reqgraph/allocation.py",
+    "packages/reqgraph-core/src/reqgraph/outcomes.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/__init__.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/base.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/cp_sat.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/exhaustive.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/greedy.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/matching.py",
+    "packages/reqgraph-core/src/reqgraph/solvers/service.py",
+    "packages/reqgraph-core/tests/test_allocation.py",
+    "packages/reqgraph-core/tests/test_matching_conformance.py",
+    "packages/reqgraph-core/tests/test_solver_semantics.py",
+    "schemas/allocation-problem.v1.json",
+    "schemas/allocation-run.v1.json",
+    "schemas/allocation-solution.v1.json",
+    "schemas/program-solve-result.v1.json",
+    "schemas/program-solver-comparison.v1.json",
+    "schemas/solution-set.v1.json",
+    "schemas/solution-validation.v1.json",
+    "schemas/solver-comparison.v1.json",
+    "tooling/validate_milestone_b.py"
+  ],
+  "modified_paths": [
+    ".github/workflows/ci.yml",
+    "IMPLEMENTATION_REPORT.md",
+    "MANIFEST.json",
+    "Makefile",
+    "README.md",
+    "apps/server/api/urls.py",
+    "apps/server/api/views.py",
+    "apps/server/tests/test_api.py",
+    "apps/studio/package.json",
+    "apps/studio/src/App.tsx",
+    "apps/studio/src/api.ts",
+    "apps/studio/src/fixtures.ts",
+    "apps/studio/src/graph.ts",
+    "apps/studio/src/styles.css",
+    "apps/studio/src/types.ts",
+    "docker/server.Dockerfile",
+    "packages/reqgraph-core/src/reqgraph/__init__.py",
+    "packages/reqgraph-core/src/reqgraph/cli.py",
+    "packages/reqgraph-core/src/reqgraph/evaluation.py",
+    "packages/reqgraph-core/src/reqgraph/schemas.py",
+    "packages/reqgraph-core/src/reqgraph/version.py",
+    "pyproject.toml",
+    "schemas/evaluation-result.v1.json",
+    "tooling/validate_milestone_a.py"
+  ],
+  "deleted_paths": [],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "modified",
+      "bytes": 1174,
+      "sha256": "65a6590ed1d02db98805241968f53761e4d86ed457815afcea444474e36b85ca"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "change": "modified",
+      "bytes": 4512,
+      "sha256": "dcb3d8d0933f88414cc415a329475fc228fc98810f41c2b2be22c709bce88945"
+    },
+    {
+      "path": "Makefile",
+      "change": "modified",
+      "bytes": 531,
+      "sha256": "d7e20cfb900581501f28f1a61174754d9314255465540ef2f878afeab55f070b"
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "bytes": 2824,
+      "sha256": "5f9b04d4102f71373299157e561f51c5098d574d97d69c6a8f3c5a23e379dea6"
+    },
+    {
+      "path": "apps/server/api/urls.py",
+      "change": "modified",
+      "bytes": 602,
+      "sha256": "ebb5f4fa1db9b7b633e0374e5000292d6b57a9ac3b84c25fb54a84d762596e9e"
+    },
+    {
+      "path": "apps/server/api/views.py",
+      "change": "modified",
+      "bytes": 8927,
+      "sha256": "8174770dc57c8ef9625973ad0da3112d2ff29825886cd7e877068da868d8f88f"
+    },
+    {
+      "path": "apps/server/tests/test_api.py",
+      "change": "modified",
+      "bytes": 3677,
+      "sha256": "43e6983cc8957a631564b1fdfa75044f5ec79374111b2b708d38a4bf9bae9d4f"
+    },
+    {
+      "path": "apps/studio/package.json",
+      "change": "modified",
+      "bytes": 573,
+      "sha256": "e0a3bdfb096167c0aa6a970e6ec17bafa5f6b22912ceb482d9c83676d4e567f7"
+    },
+    {
+      "path": "apps/studio/src/App.tsx",
+      "change": "modified",
+      "bytes": 11737,
+      "sha256": "9731e79b8b72546df2d7cd7e50baba6e17912696f8190f9110c308ff48e366b3"
+    },
+    {
+      "path": "apps/studio/src/api.ts",
+      "change": "modified",
+      "bytes": 1280,
+      "sha256": "29b7c6022a6f2e3eaca85aa0b7793f80e9b0ba76a42db35ea2cd511386b8ae06"
+    },
+    {
+      "path": "apps/studio/src/components/SolverPanel.tsx",
+      "change": "added",
+      "bytes": 1934,
+      "sha256": "ece16b5b29e92ea0f2f9c3d86919133eb23b2901a658a8185301df9824853e6c"
+    },
+    {
+      "path": "apps/studio/src/fixtures.ts",
+      "change": "modified",
+      "bytes": 1367,
+      "sha256": "7dadab6fecb64cc1b6b3e6f8f17b222918f96a9405bca29d48efca7ef49d73cb"
+    },
+    {
+      "path": "apps/studio/src/graph.ts",
+      "change": "modified",
+      "bytes": 2333,
+      "sha256": "1c1607d646621d4ca070edd23bad505df0f987b1146d6b2f9729b49b9f589692"
+    },
+    {
+      "path": "apps/studio/src/styles.css",
+      "change": "modified",
+      "bytes": 6159,
+      "sha256": "b32a282f05234e824d91b3b2d8406e4da66ba3a5303c9bfc4cff7080a378e132"
+    },
+    {
+      "path": "apps/studio/src/types.ts",
+      "change": "modified",
+      "bytes": 4292,
+      "sha256": "94a46acae7ac9f88c4136f487922cd123b029ee20b9ebda8f0e55c3cac8d642f"
+    },
+    {
+      "path": "docker/server.Dockerfile",
+      "change": "modified",
+      "bytes": 109,
+      "sha256": "94af9a5e9f378a95ea9288596dde9d49fb4f0ae8e1a1a77223877d6b351e89c4"
+    },
+    {
+      "path": "docs/MILESTONE_B.md",
+      "change": "added",
+      "bytes": 4791,
+      "sha256": "ffe3c9ed77a2ecb9860ea76cded301b544c7d1cc511f7d6b56311924631c603a"
+    },
+    {
+      "path": "docs/adr/ADR-007.md",
+      "change": "added",
+      "bytes": 774,
+      "sha256": "0561942f1ccd62240bd623f58d6b70b546ce5624e3edf11e92507ea10686b940"
+    },
+    {
+      "path": "docs/adr/ADR-008.md",
+      "change": "added",
+      "bytes": 443,
+      "sha256": "467dc72414cc30472fc6e477196eccc09a44e8e40c7c4768e47dcc7ec7932f28"
+    },
+    {
+      "path": "docs/adr/ADR-009.md",
+      "change": "added",
+      "bytes": 487,
+      "sha256": "db040484a7676b3fd2e18020b263409b4ba4fa26dbbaedd6fd2b6a91af7f0c4c"
+    },
+    {
+      "path": "docs/adr/ADR-010.md",
+      "change": "added",
+      "bytes": 394,
+      "sha256": "e56f8b1a18287d20ef5419366b61c4e03ea0e0378d327920f2aad05c32fb1897"
+    },
+    {
+      "path": "examples/adversarial/alternating-path-evidence.yaml",
+      "change": "added",
+      "bytes": 357,
+      "sha256": "71545e700998271909228cc81bf88a9d86fbec2cb75b625e7b01c07b1998f5c5"
+    },
+    {
+      "path": "examples/adversarial/alternating-path-program.yaml",
+      "change": "added",
+      "bytes": 680,
+      "sha256": "57519611a7530d9787b728fd08bf40f053f9626ede2088f235d0b8c0b97c3d47"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/__init__.py",
+      "change": "modified",
+      "bytes": 795,
+      "sha256": "678e87f91c66d9c9761756ddf80ffc1aa9353ca70b86a181a11666614d74fd16"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/allocation.py",
+      "change": "added",
+      "bytes": 20638,
+      "sha256": "97499b760efcb23f82150f506dec99578742cab78df5b81a98fd0c4346e7f24d"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/cli.py",
+      "change": "modified",
+      "bytes": 2241,
+      "sha256": "ad5fa87c9831788b89fad6da886d7b295ea6d9ceb62e4fdd4f932681c86388b0"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/evaluation.py",
+      "change": "modified",
+      "bytes": 5730,
+      "sha256": "3df5c4a254a281b29a0d05e97406c6a737db3e63629b3300ed6736876cc0b1bd"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/outcomes.py",
+      "change": "added",
+      "bytes": 11543,
+      "sha256": "d7db8739502db0a68dfdc85d5bf0ebdb0d1f2931383bcc8b2606bde7b2789ac9"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/schemas.py",
+      "change": "modified",
+      "bytes": 1506,
+      "sha256": "b98aa0172455f092b3cda2edba39f9f2aabc805d079ecb28fac4d16a2ef7f9c8"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/__init__.py",
+      "change": "added",
+      "bytes": 156,
+      "sha256": "365a0963378c8def9125547103ea979c4a1cac11cafe6aa4cd8afa5f582beb8b"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/base.py",
+      "change": "added",
+      "bytes": 543,
+      "sha256": "049d359ef02ad9b98b25a3fc2d13c26d2a28ab12aa01eadb55fc6d64fc72f9fa"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/cp_sat.py",
+      "change": "added",
+      "bytes": 20178,
+      "sha256": "9a688e3c037f251f19550770a2a0c60ad76f9a786223b41539225960d0e93413"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/exhaustive.py",
+      "change": "added",
+      "bytes": 6232,
+      "sha256": "740498e19222fc59f146823286f6cfc6fbc96c34000790b6663a8165691b3679"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/greedy.py",
+      "change": "added",
+      "bytes": 4657,
+      "sha256": "6e028060bb748b92fa498726b30ddd0863c8085bb4cdccc4aa465f5a7540c248"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/matching.py",
+      "change": "added",
+      "bytes": 10570,
+      "sha256": "dc49ca0710c6fe573f36fc2e1f30bc362fca46f7001a2525e75dfb1d7ee82020"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/solvers/service.py",
+      "change": "added",
+      "bytes": 13150,
+      "sha256": "4d39505285e803bc7b6d85b33211e584703f411ae5ee69e10f6a557b877b6726"
+    },
+    {
+      "path": "packages/reqgraph-core/src/reqgraph/version.py",
+      "change": "modified",
+      "bytes": 56,
+      "sha256": "6aa502d22df518676eb81457127eea8a1a91280f0e7a5e4bf67f4c65212b113b"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_allocation.py",
+      "change": "added",
+      "bytes": 5422,
+      "sha256": "ff3879de5a6fb9e5ebfc4315ca2e46e8c8cb6990a6d77945e3f0e0aa796d53db"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_matching_conformance.py",
+      "change": "added",
+      "bytes": 3782,
+      "sha256": "e28d461b5a260ffce54e40bcc2013d83eedce19d030facf637ab6df2dcb0e84d"
+    },
+    {
+      "path": "packages/reqgraph-core/tests/test_solver_semantics.py",
+      "change": "added",
+      "bytes": 17344,
+      "sha256": "c9468a4aa1fb90f218725c7d3cd598cde5658bc42b9544db74eba4d8b8ab3b9b"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "bytes": 1235,
+      "sha256": "8c761e908a029d8c23d3569cec69c4e8dafde20d4b5718a88d1c29d4dc3aced3"
+    },
+    {
+      "path": "schemas/allocation-problem.v1.json",
+      "change": "added",
+      "bytes": 42702,
+      "sha256": "25bac89b8a66423d42774c91320e3a9ba797da2135ea090277d1421e26ca56ab"
+    },
+    {
+      "path": "schemas/allocation-run.v1.json",
+      "change": "added",
+      "bytes": 57105,
+      "sha256": "8b9cd759f45843b95f15ff35982b4eba2a72e8b0cd80687fd2f33a968bd25be4"
+    },
+    {
+      "path": "schemas/allocation-solution.v1.json",
+      "change": "added",
+      "bytes": 7683,
+      "sha256": "5a26e8310e4fb816784c1c1f22d12b794f5a395cd189ac9728cc239a3c43d940"
+    },
+    {
+      "path": "schemas/evaluation-result.v1.json",
+      "change": "modified",
+      "bytes": 45842,
+      "sha256": "dabc5f2dc2e4edb0c9a15575516a8112d3efabe7706de7957a0aa1c311de9443"
+    },
+    {
+      "path": "schemas/program-solve-result.v1.json",
+      "change": "added",
+      "bytes": 61271,
+      "sha256": "66599cdb8269dc6af635617908eb3bb8505791102121ccdbcb515f144028111c"
+    },
+    {
+      "path": "schemas/program-solver-comparison.v1.json",
+      "change": "added",
+      "bytes": 63068,
+      "sha256": "f94410b4f88f06dc3adce4fad498da07313ff87bd2f7d9cf67bc07ab011b7430"
+    },
+    {
+      "path": "schemas/solution-set.v1.json",
+      "change": "added",
+      "bytes": 14102,
+      "sha256": "9c0c4547783105d9a07217acef7d2c92350ba0394b7999e76df6b7a945a551af"
+    },
+    {
+      "path": "schemas/solution-validation.v1.json",
+      "change": "added",
+      "bytes": 7436,
+      "sha256": "b72c379be7648055976b781552e521712a29248ba803310ad6eba25cb489d1bd"
+    },
+    {
+      "path": "schemas/solver-comparison.v1.json",
+      "change": "added",
+      "bytes": 58981,
+      "sha256": "6ac2cfee73261e90ba492889bd3d4af03fc20e75e6d59fe9987c5cc6588a7fb6"
+    },
+    {
+      "path": "tooling/validate_milestone_a.py",
+      "change": "modified",
+      "bytes": 1725,
+      "sha256": "91ce0a8f7f2e872162c927753a01d9b649b6e353965b07a25fc65f7dc496770e"
+    },
+    {
+      "path": "tooling/validate_milestone_b.py",
+      "change": "added",
+      "bytes": 3291,
+      "sha256": "1b2b28a161f62968d036470b81980c6c215bddb8ea824797cf49846826763b28"
+    }
+  ],
+  "validation": {
+    "core_tests": {
+      "passed": 39,
+      "skipped_optional_cp_sat": 3
+    },
+    "configured_suite": {
+      "passed": 39,
+      "skipped_dependency_gated": 4
+    },
+    "bounded_matching_graphs": 673,
+    "bounded_matching_objective_profiles": 2,
+    "bounded_matching_comparisons": 1346,
+    "public_schema_count": 13,
+    "aggregate_statement_coverage_percent": 78,
+    "locally_executable_engine_coverage_percent": 93.7,
+    "python_compileall": "passed",
+    "cli_solve_compare": "passed",
+    "typescript_transpilation_files": 10
+  }
+}
