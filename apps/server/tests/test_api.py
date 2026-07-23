@@ -231,3 +231,95 @@ def test_policy_and_exception_overlay_endpoints():
     )
     assert exception_response.status_code == 200
     assert exception_response.json()["sharing_permissions"][0]["exception_id"] == "exception:share"
+
+
+def test_scenario_corpus_and_execution_endpoints():
+    client = Client()
+    corpus_response = client.get("/api/scenarios/corpus")
+    assert corpus_response.status_code == 200
+    scenarios = corpus_response.json()["scenarios"]
+    assert len(scenarios) >= 12
+    alternating = next(item for item in scenarios if item["scenario_id"] == "ALC-002")
+
+    run_response = client.post(
+        "/api/scenarios/run",
+        data=json.dumps({"scenario": alternating}),
+        content_type="application/json",
+    )
+    assert run_response.status_code == 200
+    payload = run_response.json()
+    assert payload["status"] == "passed"
+    assert "alternating_path" in payload["coverage"]["eligibility_motifs"]
+    assert payload["oracle"]["passed"] is True
+
+
+def test_scenario_generation_transformation_and_universe_endpoints():
+    client = Client()
+    generated_response = client.post(
+        "/api/scenarios/generate",
+        data=json.dumps(
+            {
+                "generator": {
+                    "generator_id": "api-generator",
+                    "requirement_count": 2,
+                    "evidence_count": 2,
+                    "motif": "alternating_path",
+                    "seed": 9,
+                }
+            }
+        ),
+        content_type="application/json",
+    )
+    assert generated_response.status_code == 200
+    scenario = generated_response.json()
+    assert scenario["construction"]["kernel"]["kernel_id"].endswith("alternating_path")
+
+    transform_response = client.post(
+        "/api/scenarios/transform",
+        data=json.dumps(
+            {
+                "scenario": scenario,
+                "transformation": {
+                    "kind": "add_irrelevant_evidence",
+                    "relation": "equivalent",
+                    "parameters": {},
+                },
+            }
+        ),
+        content_type="application/json",
+    )
+    assert transform_response.status_code == 200
+    assert len(transform_response.json()["construction"]["kernel"]["evidence"]) == 3
+
+    universe_response = client.post(
+        "/api/universe/enumerate",
+        data=json.dumps({"spec": {"requirement_count": 2, "evidence_count": 2}}),
+        content_type="application/json",
+    )
+    assert universe_response.status_code == 200
+    universe = universe_response.json()
+    assert universe["labeled_graph_count"] == 16
+    assert universe["non_isomorphic_graph_count"] == 4
+
+
+def test_coverage_api_finds_all_builtin_families():
+    client = Client()
+    scenarios = client.get("/api/scenarios/corpus").json()["scenarios"]
+    ledger_response = client.post(
+        "/api/coverage/ledger",
+        data=json.dumps({"scenarios": scenarios}),
+        content_type="application/json",
+    )
+    assert ledger_response.status_code == 200
+    assert set(ledger_response.json()["family_counts"]) == {
+        "REQ", "ELG", "ALC", "CON", "AGG", "EVD",
+        "POL", "EXC", "VER", "UNK", "OBJ", "EXP",
+    }
+
+    plan_response = client.post(
+        "/api/coverage/plan",
+        data=json.dumps({"scenarios": scenarios}),
+        content_type="application/json",
+    )
+    assert plan_response.status_code == 200
+    assert plan_response.json()["missing_families"] == []

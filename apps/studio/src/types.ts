@@ -43,6 +43,7 @@ export type Compilation = {
 export type CanonicalEvidence = {
   canonical_id: string
   course_id: string
+  selected_attempt_ids?: string[]
   status: string
   grade?: string
   units_earned?: number
@@ -338,4 +339,167 @@ export type AuditReplayResult = {
   }
   reproduced: boolean
   diagnostics: Diagnostic[]
+}
+
+export type ScenarioFamily = 'REQ' | 'ELG' | 'ALC' | 'CON' | 'AGG' | 'EVD' | 'POL' | 'EXC' | 'VER' | 'UNK' | 'OBJ' | 'EXP'
+
+export type KernelRequirement = {
+  requirement_id: string
+  demand: number
+  distinct_by?: 'course' | 'attempt' | 'subject'
+  scope_id?: string
+  consumption_dimension?: string
+  label?: string
+}
+
+export type KernelEvidence = {
+  evidence_id: string
+  course_id?: string
+  subject?: string
+  number?: string
+  status?: string
+  grade?: string
+  units?: number
+  label?: string
+}
+
+export type SemanticKernel = {
+  schema_version: 'semantic-kernel.v1'
+  kernel_id: string
+  title: string
+  requirements: KernelRequirement[]
+  evidence: KernelEvidence[]
+  eligibility: Array<{
+    evidence_id: string
+    requirement_id: string
+    state: 'eligible' | 'unknown' | 'ineligible'
+    reason?: string
+  }>
+  root_kind?: 'all_of' | 'any_of' | 'at_least'
+  root_count?: number
+}
+
+export type ScenarioSpec = {
+  schema_version: 'scenario.v1'
+  scenario_id: string
+  version: string
+  title: string
+  description?: string
+  intent: {
+    families: ScenarioFamily[]
+    behaviors_under_test?: string[]
+    bug_classes?: string[]
+    semantic_claims?: string[]
+  }
+  construction: {
+    mode: 'kernel' | 'explicit' | 'derived' | 'generated'
+    kernel?: SemanticKernel
+    world?: Record<string, unknown>
+    parent_scenario_ids?: string[]
+    transformations?: Array<Record<string, unknown>>
+    seed?: number
+  }
+  query: { kind: 'audit' | 'solve' | 'compare_backends' }
+  execution_profiles: Array<{
+    profile_id: string
+    backend: SolverBackend
+    objective?: Record<string, unknown>
+    limits?: Record<string, unknown>
+  }>
+  oracle: Record<string, unknown>
+  expectations: Record<string, unknown>
+  tags?: string[]
+}
+
+export type CoverageSignature = {
+  families: ScenarioFamily[]
+  requirement_primitives: string[]
+  requirement_topologies: string[]
+  evidence_families: string[]
+  eligibility_motifs: string[]
+  consumption_dimensions: string[]
+  policy_families: string[]
+  exception_operations: string[]
+  objective_conditions: string[]
+  temporal_conditions: string[]
+  information_states: string[]
+  expected_statuses: string[]
+  solver_capabilities: string[]
+  scale_bucket: string
+}
+
+export type ScenarioExecution = {
+  scenario: ScenarioSpec
+  materialized: {
+    scenario_id: string
+    world: Record<string, unknown>
+    source_kernel?: SemanticKernel
+    diagnostics: Diagnostic[]
+    semantic_fingerprint: string
+  }
+  runs: AllocationRun[]
+  oracle: {
+    kinds: string[]
+    passed: boolean
+    findings: Array<{ code: string; passed: boolean; message: string; details?: Record<string, unknown> }>
+    authoritative_run?: AllocationRun
+    differential_divergences: Array<Record<string, unknown>>
+  }
+  coverage: CoverageSignature
+  status: 'passed' | 'failed' | 'invalid' | 'unsupported'
+  diagnostics: Diagnostic[]
+  semantic_fingerprint: string
+}
+
+export type CoverageLedger = {
+  observations: Array<Record<string, unknown>>
+  family_counts: Record<string, number>
+  motif_counts: Record<string, number>
+  primitive_counts: Record<string, number>
+  interaction_counts: Record<string, number>
+  status_counts: Record<string, number>
+  semantic_fingerprint: string
+}
+
+export type CoveragePlan = {
+  gaps: Array<{
+    axis: string
+    value: string
+    priority: number
+    rationale: string
+    suggested_generator?: Record<string, unknown>
+  }>
+  covered_families: string[]
+  missing_families: string[]
+  semantic_fingerprint: string
+}
+
+export type BoundedUniverseResult = {
+  spec: Record<string, unknown>
+  labeled_graph_count: number
+  accepted_labeled_graph_count: number
+  non_isomorphic_graph_count: number
+  feasible_count: number
+  infeasible_count: number
+  motif_counts: Record<string, number>
+  graphs: Array<{
+    canonical_key: string
+    edge_count: number
+    motifs: string[]
+    feasible: boolean
+    optimal_status: string
+    scenario?: ScenarioSpec
+  }>
+  semantic_fingerprint: string
+}
+
+export type ShrinkResult = {
+  original: ScenarioSpec
+  minimized: ScenarioSpec
+  iterations: number
+  removed_requirements: number
+  removed_evidence: number
+  removed_edges: number
+  failure_preserved: boolean
+  execution: ScenarioExecution
 }

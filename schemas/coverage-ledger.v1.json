@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "CoverageObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "execution_fingerprint": {
+          "title": "Execution Fingerprint",
+          "type": "string"
+        },
+        "signature": {
+          "$ref": "#/$defs/CoverageSignature"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "execution_fingerprint",
+        "signature",
+        "passed"
+      ],
+      "title": "CoverageObservation",
+      "type": "object"
+    },
+    "CoverageSignature": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "coverage-signature.v1",
+          "default": "coverage-signature.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "families": {
+          "items": {
+            "$ref": "#/$defs/ScenarioFamily"
+          },
+          "title": "Families",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "requirement_primitives": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Primitives",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "requirement_topologies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Topologies",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "evidence_families": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Families",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "eligibility_motifs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Eligibility Motifs",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "consumption_dimensions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Consumption Dimensions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "policy_families": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Families",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "exception_operations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Operations",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "objective_conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Objective Conditions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "temporal_conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Temporal Conditions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "information_states": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Information States",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "expected_statuses": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Statuses",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "solver_capabilities": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Solver Capabilities",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "scale_bucket": {
+          "default": "micro",
+          "enum": [
+            "micro",
+            "small",
+            "medium",
+            "large",
+            "adversarial"
+          ],
+          "title": "Scale Bucket",
+          "type": "string"
+        }
+      },
+      "required": [
+        "families"
+      ],
+      "title": "CoverageSignature",
+      "type": "object"
+    },
+    "ScenarioFamily": {
+      "enum": [
+        "REQ",
+        "ELG",
+        "ALC",
+        "CON",
+        "AGG",
+        "EVD",
+        "POL",
+        "EXC",
+        "VER",
+        "UNK",
+        "OBJ",
+        "EXP"
+      ],
+      "title": "ScenarioFamily",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "coverage-ledger.v1",
+      "default": "coverage-ledger.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/CoverageObservation"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "family_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Family Counts",
+      "type": "object"
+    },
+    "motif_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Motif Counts",
+      "type": "object"
+    },
+    "primitive_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Primitive Counts",
+      "type": "object"
+    },
+    "interaction_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Interaction Counts",
+      "type": "object"
+    },
+    "status_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Status Counts",
+      "type": "object"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "observations",
+    "family_counts",
+    "motif_counts",
+    "primitive_counts",
+    "interaction_counts",
+    "status_counts",
+    "semantic_fingerprint"
+  ],
+  "title": "CoverageLedger",
+  "type": "object"
+}

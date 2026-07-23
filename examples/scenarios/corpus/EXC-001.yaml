@@ -1,0 +1,138 @@
+schema_version: scenario.v1
+scenario_id: EXC-001
+version: '1'
+title: Requirement waiver
+intent:
+  families:
+  - EXP
+  - EXC
+  behaviors_under_test: []
+  bug_classes: []
+  semantic_claims: []
+construction:
+  mode: explicit
+  world:
+    program:
+      schema_version: requirement-program.v1
+      program_id: exception-program
+      version: '1'
+      title: Waiver semantics
+      effective_interval: {}
+      courses:
+      - course_id: C1
+        version: '1'
+        subject: GEN
+        number: '104'
+        units: 4.0
+        tags: []
+        effective_interval: {}
+      groups: []
+      root:
+        node_id: waivable
+        scope_id: program
+        consumption_dimension: exclusive_slot
+        priority_weight: 1
+        kind: exact_course
+        course_id: C1
+        constraints:
+          allowed_residencies: []
+          allowed_origins: []
+    evidence:
+      schema_version: evidence-snapshot.v1
+      snapshot_id: exception-snapshot
+      version: '1'
+      student_id: student
+      items: []
+    policies:
+      schema_version: academic-policy-set.v1
+      policy_id: default-academic-policy
+      version: '1'
+      effective_interval: {}
+      repeat_rule: highest_grade
+      allow_in_progress_provisional: true
+      enforce_default_minimum_grade: false
+      grade_policy:
+        policy_id: default-us-letter-grades.v1
+        points:
+          A+: 4.0
+          A: 4.0
+          A-: 3.7
+          B+: 3.3
+          B: 3.0
+          B-: 2.7
+          C+: 2.3
+          C: 2.0
+          C-: 1.7
+          D: 1.0
+          F: 0.0
+          P: 2.0
+          NP: 0.0
+        default_minimum_grade: D
+        unknown_grade_is_indeterminate: true
+      overlap_rules: []
+      transfer_credit_limits: []
+      source_layer_ids: []
+      provenance: []
+    exceptions:
+      schema_version: exception-set.v1
+      exception_set_id: waiver-set
+      version: '1'
+      effective_interval: {}
+      exceptions:
+      - exception_id: waive-course
+        version: '1'
+        priority: 0
+        effective_interval: {}
+        provenance: []
+        kind: waiver
+        operation: waive
+        target_requirement_id: waivable
+    context:
+      schema_version: temporal-context.v1
+      as_of: '2026-07-23'
+  parent_scenario_ids: []
+  transformations: []
+query:
+  kind: audit
+execution_profiles:
+- profile_id: exhaustive
+  backend: exhaustive
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+oracle:
+  kinds:
+  - expectation
+  - exhaustive
+  authoritative_backend: exhaustive
+  compare_backends:
+  - greedy
+  - exhaustive
+  - matching
+expectations:
+  allowed_root_statuses:
+  - satisfied
+  required_assignments: []
+  forbidden_assignments: []
+  require_valid_solution: true
+  require_optimal: false
+  require_backend_agreement: false
+  required_divergence_codes: []
+  forbidden_divergence_codes: []
+  required_diagnostic_codes: []
+  required_explanation_codes:
+  - EXCEPTION_APPLIED
+tags:
+- EXP
+- builtin
+- EXC

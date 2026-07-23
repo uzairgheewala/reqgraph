@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "bounded-universe.v1",
+      "default": "bounded-universe.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "requirement_count": {
+      "default": 2,
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Requirement Count",
+      "type": "integer"
+    },
+    "evidence_count": {
+      "default": 2,
+      "maximum": 5,
+      "minimum": 0,
+      "title": "Evidence Count",
+      "type": "integer"
+    },
+    "require_covered_requirements": {
+      "default": true,
+      "title": "Require Covered Requirements",
+      "type": "boolean"
+    },
+    "require_covered_evidence": {
+      "default": false,
+      "title": "Require Covered Evidence",
+      "type": "boolean"
+    },
+    "include_empty_graph": {
+      "default": false,
+      "title": "Include Empty Graph",
+      "type": "boolean"
+    },
+    "max_labeled_graphs": {
+      "default": 1000000,
+      "minimum": 1,
+      "title": "Max Labeled Graphs",
+      "type": "integer"
+    },
+    "materialize_scenarios": {
+      "default": false,
+      "title": "Materialize Scenarios",
+      "type": "boolean"
+    }
+  },
+  "title": "BoundedUniverseSpec",
+  "type": "object"
+}

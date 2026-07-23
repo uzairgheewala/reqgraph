@@ -1,0 +1,4238 @@
+{
+  "$defs": {
+    "AcademicPolicySet": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "academic-policy-set.v1",
+          "default": "academic-policy-set.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "default": "default-academic-policy",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "repeat_rule": {
+          "$ref": "#/$defs/RepeatRule",
+          "default": "highest_grade"
+        },
+        "allow_in_progress_provisional": {
+          "default": true,
+          "title": "Allow In Progress Provisional",
+          "type": "boolean"
+        },
+        "enforce_default_minimum_grade": {
+          "default": false,
+          "title": "Enforce Default Minimum Grade",
+          "type": "boolean"
+        },
+        "grade_policy": {
+          "$ref": "#/$defs/GradePolicy",
+          "default": {
+            "policy_id": "default-us-letter-grades.v1",
+            "points": {
+              "A": 4.0,
+              "A+": 4.0,
+              "A-": 3.7,
+              "B": 3.0,
+              "B+": 3.3,
+              "B-": 2.7,
+              "C": 2.0,
+              "C+": 2.3,
+              "C-": 1.7,
+              "D": 1.0,
+              "F": 0.0,
+              "NP": 0.0,
+              "P": 2.0
+            },
+            "default_minimum_grade": "D",
+            "unknown_grade_is_indeterminate": true
+          }
+        },
+        "overlap_rules": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/OverlapRule"
+          },
+          "title": "Overlap Rules",
+          "type": "array"
+        },
+        "transfer_credit_limits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransferCreditLimit"
+          },
+          "title": "Transfer Credit Limits",
+          "type": "array"
+        },
+        "source_layer_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Source Layer Ids",
+          "type": "array"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "title": "AcademicPolicySet",
+      "type": "object"
+    },
+    "AllOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "all_of",
+          "default": "all_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AllOfNode",
+      "type": "object"
+    },
+    "AnyOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "any_of",
+          "default": "any_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AnyOfNode",
+      "type": "object"
+    },
+    "AtLeastNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_least",
+          "default": "at_least",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtLeastNode",
+      "type": "object"
+    },
+    "AtMostNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_most",
+          "default": "at_most",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtMostNode",
+      "type": "object"
+    },
+    "AttemptStatus": {
+      "enum": [
+        "completed",
+        "in_progress",
+        "failed",
+        "withdrawn",
+        "pending"
+      ],
+      "title": "AttemptStatus",
+      "type": "string"
+    },
+    "CatalogOverrideException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "catalog_override",
+          "default": "catalog_override",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "select_catalog",
+          "default": "select_catalog",
+          "title": "Operation",
+          "type": "string"
+        },
+        "catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Id"
+        },
+        "program_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program Version"
+        }
+      },
+      "required": [
+        "exception_id"
+      ],
+      "title": "CatalogOverrideException",
+      "type": "object"
+    },
+    "CourseAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "course_attempt",
+          "default": "course_attempt",
+          "title": "Kind",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "course_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Version"
+        },
+        "status": {
+          "$ref": "#/$defs/AttemptStatus"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "units_earned": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Earned"
+        },
+        "term": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Term"
+        },
+        "completed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed On"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_system": {
+          "default": "manual",
+          "title": "Source System",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/EvidenceOrigin",
+          "default": "home"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "course_id",
+        "status"
+      ],
+      "title": "CourseAttempt",
+      "type": "object"
+    },
+    "CourseCountNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_count",
+          "default": "course_count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "selector": {
+          "discriminator": {
+            "mapping": {
+              "course_group": "#/$defs/CourseGroupNode",
+              "course_selector": "#/$defs/CourseSelectorNode",
+              "exact_course": "#/$defs/ExactCourseNode"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCourseNode"
+            },
+            {
+              "$ref": "#/$defs/CourseSelectorNode"
+            },
+            {
+              "$ref": "#/$defs/CourseGroupNode"
+            }
+          ],
+          "title": "Selector"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt",
+            "subject"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "selector"
+      ],
+      "title": "CourseCountNode",
+      "type": "object"
+    },
+    "CourseGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "course_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Course Ids",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "group_id",
+        "course_ids"
+      ],
+      "title": "CourseGroup",
+      "type": "object"
+    },
+    "CourseGroupNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_group",
+          "default": "course_group",
+          "title": "Kind",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": [],
+            "allowed_origins": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "group_id"
+      ],
+      "title": "CourseGroupNode",
+      "type": "object"
+    },
+    "CourseSelectorNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_selector",
+          "default": "course_selector",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subjects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Subjects",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "min_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Number"
+        },
+        "max_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Number"
+        },
+        "required_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": [],
+            "allowed_origins": []
+          }
+        }
+      },
+      "required": [
+        "node_id"
+      ],
+      "title": "CourseSelectorNode",
+      "type": "object"
+    },
+    "CourseVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Units",
+          "type": "number"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        }
+      },
+      "required": [
+        "course_id"
+      ],
+      "title": "CourseVersion",
+      "type": "object"
+    },
+    "CreditMinimumNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "credit_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "credit_minimum",
+          "default": "credit_minimum",
+          "title": "Kind",
+          "type": "string"
+        },
+        "credits": {
+          "minimum": 0,
+          "title": "Credits",
+          "type": "number"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "credit_kind": {
+          "default": "earned",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Credit Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "credits"
+      ],
+      "title": "CreditMinimumNode",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "DistinctCountNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "distinct_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "distinct_count",
+          "default": "distinct_count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt",
+            "subject",
+            "residency",
+            "origin"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "count"
+      ],
+      "title": "DistinctCountNode",
+      "type": "object"
+    },
+    "EffectiveInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "title": "EffectiveInterval",
+      "type": "object"
+    },
+    "EvidenceConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Grade"
+        },
+        "minimum_units": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Units"
+        },
+        "allowed_residencies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Residencies",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "allowed_origins": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Origins",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "EvidenceConstraints",
+      "type": "object"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "home",
+        "transfer",
+        "test",
+        "manual"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "EvidenceReclassificationException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "evidence_reclassification",
+          "default": "evidence_reclassification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "reclassify_evidence",
+          "default": "reclassify_evidence",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttemptStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "units_earned": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Earned"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "exception_id",
+        "evidence_id"
+      ],
+      "title": "EvidenceReclassificationException",
+      "type": "object"
+    },
+    "EvidenceSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "evidence-snapshot.v1",
+          "default": "evidence-snapshot.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "student_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Student Id",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CourseAttempt"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "version",
+        "student_id",
+        "items"
+      ],
+      "title": "EvidenceSnapshot",
+      "type": "object"
+    },
+    "ExactCourseNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exact_course",
+          "default": "exact_course",
+          "title": "Kind",
+          "type": "string"
+        },
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": [],
+            "allowed_origins": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "course_id"
+      ],
+      "title": "ExactCourseNode",
+      "type": "object"
+    },
+    "ExactlyNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "composite",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exactly",
+          "default": "exactly",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "distinct_count": "#/$defs/DistinctCountNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode",
+                "gpa_minimum": "#/$defs/GpaMinimumNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/GpaMinimumNode"
+              },
+              {
+                "$ref": "#/$defs/DistinctCountNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "ExactlyNode",
+      "type": "object"
+    },
+    "ExceptionSetVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "exception-set.v1",
+          "default": "exception-set.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "exception_set_id": {
+          "default": "no-exceptions",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Set Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "student_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Student Id"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "exceptions": {
+          "default": [],
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "catalog_override": "#/$defs/CatalogOverrideException",
+                "evidence_reclassification": "#/$defs/EvidenceReclassificationException",
+                "exclusion": "#/$defs/ExclusionException",
+                "forced_assignment": "#/$defs/ForcedAssignmentException",
+                "sharing_permission": "#/$defs/SharingPermissionException",
+                "substitution": "#/$defs/SubstitutionException",
+                "threshold_override": "#/$defs/ThresholdOverrideException",
+                "waiver": "#/$defs/WaiverException"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/WaiverException"
+              },
+              {
+                "$ref": "#/$defs/SubstitutionException"
+              },
+              {
+                "$ref": "#/$defs/ExclusionException"
+              },
+              {
+                "$ref": "#/$defs/ThresholdOverrideException"
+              },
+              {
+                "$ref": "#/$defs/EvidenceReclassificationException"
+              },
+              {
+                "$ref": "#/$defs/SharingPermissionException"
+              },
+              {
+                "$ref": "#/$defs/ForcedAssignmentException"
+              },
+              {
+                "$ref": "#/$defs/CatalogOverrideException"
+              }
+            ]
+          },
+          "title": "Exceptions",
+          "type": "array"
+        }
+      },
+      "title": "ExceptionSetVersion",
+      "type": "object"
+    },
+    "ExclusionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "exclusion",
+          "default": "exclusion",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "exclude",
+          "default": "exclude",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "target_requirement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Requirement Id"
+        }
+      },
+      "required": [
+        "exception_id"
+      ],
+      "title": "ExclusionException",
+      "type": "object"
+    },
+    "ForcedAssignmentException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "forced_assignment",
+          "default": "forced_assignment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "force_assignment",
+          "default": "force_assignment",
+          "title": "Operation",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "evidence_id",
+        "target_requirement_id"
+      ],
+      "title": "ForcedAssignmentException",
+      "type": "object"
+    },
+    "GpaMinimumNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "gpa_aggregate",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "gpa_minimum",
+          "default": "gpa_minimum",
+          "title": "Kind",
+          "type": "string"
+        },
+        "minimum_gpa": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Minimum Gpa",
+          "type": "number"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "minimum_graded_credits": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Minimum Graded Credits",
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "minimum_gpa"
+      ],
+      "title": "GpaMinimumNode",
+      "type": "object"
+    },
+    "GradePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "default": "default-us-letter-grades.v1",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "points": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Points",
+          "type": "object"
+        },
+        "default_minimum_grade": {
+          "default": "D",
+          "title": "Default Minimum Grade",
+          "type": "string"
+        },
+        "unknown_grade_is_indeterminate": {
+          "default": true,
+          "title": "Unknown Grade Is Indeterminate",
+          "type": "boolean"
+        }
+      },
+      "title": "GradePolicy",
+      "type": "object"
+    },
+    "KernelEligibility": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "state": {
+          "default": "eligible",
+          "enum": [
+            "eligible",
+            "unknown",
+            "ineligible"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "KernelEligibility",
+      "type": "object"
+    },
+    "KernelEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "subject": {
+          "default": "GEN",
+          "title": "Subject",
+          "type": "string"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "status": {
+          "$ref": "#/$defs/AttemptStatus",
+          "default": "completed"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "A",
+          "title": "Grade"
+        },
+        "units": {
+          "default": 4.0,
+          "minimum": 0,
+          "title": "Units",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/EvidenceOrigin",
+          "default": "home"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "home",
+          "title": "Residency"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "evidence_id"
+      ],
+      "title": "KernelEvidence",
+      "type": "object"
+    },
+    "KernelOverlap": {
+      "additionalProperties": false,
+      "properties": {
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "max_shared": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Max Shared",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "bounded",
+          "enum": [
+            "prohibited",
+            "bounded",
+            "allowed",
+            "discouraged"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "KernelOverlap",
+      "type": "object"
+    },
+    "KernelRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "demand": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Demand",
+          "type": "integer"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt",
+            "subject"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "requirement_id"
+      ],
+      "title": "KernelRequirement",
+      "type": "object"
+    },
+    "OverlapMode": {
+      "enum": [
+        "prohibited",
+        "bounded",
+        "allowed",
+        "discouraged"
+      ],
+      "title": "OverlapMode",
+      "type": "string"
+    },
+    "OverlapRule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/OverlapMode",
+          "default": "prohibited"
+        },
+        "max_shared": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Max Shared",
+          "type": "integer"
+        },
+        "penalty_per_shared": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Penalty Per Shared",
+          "type": "integer"
+        },
+        "symmetric": {
+          "default": true,
+          "title": "Symmetric",
+          "type": "boolean"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "OverlapRule",
+      "type": "object"
+    },
+    "PolicyLayer": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "policy-layer.v1",
+          "default": "policy-layer.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "layer_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Layer Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Id"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "repeat_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RepeatRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "allow_in_progress_provisional": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allow In Progress Provisional"
+        },
+        "enforce_default_minimum_grade": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enforce Default Minimum Grade"
+        },
+        "grade_policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GradePolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "overlap_rules": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/OverlapRule"
+          },
+          "title": "Overlap Rules",
+          "type": "array"
+        },
+        "transfer_credit_limits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransferCreditLimit"
+          },
+          "title": "Transfer Credit Limits",
+          "type": "array"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layer_id",
+        "version"
+      ],
+      "title": "PolicyLayer",
+      "type": "object"
+    },
+    "PolicyStack": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "policy-stack.v1",
+          "default": "policy-stack.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stack_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Stack Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/PolicyLayer"
+          },
+          "title": "Layers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stack_id",
+        "version",
+        "layers"
+      ],
+      "title": "PolicyStack",
+      "type": "object"
+    },
+    "ProvenanceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "ProvenanceRef",
+      "type": "object"
+    },
+    "RepeatRule": {
+      "enum": [
+        "highest_grade",
+        "latest",
+        "all_attempts"
+      ],
+      "title": "RepeatRule",
+      "type": "string"
+    },
+    "RequirementProgramVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "requirement-program.v1",
+          "default": "requirement-program.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "program_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Program Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Id"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "courses": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CourseVersion"
+          },
+          "title": "Courses",
+          "type": "array"
+        },
+        "groups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CourseGroup"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "root": {
+          "discriminator": {
+            "mapping": {
+              "all_of": "#/$defs/AllOfNode",
+              "any_of": "#/$defs/AnyOfNode",
+              "at_least": "#/$defs/AtLeastNode",
+              "at_most": "#/$defs/AtMostNode",
+              "course_count": "#/$defs/CourseCountNode",
+              "course_group": "#/$defs/CourseGroupNode",
+              "course_selector": "#/$defs/CourseSelectorNode",
+              "credit_minimum": "#/$defs/CreditMinimumNode",
+              "distinct_count": "#/$defs/DistinctCountNode",
+              "exact_course": "#/$defs/ExactCourseNode",
+              "exactly": "#/$defs/ExactlyNode",
+              "gpa_minimum": "#/$defs/GpaMinimumNode"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCourseNode"
+            },
+            {
+              "$ref": "#/$defs/CourseSelectorNode"
+            },
+            {
+              "$ref": "#/$defs/CourseGroupNode"
+            },
+            {
+              "$ref": "#/$defs/AllOfNode"
+            },
+            {
+              "$ref": "#/$defs/AnyOfNode"
+            },
+            {
+              "$ref": "#/$defs/AtLeastNode"
+            },
+            {
+              "$ref": "#/$defs/AtMostNode"
+            },
+            {
+              "$ref": "#/$defs/ExactlyNode"
+            },
+            {
+              "$ref": "#/$defs/CourseCountNode"
+            },
+            {
+              "$ref": "#/$defs/CreditMinimumNode"
+            },
+            {
+              "$ref": "#/$defs/GpaMinimumNode"
+            },
+            {
+              "$ref": "#/$defs/DistinctCountNode"
+            }
+          ],
+          "title": "Root"
+        }
+      },
+      "required": [
+        "program_id",
+        "version",
+        "title",
+        "root"
+      ],
+      "title": "RequirementProgramVersion",
+      "type": "object"
+    },
+    "SemanticKernel": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "semantic-kernel.v1",
+          "default": "semantic-kernel.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kernel_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Kernel Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/KernelRequirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/KernelEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "eligibility": {
+          "items": {
+            "$ref": "#/$defs/KernelEligibility"
+          },
+          "title": "Eligibility",
+          "type": "array"
+        },
+        "root_kind": {
+          "default": "all_of",
+          "enum": [
+            "all_of",
+            "any_of",
+            "at_least"
+          ],
+          "title": "Root Kind",
+          "type": "string"
+        },
+        "root_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Count"
+        },
+        "overlaps": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/KernelOverlap"
+          },
+          "title": "Overlaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kernel_id",
+        "title",
+        "requirements",
+        "evidence",
+        "eligibility"
+      ],
+      "title": "SemanticKernel",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SharingPermissionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "sharing_permission",
+          "default": "sharing_permission",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "permit_sharing",
+          "default": "permit_sharing",
+          "title": "Operation",
+          "type": "string"
+        },
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "additional_shared_uses": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Additional Shared Uses",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exception_id",
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "SharingPermissionException",
+      "type": "object"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "SubstitutionException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "substitution",
+          "default": "substitution",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "substitute",
+          "default": "substitute",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id"
+      ],
+      "title": "SubstitutionException",
+      "type": "object"
+    },
+    "TemporalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "temporal-context.v1",
+          "default": "temporal-context.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "requested_catalog_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Catalog Id"
+        },
+        "requested_program_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Program Version"
+        },
+        "replay_certificate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replay Certificate Id"
+        }
+      },
+      "title": "TemporalContext",
+      "type": "object"
+    },
+    "ThresholdOverrideException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "threshold_override",
+          "default": "threshold_override",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "threshold_override",
+          "default": "threshold_override",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "count",
+            "credits",
+            "minimum_grade",
+            "minimum_gpa"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id",
+        "field",
+        "value"
+      ],
+      "title": "ThresholdOverrideException",
+      "type": "object"
+    },
+    "TransferCreditLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "max_credits": {
+          "minimum": 0,
+          "title": "Max Credits",
+          "type": "number"
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Id"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "source_origins": {
+          "default": [
+            "test",
+            "transfer"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Origins",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "max_credits"
+      ],
+      "title": "TransferCreditLimit",
+      "type": "object"
+    },
+    "WaiverException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "effective_interval": {
+          "$ref": "#/$defs/EffectiveInterval",
+          "default": {
+            "valid_from": null,
+            "valid_until": null
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provenance": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "kind": {
+          "const": "waiver",
+          "default": "waiver",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "const": "waive",
+          "default": "waive",
+          "title": "Operation",
+          "type": "string"
+        },
+        "target_requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Target Requirement Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "target_requirement_id"
+      ],
+      "title": "WaiverException",
+      "type": "object"
+    },
+    "WorldSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "program": {
+          "$ref": "#/$defs/RequirementProgramVersion"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceSnapshot"
+        },
+        "policies": {
+          "$ref": "#/$defs/AcademicPolicySet",
+          "default": {
+            "schema_version": "academic-policy-set.v1",
+            "policy_id": "default-academic-policy",
+            "version": "1",
+            "effective_interval": {
+              "valid_from": null,
+              "valid_until": null
+            },
+            "repeat_rule": "highest_grade",
+            "allow_in_progress_provisional": true,
+            "enforce_default_minimum_grade": false,
+            "grade_policy": {
+              "default_minimum_grade": "D",
+              "points": {
+                "A": 4.0,
+                "A+": 4.0,
+                "A-": 3.7,
+                "B": 3.0,
+                "B+": 3.3,
+                "B-": 2.7,
+                "C": 2.0,
+                "C+": 2.3,
+                "C-": 1.7,
+                "D": 1.0,
+                "F": 0.0,
+                "NP": 0.0,
+                "P": 2.0
+              },
+              "policy_id": "default-us-letter-grades.v1",
+              "unknown_grade_is_indeterminate": true
+            },
+            "overlap_rules": [],
+            "transfer_credit_limits": [],
+            "source_layer_ids": [],
+            "provenance": []
+          }
+        },
+        "policy_stack": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyStack"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exceptions": {
+          "$ref": "#/$defs/ExceptionSetVersion",
+          "default": {
+            "schema_version": "exception-set.v1",
+            "exception_set_id": "no-exceptions",
+            "version": "1",
+            "student_id": null,
+            "effective_interval": {
+              "valid_from": null,
+              "valid_until": null
+            },
+            "exceptions": []
+          }
+        },
+        "context": {
+          "$ref": "#/$defs/TemporalContext",
+          "default": {
+            "schema_version": "temporal-context.v1",
+            "as_of": "2026-07-23",
+            "requested_catalog_id": null,
+            "requested_program_version": null,
+            "replay_certificate_id": null
+          }
+        }
+      },
+      "required": [
+        "program",
+        "evidence"
+      ],
+      "title": "WorldSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "materialized-scenario.v1",
+      "default": "materialized-scenario.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "world": {
+      "$ref": "#/$defs/WorldSpec"
+    },
+    "source_kernel": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SemanticKernel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "world",
+    "semantic_fingerprint"
+  ],
+  "title": "MaterializedScenario",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reqgraph-scenarios"
+version = "0.4.0"
+description = "Scenario calculus, generators, oracles, shrinking, and semantic coverage for ReqGraph"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+authors = [{name = "Uzair Gheewala"}]
+dependencies = ["reqgraph>=0.4.0,<0.5"]
+
+[project.scripts]
+reqgraph-scenarios = "reqgraph_scenarios.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

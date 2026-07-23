@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqgraph"
-version = "0.3.0"
+version = "0.4.0"
 description = "Explainable, versioned academic requirement evaluation engine"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -38,8 +38,8 @@ where = ["packages/reqgraph-core/src"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
-testpaths = ["packages/reqgraph-core/tests", "apps/server/tests"]
-pythonpath = ["packages/reqgraph-core/src", "apps/server"]
+testpaths = ["packages/reqgraph-core/tests", "packages/reqgraph-scenarios/tests", "apps/server/tests"]
+pythonpath = ["packages/reqgraph-core/src", "packages/reqgraph-scenarios/src", "apps/server"]
 
 [tool.ruff]
 line-length = 100

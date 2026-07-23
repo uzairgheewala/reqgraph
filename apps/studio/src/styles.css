@@ -104,3 +104,39 @@ h3 { margin: 0 0 10px; font-size: 13px; }
 .overlay-grid section { min-width: 0; }
 @media (max-width: 1100px) { .metrics { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 720px) { .metrics { grid-template-columns: 1fr 1fr; } .ledger-grid, .overlay-grid, .explanation-layout, .certificate-layout { grid-template-columns: 1fr; } }
+
+.scenario-lab-shell { grid-template-rows: auto auto auto minmax(620px, 1fr) auto; }
+.scenario-controls { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid #30363d; background: #161b22; }
+.scenario-controls label { display: grid; gap: 4px; color: #8b949e; font-size: 11px; text-transform: uppercase; }
+.scenario-controls select { min-width: 170px; color: #e6edf3; border: 1px solid #30363d; background: #0d1117; border-radius: 7px; padding: 7px 9px; }
+.scenario-workspace { display: grid; grid-template-columns: minmax(320px, 36%) minmax(420px, 1fr) minmax(260px, 23%); min-height: 0; border-bottom: 1px solid #30363d; }
+.scenario-editor, .scenario-graph, .scenario-inspector { min-width: 0; min-height: 0; border-right: 1px solid #30363d; }
+.scenario-graph { background: #0d1117; }
+.scenario-inspector { overflow: auto; padding: 10px 14px; background: #161b22; }
+.scenario-results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #30363d; }
+.scenario-results-grid article { min-width: 0; min-height: 250px; max-height: 430px; overflow: auto; padding: 12px 14px; background: #0d1117; }
+.scenario-results-grid article h2 { margin-top: 0; }
+.finding-list { display: grid; gap: 8px; }
+.finding-list > div { display: grid; gap: 4px; padding: 8px 10px; border-left: 4px solid #8b949e; background: #0d1117; }
+.finding-list span { color: #8b949e; font-size: 12px; line-height: 1.4; }
+.finding-pass { border-color: #3fb950 !important; }
+.finding-fail { border-color: #f85149 !important; }
+.react-flow__node.scenario-evidence-node { border-color: #2f81f7; background: #0c2d4e; }
+.react-flow__node.scenario-requirement-node { border-color: #8957e5; background: #291b4b; }
+.react-flow__edge.scenario-edge-eligible path { stroke: #3fb950; stroke-width: 2; }
+.react-flow__edge.scenario-edge-unknown path { stroke: #d29922; stroke-dasharray: 7 4; }
+.react-flow__edge.scenario-edge-ineligible path { stroke: #f85149; stroke-dasharray: 4 4; opacity: .65; }
+.react-flow__edge.scenario-edge-selected path { stroke: #58a6ff; stroke-width: 4; }
+@media (max-width: 1100px) {
+  .scenario-workspace { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(520px, 1fr) 280px; }
+  .scenario-inspector { grid-column: 1 / -1; border-top: 1px solid #30363d; }
+  .scenario-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .scenario-lab-shell { grid-template-rows: auto auto auto auto auto; }
+  .scenario-workspace { grid-template-columns: 1fr; grid-template-rows: 520px 520px auto; }
+  .scenario-inspector { grid-column: auto; }
+  .scenario-results-grid { grid-template-columns: 1fr; }
+  .scenario-controls > * { width: 100%; }
+  .scenario-controls select { width: 100%; }
+}

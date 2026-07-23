@@ -1,0 +1,351 @@
+{
+  "$defs": {
+    "AttemptStatus": {
+      "enum": [
+        "completed",
+        "in_progress",
+        "failed",
+        "withdrawn",
+        "pending"
+      ],
+      "title": "AttemptStatus",
+      "type": "string"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "home",
+        "transfer",
+        "test",
+        "manual"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "KernelEligibility": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "state": {
+          "default": "eligible",
+          "enum": [
+            "eligible",
+            "unknown",
+            "ineligible"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "requirement_id"
+      ],
+      "title": "KernelEligibility",
+      "type": "object"
+    },
+    "KernelEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "course_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Id"
+        },
+        "subject": {
+          "default": "GEN",
+          "title": "Subject",
+          "type": "string"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "status": {
+          "$ref": "#/$defs/AttemptStatus",
+          "default": "completed"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "A",
+          "title": "Grade"
+        },
+        "units": {
+          "default": 4.0,
+          "minimum": 0,
+          "title": "Units",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/EvidenceOrigin",
+          "default": "home"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "home",
+          "title": "Residency"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "evidence_id"
+      ],
+      "title": "KernelEvidence",
+      "type": "object"
+    },
+    "KernelOverlap": {
+      "additionalProperties": false,
+      "properties": {
+        "left_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Left Scope Id",
+          "type": "string"
+        },
+        "right_scope_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Right Scope Id",
+          "type": "string"
+        },
+        "max_shared": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Max Shared",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "bounded",
+          "enum": [
+            "prohibited",
+            "bounded",
+            "allowed",
+            "discouraged"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_scope_id",
+        "right_scope_id"
+      ],
+      "title": "KernelOverlap",
+      "type": "object"
+    },
+    "KernelRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "demand": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Demand",
+          "type": "integer"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt",
+            "subject"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        },
+        "scope_id": {
+          "default": "program",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "consumption_dimension": {
+          "default": "exclusive_slot",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Consumption Dimension",
+          "type": "string"
+        },
+        "priority_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority Weight",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "requirement_id"
+      ],
+      "title": "KernelRequirement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "semantic-kernel.v1",
+      "default": "semantic-kernel.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kernel_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Kernel Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/KernelRequirement"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/KernelEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "eligibility": {
+      "items": {
+        "$ref": "#/$defs/KernelEligibility"
+      },
+      "title": "Eligibility",
+      "type": "array"
+    },
+    "root_kind": {
+      "default": "all_of",
+      "enum": [
+        "all_of",
+        "any_of",
+        "at_least"
+      ],
+      "title": "Root Kind",
+      "type": "string"
+    },
+    "root_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Root Count"
+    },
+    "overlaps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/KernelOverlap"
+      },
+      "title": "Overlaps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "kernel_id",
+    "title",
+    "requirements",
+    "evidence",
+    "eligibility"
+  ],
+  "title": "SemanticKernel",
+  "type": "object"
+}

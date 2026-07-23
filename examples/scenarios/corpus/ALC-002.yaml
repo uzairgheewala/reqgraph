@@ -1,0 +1,141 @@
+schema_version: scenario.v1
+scenario_id: ALC-002
+version: '1'
+title: Alternating-path greedy counterexample
+intent:
+  families:
+  - OBJ
+  - ALC
+  behaviors_under_test:
+  - ALC-002
+  bug_classes: []
+  semantic_claims: []
+construction:
+  mode: kernel
+  kernel:
+    schema_version: semantic-kernel.v1
+    kernel_id: ALC-002
+    title: Alternating-path greedy counterexample
+    requirements:
+    - requirement_id: broad
+      demand: 1
+      distinct_by: course
+      scope_id: program
+      consumption_dimension: exclusive_slot
+      priority_weight: 1
+    - requirement_id: narrow
+      demand: 1
+      distinct_by: course
+      scope_id: program
+      consumption_dimension: exclusive_slot
+      priority_weight: 1
+    evidence:
+    - evidence_id: flexible
+      course_id: course:A-flexible
+      subject: GEN
+      status: completed
+      grade: A
+      units: 4.0
+      origin: home
+      residency: home
+    - evidence_id: broad-only
+      course_id: course:Z-broad-only
+      subject: GEN
+      status: completed
+      grade: A
+      units: 4.0
+      origin: home
+      residency: home
+    eligibility:
+    - evidence_id: flexible
+      requirement_id: broad
+      state: eligible
+    - evidence_id: flexible
+      requirement_id: narrow
+      state: eligible
+    - evidence_id: broad-only
+      requirement_id: broad
+      state: eligible
+    root_kind: all_of
+    overlaps: []
+  parent_scenario_ids: []
+  transformations: []
+query:
+  kind: compare_backends
+execution_profiles:
+- profile_id: greedy
+  backend: greedy
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+- profile_id: exhaustive
+  backend: exhaustive
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+- profile_id: matching
+  backend: matching
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+oracle:
+  kinds:
+  - expectation
+  - exhaustive
+  - differential
+  authoritative_backend: exhaustive
+  compare_backends:
+  - greedy
+  - exhaustive
+  - matching
+expectations:
+  allowed_root_statuses:
+  - satisfied
+  required_assignments:
+  - evidence_id: flexible
+    requirement_id: narrow
+  - evidence_id: broad-only
+    requirement_id: broad
+  forbidden_assignments: []
+  require_valid_solution: true
+  require_optimal: false
+  require_backend_agreement: false
+  required_divergence_codes:
+  - STATUS_DIVERGENCE
+  forbidden_divergence_codes: []
+  required_diagnostic_codes: []
+  required_explanation_codes: []
+tags:
+- OBJ
+- ALC
+- builtin

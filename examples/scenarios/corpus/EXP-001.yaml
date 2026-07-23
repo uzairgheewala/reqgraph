@@ -1,0 +1,127 @@
+schema_version: scenario.v1
+scenario_id: EXP-001
+version: '1'
+title: Selected and unselected eligible evidence
+intent:
+  families:
+  - OBJ
+  - EXP
+  behaviors_under_test:
+  - EXP-001
+  bug_classes: []
+  semantic_claims: []
+construction:
+  mode: kernel
+  kernel:
+    schema_version: semantic-kernel.v1
+    kernel_id: EXP-001
+    title: Selected and unselected eligible evidence
+    requirements:
+    - requirement_id: R1
+      demand: 1
+      distinct_by: course
+      scope_id: program
+      consumption_dimension: exclusive_slot
+      priority_weight: 1
+    evidence:
+    - evidence_id: E1
+      subject: GEN
+      status: completed
+      grade: A
+      units: 4.0
+      origin: home
+      residency: home
+    - evidence_id: E2
+      subject: GEN
+      status: completed
+      grade: A
+      units: 4.0
+      origin: home
+      residency: home
+    eligibility:
+    - evidence_id: E1
+      requirement_id: R1
+      state: eligible
+    - evidence_id: E2
+      requirement_id: R1
+      state: eligible
+    root_kind: all_of
+    overlaps: []
+  parent_scenario_ids: []
+  transformations: []
+query:
+  kind: audit
+execution_profiles:
+- profile_id: greedy
+  backend: greedy
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+- profile_id: exhaustive
+  backend: exhaustive
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+- profile_id: matching
+  backend: matching
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+oracle:
+  kinds:
+  - expectation
+  - exhaustive
+  - differential
+  authoritative_backend: exhaustive
+  compare_backends:
+  - greedy
+  - exhaustive
+  - matching
+expectations:
+  allowed_root_statuses:
+  - satisfied
+  required_assignments: []
+  forbidden_assignments: []
+  require_valid_solution: true
+  require_optimal: false
+  require_backend_agreement: false
+  required_divergence_codes: []
+  forbidden_divergence_codes: []
+  required_diagnostic_codes: []
+  required_explanation_codes:
+  - ASSIGNMENT_SELECTED
+  - ELIGIBLE_NOT_SELECTED
+tags:
+- OBJ
+- EXP
+- builtin

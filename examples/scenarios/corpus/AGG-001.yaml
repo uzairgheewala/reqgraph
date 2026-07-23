@@ -1,0 +1,134 @@
+schema_version: scenario.v1
+scenario_id: AGG-001
+version: '1'
+title: Total-credit threshold
+intent:
+  families:
+  - AGG
+  behaviors_under_test: []
+  bug_classes: []
+  semantic_claims: []
+construction:
+  mode: explicit
+  world:
+    program:
+      schema_version: requirement-program.v1
+      program_id: aggregate-program
+      version: '1'
+      title: Credit aggregate
+      effective_interval: {}
+      courses:
+      - course_id: C1
+        version: '1'
+        subject: GEN
+        number: '101'
+        units: 4.0
+        tags: []
+        effective_interval: {}
+      groups: []
+      root:
+        node_id: credits
+        scope_id: program
+        consumption_dimension: credit_aggregate
+        priority_weight: 1
+        kind: credit_minimum
+        credits: 4.0
+        credit_kind: earned
+    evidence:
+      schema_version: evidence-snapshot.v1
+      snapshot_id: aggregate-snapshot
+      version: '1'
+      student_id: student
+      items:
+      - kind: course_attempt
+        evidence_id: attempt-C1
+        course_id: C1
+        status: completed
+        grade: A
+        units_earned: 4.0
+        source_system: manual
+        origin: home
+        provenance: []
+    policies:
+      schema_version: academic-policy-set.v1
+      policy_id: default-academic-policy
+      version: '1'
+      effective_interval: {}
+      repeat_rule: highest_grade
+      allow_in_progress_provisional: true
+      enforce_default_minimum_grade: false
+      grade_policy:
+        policy_id: default-us-letter-grades.v1
+        points:
+          A+: 4.0
+          A: 4.0
+          A-: 3.7
+          B+: 3.3
+          B: 3.0
+          B-: 2.7
+          C+: 2.3
+          C: 2.0
+          C-: 1.7
+          D: 1.0
+          F: 0.0
+          P: 2.0
+          NP: 0.0
+        default_minimum_grade: D
+        unknown_grade_is_indeterminate: true
+      overlap_rules: []
+      transfer_credit_limits: []
+      source_layer_ids: []
+      provenance: []
+    exceptions:
+      schema_version: exception-set.v1
+      exception_set_id: no-exceptions
+      version: '1'
+      effective_interval: {}
+      exceptions: []
+    context:
+      schema_version: temporal-context.v1
+      as_of: '2026-07-23'
+  parent_scenario_ids: []
+  transformations: []
+query:
+  kind: audit
+execution_profiles:
+- profile_id: exhaustive
+  backend: exhaustive
+  objective:
+    schema_version: objective-profile.v1
+    profile_id: default-allocation
+    version: '1'
+    prefer_completed: true
+    minimize_exception_use: true
+    minimize_discouraged_overlap: true
+    preserve_flexible_evidence: true
+    minimize_assignments: true
+  limits:
+    max_states: 200000
+    max_solutions: 16
+    time_limit_seconds: 10.0
+oracle:
+  kinds:
+  - expectation
+  - exhaustive
+  authoritative_backend: exhaustive
+  compare_backends:
+  - greedy
+  - exhaustive
+  - matching
+expectations:
+  allowed_root_statuses:
+  - satisfied
+  required_assignments: []
+  forbidden_assignments: []
+  require_valid_solution: true
+  require_optimal: false
+  require_backend_agreement: false
+  required_divergence_codes: []
+  forbidden_divergence_codes: []
+  required_diagnostic_codes: []
+  required_explanation_codes: []
+tags:
+- AGG
+- builtin

@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "CoverageGap": {
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "title": "Axis",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "priority": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "suggested_generator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneratorSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "axis",
+        "value",
+        "rationale"
+      ],
+      "title": "CoverageGap",
+      "type": "object"
+    },
+    "GeneratorSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "scenario-generator.v1",
+          "default": "scenario-generator.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "generator_id": {
+          "default": "bipartite-random",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Generator Id",
+          "type": "string"
+        },
+        "requirement_count": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Requirement Count",
+          "type": "integer"
+        },
+        "evidence_count": {
+          "default": 2,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Evidence Count",
+          "type": "integer"
+        },
+        "edge_probability": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Edge Probability",
+          "type": "number"
+        },
+        "demand_min": {
+          "default": 1,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Demand Min",
+          "type": "integer"
+        },
+        "demand_max": {
+          "default": 1,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Demand Max",
+          "type": "integer"
+        },
+        "ensure_requirement_candidates": {
+          "default": true,
+          "title": "Ensure Requirement Candidates",
+          "type": "boolean"
+        },
+        "ensure_evidence_candidates": {
+          "default": false,
+          "title": "Ensure Evidence Candidates",
+          "type": "boolean"
+        },
+        "motif": {
+          "default": "random",
+          "enum": [
+            "random",
+            "alternating_path",
+            "hall_deficiency",
+            "symmetric",
+            "disconnected",
+            "fork",
+            "join"
+          ],
+          "title": "Motif",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "GeneratorSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "coverage-plan.v1",
+      "default": "coverage-plan.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "gaps": {
+      "items": {
+        "$ref": "#/$defs/CoverageGap"
+      },
+      "title": "Gaps",
+      "type": "array"
+    },
+    "covered_families": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Covered Families",
+      "type": "array"
+    },
+    "missing_families": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Families",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "gaps",
+    "covered_families",
+    "missing_families",
+    "semantic_fingerprint"
+  ],
+  "title": "CoveragePlan",
+  "type": "object"
+}

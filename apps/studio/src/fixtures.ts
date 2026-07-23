@@ -99,3 +99,68 @@ as_of: 2026-07-01
 requested_catalog_id: catalog:2026
 requested_program_version: "2026"
 `
+
+export const defaultScenario = `schema_version: scenario.v1
+scenario_id: ALC-002-studio
+version: "1"
+title: Alternating-path greedy counterexample
+description: A flexible item must be preserved for the narrow requirement.
+intent:
+  families: [ALC, ELG, OBJ, EXP]
+  behaviors_under_test: [alternating_path, greedy_counterexample]
+construction:
+  mode: kernel
+  kernel:
+    schema_version: semantic-kernel.v1
+    kernel_id: ALC-002-studio
+    title: Alternating-path greedy counterexample
+    requirements:
+      - requirement_id: broad
+        demand: 1
+        label: Broad elective
+      - requirement_id: narrow
+        demand: 1
+        label: Narrow core
+    evidence:
+      - evidence_id: flexible
+        course_id: course:A-flexible
+        label: Flexible evidence
+      - evidence_id: broad-only
+        course_id: course:Z-broad-only
+        label: Broad-only evidence
+    eligibility:
+      - evidence_id: flexible
+        requirement_id: broad
+        state: eligible
+      - evidence_id: flexible
+        requirement_id: narrow
+        state: eligible
+      - evidence_id: broad-only
+        requirement_id: broad
+        state: eligible
+    root_kind: all_of
+query:
+  kind: compare_backends
+execution_profiles:
+  - profile_id: greedy
+    backend: greedy
+  - profile_id: exhaustive
+    backend: exhaustive
+  - profile_id: matching
+    backend: matching
+oracle:
+  kinds: [expectation, exhaustive, differential]
+  authoritative_backend: exhaustive
+  compare_backends: [greedy, exhaustive, matching]
+expectations:
+  allowed_root_statuses: [satisfied]
+  required_assignments:
+    - evidence_id: flexible
+      requirement_id: narrow
+    - evidence_id: broad-only
+      requirement_id: broad
+  require_valid_solution: true
+  require_optimal: true
+  require_backend_agreement: false
+tags: [builtin, adversarial, alternating-path]
+`

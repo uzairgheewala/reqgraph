@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "ScenarioDiffEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "construction",
+            "world",
+            "status",
+            "objective",
+            "assignment",
+            "diagnostic",
+            "coverage"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "left": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left"
+        },
+        "right": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Right"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "category",
+        "message"
+      ],
+      "title": "ScenarioDiffEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "scenario-semantic-diff.v1",
+      "default": "scenario-semantic-diff.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "equivalent": {
+      "title": "Equivalent",
+      "type": "boolean"
+    },
+    "first_divergence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScenarioDiffEntry"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "divergences": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ScenarioDiffEntry"
+      },
+      "title": "Divergences",
+      "type": "array"
+    },
+    "semantic_fingerprint": {
+      "title": "Semantic Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equivalent",
+    "semantic_fingerprint"
+  ],
+  "title": "ScenarioSemanticDiff",
+  "type": "object"
+}

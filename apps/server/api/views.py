@@ -19,6 +19,24 @@ from reqgraph.exceptions import ExceptionSetVersion, apply_exception_set
 from reqgraph.explanations import ExplanationAudience, ExplanationGraph, project_explanation
 from reqgraph.policies import PolicyStack, resolve_policy_stack
 from reqgraph.schemas import get_schema, schema_registry
+from reqgraph_scenarios.corpus import builtin_corpus
+from reqgraph_scenarios.coverage import build_coverage_ledger, plan_coverage
+from reqgraph_scenarios.diffing import compare_scenario_executions
+from reqgraph_scenarios.enumeration import enumerate_bounded_universe
+from reqgraph_scenarios.execution import execute_scenario
+from reqgraph_scenarios.generators import generate_scenario
+from reqgraph_scenarios.materialize import materialize_scenario
+from reqgraph_scenarios.models import (
+    BoundedUniverseSpec,
+    GeneratorSpec,
+    ScenarioSpec,
+    ShrinkRequest,
+    TransformationRequest,
+)
+from reqgraph_scenarios.registry import family_registry
+from reqgraph_scenarios.schemas import get_scenario_schema, scenario_schema_registry
+from reqgraph_scenarios.shrinking import shrink_scenario
+from reqgraph_scenarios.transformations import transform_scenario
 from reqgraph.solvers.service import backend_support, compare_program, solve_program
 from reqgraph.temporal import TemporalContext
 from reqgraph.version import SCHEMA_VERSION, __version__
@@ -82,11 +100,11 @@ def version(request):
 
 
 def schemas(request):
-    return JsonResponse(schema_registry())
+    return JsonResponse({**schema_registry(), **scenario_schema_registry()})
 
 
 def schema_detail(request, name):
-    schema = get_schema(name)
+    schema = get_schema(name) or get_scenario_schema(name)
     if schema is None:
         return JsonResponse({"error": "unknown_schema", "name": name}, status=404)
     return JsonResponse(schema)
@@ -438,4 +456,135 @@ def project_explanation_view(request):
             )
         )
     except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@require_http_methods(["GET"])
+def scenario_families_view(request):
+    return JsonResponse(
+        [item.model_dump(mode="json", exclude_none=True) for item in family_registry()],
+        safe=False,
+    )
+
+
+@require_http_methods(["GET"])
+def scenario_corpus_view(request):
+    return JsonResponse(
+        {"scenarios": [item.model_dump(mode="json", exclude_none=True) for item in builtin_corpus()]}
+    )
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def materialize_scenario_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        scenario = ScenarioSpec.model_validate(body.get("scenario", body))
+        return _json(materialize_scenario(scenario))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def execute_scenario_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        scenario = ScenarioSpec.model_validate(body.get("scenario", body))
+        return _json(execute_scenario(scenario))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def generate_scenario_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        return _json(generate_scenario(GeneratorSpec.model_validate(body.get("generator", body))))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def transform_scenario_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        payload = TransformationRequest.model_validate(_body(request))
+        return _json(transform_scenario(payload.scenario, payload.transformation))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def shrink_scenario_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        return _json(shrink_scenario(ShrinkRequest.model_validate(_body(request))))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def diff_scenarios_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        left = execute_scenario(ScenarioSpec.model_validate(body["left"]))
+        right = execute_scenario(ScenarioSpec.model_validate(body["right"]))
+        return _json(compare_scenario_executions(left, right))
+    except (KeyError, ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def coverage_ledger_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        scenarios = tuple(ScenarioSpec.model_validate(item) for item in body.get("scenarios", []))
+        executions = tuple(execute_scenario(item) for item in scenarios)
+        return _json(build_coverage_ledger(executions))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def coverage_plan_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        scenarios = tuple(ScenarioSpec.model_validate(item) for item in body.get("scenarios", []))
+        executions = tuple(execute_scenario(item) for item in scenarios)
+        ledger = build_coverage_ledger(executions)
+        return _json(plan_coverage(ledger))
+    except (ValidationError, ValueError) as exc:
+        return JsonResponse({"error": str(exc)}, status=422)
+
+
+@csrf_exempt
+@require_http_methods(["POST", "OPTIONS"])
+def enumerate_universe_view(request):
+    if request.method == "OPTIONS":
+        return JsonResponse({})
+    try:
+        body = _body(request)
+        return _json(enumerate_bounded_universe(BoundedUniverseSpec.model_validate(body.get("spec", body))))
+    except (ValidationError, ValueError) as exc:
         return JsonResponse({"error": str(exc)}, status=422)

@@ -5,8 +5,21 @@ import type {
   Evaluation,
   ProgramSolveResult,
   ProgramSolverComparison,
-  SolverBackend
+  SolverBackend,
+  ScenarioSpec,
+  ScenarioExecution,
+  CoverageLedger,
+  CoveragePlan,
+  BoundedUniverseResult,
+  ShrinkResult
 } from './types'
+
+async function get<T>(path: string): Promise<T> {
+  const response = await fetch(path)
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.error ?? `Request failed: ${response.status}`)
+  return data as T
+}
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   const response = await fetch(path, {
@@ -64,5 +77,18 @@ export const api = {
     backend: SolverBackend
   ) => post<AuditReplayResult>('/api/audits/replay', {
     certificate, source, format: 'yaml', evidence, policies, exceptions, backend
-  })
+  }),
+  scenarioCorpus: () => get<{ scenarios: ScenarioSpec[] }>('/api/scenarios/corpus'),
+  runScenario: (scenario: ScenarioSpec) => post<ScenarioExecution>('/api/scenarios/run', { scenario }),
+  generateScenario: (generator: Record<string, unknown>) => post<ScenarioSpec>('/api/scenarios/generate', { generator }),
+  transformScenario: (scenario: ScenarioSpec, transformation: Record<string, unknown>) =>
+    post<ScenarioSpec>('/api/scenarios/transform', { scenario, transformation }),
+  shrinkScenario: (scenario: ScenarioSpec, failureKind: 'expectation' | 'differential' = 'expectation') =>
+    post<ShrinkResult>('/api/scenarios/shrink', { scenario, failure_kind: failureKind, max_iterations: 120 }),
+  scenarioDiff: (left: ScenarioSpec, right: ScenarioSpec) =>
+    post<Record<string, unknown>>('/api/scenarios/diff', { left, right }),
+  coverageLedger: (scenarios: ScenarioSpec[]) => post<CoverageLedger>('/api/coverage/ledger', { scenarios }),
+  coveragePlan: (scenarios: ScenarioSpec[]) => post<CoveragePlan>('/api/coverage/plan', { scenarios }),
+  enumerateUniverse: (spec: Record<string, unknown>) =>
+    post<BoundedUniverseResult>('/api/universe/enumerate', { spec })
 }
