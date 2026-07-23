@@ -1,0 +1,13 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    command: python apps/server/manage.py runserver 0.0.0.0:8000
+    ports: ["8000:8000"]
+  studio:
+    build:
+      context: ./apps/studio
+      dockerfile: ../../docker/studio.Dockerfile
+    ports: ["5173:5173"]
+    depends_on: [server]

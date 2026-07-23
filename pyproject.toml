@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reqgraph"
+version = "0.1.0"
+description = "Explainable, versioned academic requirement evaluation engine"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+authors = [{name = "Uzair Gheewala"}]
+dependencies = [
+  "pydantic>=2.13,<3",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+server = ["Django>=6.0,<6.1"]
+dev = [
+  "pytest>=9,<10",
+  "pytest-cov>=7,<8",
+  "ruff>=0.14,<1",
+  "mypy>=1.18,<2",
+  "Django>=6.0,<6.1",
+]
+
+[project.scripts]
+reqgraph = "reqgraph.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "packages/reqgraph-core/src"}
+
+[tool.setuptools.packages.find]
+where = ["packages/reqgraph-core/src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["packages/reqgraph-core/tests", "apps/server/tests"]
+pythonpath = ["packages/reqgraph-core/src", "apps/server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["apps/server/manage.py"]

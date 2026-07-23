@@ -1,0 +1,53 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e6edf3;
+  background: #0d1117;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #0d1117; }
+button { font: inherit; }
+.app-shell { min-height: 100vh; display: grid; grid-template-rows: auto auto minmax(520px, 1fr) 300px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #30363d; background: #161b22; }
+h1 { margin: 0; font-size: 20px; } h2 { font-size: 14px; margin: 18px 0 8px; }
+.topbar p { margin: 4px 0 0; color: #8b949e; font-size: 13px; }
+.actions { display: flex; gap: 8px; }
+button { color: #e6edf3; border: 1px solid #30363d; background: #21262d; border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+button:hover { background: #30363d; } button:disabled { opacity: .55; cursor: wait; }
+button.primary { background: #238636; border-color: #2ea043; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #30363d; border-bottom: 1px solid #30363d; }
+.metrics div { background: #161b22; padding: 10px 16px; display: flex; justify-content: space-between; gap: 8px; }
+.metrics span { color: #8b949e; font-size: 12px; text-transform: uppercase; } .metrics strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.workspace { display: grid; grid-template-columns: minmax(300px, 34%) minmax(380px, 1fr) minmax(230px, 20%); min-height: 0; }
+.editor-pane, .graph-pane, .inspector-pane { min-width: 0; min-height: 0; border-right: 1px solid #30363d; }
+.editor-pane { display: grid; grid-template-rows: auto 1fr; }
+.tabs { display: flex; gap: 2px; padding: 7px; background: #161b22; border-bottom: 1px solid #30363d; }
+.tabs button { border: 0; background: transparent; color: #8b949e; padding: 6px 9px; text-transform: capitalize; }
+.tabs button.active { color: #e6edf3; background: #30363d; }
+.graph-pane { background: #0d1117; }
+.inspector-pane { padding: 10px 14px; overflow: auto; background: #161b22; }
+.inspector-pane p { color: #8b949e; font-size: 13px; line-height: 1.5; }
+pre { font-size: 12px; white-space: pre-wrap; word-break: break-word; color: #c9d1d9; }
+.bottom-pane { min-height: 0; border-top: 1px solid #30363d; display: grid; grid-template-rows: auto 1fr; }
+.bottom-content { overflow: auto; padding: 12px 16px; }
+.empty-state { color: #8b949e; padding: 18px; } .centered { height: 100%; display: grid; place-items: center; }
+.error-banner { padding: 10px 16px; background: #3d1418; color: #ffb3b8; border-bottom: 1px solid #6e242c; }
+.diagnostic-list { display: grid; gap: 8px; }
+.diagnostic { border-left: 4px solid #8b949e; background: #161b22; padding: 9px 12px; }
+.diagnostic.error { border-color: #f85149; } .diagnostic.warning { border-color: #d29922; } .diagnostic.info { border-color: #58a6ff; }
+.diagnostic header { display: flex; justify-content: space-between; } .diagnostic p { margin: 6px 0; color: #c9d1d9; }
+.outcome { border-left: 1px solid #30363d; padding: 7px 10px; }
+.outcome-head { display: flex; align-items: center; gap: 8px; }
+.status { border-radius: 999px; padding: 2px 7px; font-size: 11px; background: #30363d; }
+.status.satisfied { color: #7ee787; background: #173f25; } .status.unsatisfied { color: #ff7b72; background: #3d1418; }
+.status.indeterminate { color: #e3b341; background: #3b2e13; } .status.provisionally_satisfied { color: #79c0ff; background: #102f4c; }
+.fact { margin: 6px 0; color: #8b949e; font-size: 12px; }
+.react-flow__node { white-space: pre-line; width: 190px; border: 1px solid #30363d; border-radius: 8px; background: #161b22; padding: 10px; font-size: 12px; text-align: left; }
+.react-flow__node.evidence-node { border-color: #2f81f7; background: #0c2d4e; }
+.react-flow__node.requirement-node { border-color: #8957e5; background: #291b4b; }
+.react-flow__edge.state-eligible path { stroke: #3fb950; stroke-width: 2; }
+.react-flow__edge.state-ineligible path { stroke: #f85149; stroke-dasharray: 4 4; opacity: .5; }
+.react-flow__edge.state-unknown path { stroke: #d29922; stroke-dasharray: 7 4; }
+.react-flow__edge-text { fill: #c9d1d9; font-size: 10px; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: 1fr 1fr; }.inspector-pane { display: none; } }
+@media (max-width: 720px) { .app-shell { grid-template-rows: auto auto auto auto; }.metrics { grid-template-columns: 1fr 1fr; }.workspace { grid-template-columns: 1fr; grid-template-rows: 460px 500px; }.graph-pane { border-top: 1px solid #30363d; }.topbar { align-items: flex-start; gap: 10px; }.actions { flex-direction: column; } }

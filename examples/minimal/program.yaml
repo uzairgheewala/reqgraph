@@ -1,0 +1,26 @@
+schema_version: requirement-program.v1
+program_id: demo:bs
+version: "1"
+title: Demo BS
+courses:
+  - course_id: DEMO:DSC:180A
+    version: "1"
+    title: Capstone A
+    units: 4
+  - course_id: DEMO:DSC:180B
+    version: "1"
+    title: Capstone B
+    units: 4
+groups: []
+root:
+  kind: all_of
+  node_id: degree-root
+  children:
+    - kind: exact_course
+      node_id: capstone-a
+      course_id: DEMO:DSC:180A
+      constraints: {minimum_grade: C-}
+    - kind: exact_course
+      node_id: capstone-b
+      course_id: DEMO:DSC:180B
+      constraints: {minimum_grade: C-}

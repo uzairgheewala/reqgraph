@@ -1,0 +1,20 @@
+schema_version: requirement-program.v1
+program_id: demo:contested
+version: "1"
+title: Contested evidence safety-boundary demo
+courses:
+  - course_id: DEMO:CSE:151B
+    version: "1"
+    title: Deep Learning
+    units: 4
+    tags: [upper_division, ml]
+root:
+  kind: all_of
+  node_id: root
+  children:
+    - kind: course_selector
+      node_id: broad
+      required_tags: [upper_division]
+    - kind: course_selector
+      node_id: narrow
+      required_tags: [ml]

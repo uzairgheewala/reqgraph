@@ -1,0 +1,15 @@
+schema_version: evidence-snapshot.v1
+snapshot_id: snapshot:demo
+version: "1"
+student_id: student:demo
+items:
+  - evidence_id: attempt:180A
+    course_id: DEMO:DSC:180A
+    status: completed
+    grade: A-
+    units_earned: 4
+  - evidence_id: attempt:180B
+    course_id: DEMO:DSC:180B
+    status: completed
+    grade: B+
+    units_earned: 4

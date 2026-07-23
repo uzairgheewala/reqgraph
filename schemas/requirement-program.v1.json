@@ -1,0 +1,1334 @@
+{
+  "$defs": {
+    "AllOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "all_of",
+          "default": "all_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AllOfNode",
+      "type": "object"
+    },
+    "AnyOfNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "any_of",
+          "default": "any_of",
+          "title": "Kind",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "children"
+      ],
+      "title": "AnyOfNode",
+      "type": "object"
+    },
+    "AtLeastNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_least",
+          "default": "at_least",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtLeastNode",
+      "type": "object"
+    },
+    "AtMostNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "at_most",
+          "default": "at_most",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "AtMostNode",
+      "type": "object"
+    },
+    "CourseCountNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_count",
+          "default": "course_count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "selector": {
+          "discriminator": {
+            "mapping": {
+              "course_group": "#/$defs/CourseGroupNode",
+              "course_selector": "#/$defs/CourseSelectorNode",
+              "exact_course": "#/$defs/ExactCourseNode"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCourseNode"
+            },
+            {
+              "$ref": "#/$defs/CourseSelectorNode"
+            },
+            {
+              "$ref": "#/$defs/CourseGroupNode"
+            }
+          ],
+          "title": "Selector"
+        },
+        "distinct_by": {
+          "default": "course",
+          "enum": [
+            "course",
+            "attempt"
+          ],
+          "title": "Distinct By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "selector"
+      ],
+      "title": "CourseCountNode",
+      "type": "object"
+    },
+    "CourseGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "course_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "title": "Course Ids",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "group_id",
+        "course_ids"
+      ],
+      "title": "CourseGroup",
+      "type": "object"
+    },
+    "CourseGroupNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_group",
+          "default": "course_group",
+          "title": "Kind",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "group_id"
+      ],
+      "title": "CourseGroupNode",
+      "type": "object"
+    },
+    "CourseSelectorNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "course_selector",
+          "default": "course_selector",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subjects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Subjects",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "min_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Number"
+        },
+        "max_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Number"
+        },
+        "required_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id"
+      ],
+      "title": "CourseSelectorNode",
+      "type": "object"
+    },
+    "CourseVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Units",
+          "type": "number"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        }
+      },
+      "required": [
+        "course_id"
+      ],
+      "title": "CourseVersion",
+      "type": "object"
+    },
+    "CreditMinimumNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "credit_minimum",
+          "default": "credit_minimum",
+          "title": "Kind",
+          "type": "string"
+        },
+        "credits": {
+          "minimum": 0,
+          "title": "Credits",
+          "type": "number"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "course_group": "#/$defs/CourseGroupNode",
+                  "course_selector": "#/$defs/CourseSelectorNode",
+                  "exact_course": "#/$defs/ExactCourseNode"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ExactCourseNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseSelectorNode"
+                },
+                {
+                  "$ref": "#/$defs/CourseGroupNode"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        }
+      },
+      "required": [
+        "node_id",
+        "credits"
+      ],
+      "title": "CreditMinimumNode",
+      "type": "object"
+    },
+    "EvidenceConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Grade"
+        },
+        "minimum_units": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Units"
+        },
+        "allowed_residencies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Residencies",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "EvidenceConstraints",
+      "type": "object"
+    },
+    "ExactCourseNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exact_course",
+          "default": "exact_course",
+          "title": "Kind",
+          "type": "string"
+        },
+        "course_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "constraints": {
+          "$ref": "#/$defs/EvidenceConstraints",
+          "default": {
+            "minimum_grade": null,
+            "minimum_units": null,
+            "allowed_residencies": []
+          }
+        }
+      },
+      "required": [
+        "node_id",
+        "course_id"
+      ],
+      "title": "ExactCourseNode",
+      "type": "object"
+    },
+    "ExactlyNode": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "exactly",
+          "default": "exactly",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all_of": "#/$defs/AllOfNode",
+                "any_of": "#/$defs/AnyOfNode",
+                "at_least": "#/$defs/AtLeastNode",
+                "at_most": "#/$defs/AtMostNode",
+                "course_count": "#/$defs/CourseCountNode",
+                "course_group": "#/$defs/CourseGroupNode",
+                "course_selector": "#/$defs/CourseSelectorNode",
+                "credit_minimum": "#/$defs/CreditMinimumNode",
+                "exact_course": "#/$defs/ExactCourseNode",
+                "exactly": "#/$defs/ExactlyNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExactCourseNode"
+              },
+              {
+                "$ref": "#/$defs/CourseSelectorNode"
+              },
+              {
+                "$ref": "#/$defs/CourseGroupNode"
+              },
+              {
+                "$ref": "#/$defs/AllOfNode"
+              },
+              {
+                "$ref": "#/$defs/AnyOfNode"
+              },
+              {
+                "$ref": "#/$defs/AtLeastNode"
+              },
+              {
+                "$ref": "#/$defs/AtMostNode"
+              },
+              {
+                "$ref": "#/$defs/ExactlyNode"
+              },
+              {
+                "$ref": "#/$defs/CourseCountNode"
+              },
+              {
+                "$ref": "#/$defs/CreditMinimumNode"
+              }
+            ]
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "count",
+        "children"
+      ],
+      "title": "ExactlyNode",
+      "type": "object"
+    },
+    "SourcePosition": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "title": "SourcePosition",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "default": "<memory>",
+          "title": "Source Name",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourcePosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        }
+      },
+      "title": "SourceSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "requirement-program.v1",
+      "default": "requirement-program.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "program_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Program Id",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "courses": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CourseVersion"
+      },
+      "title": "Courses",
+      "type": "array"
+    },
+    "groups": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CourseGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "root": {
+      "discriminator": {
+        "mapping": {
+          "all_of": "#/$defs/AllOfNode",
+          "any_of": "#/$defs/AnyOfNode",
+          "at_least": "#/$defs/AtLeastNode",
+          "at_most": "#/$defs/AtMostNode",
+          "course_count": "#/$defs/CourseCountNode",
+          "course_group": "#/$defs/CourseGroupNode",
+          "course_selector": "#/$defs/CourseSelectorNode",
+          "credit_minimum": "#/$defs/CreditMinimumNode",
+          "exact_course": "#/$defs/ExactCourseNode",
+          "exactly": "#/$defs/ExactlyNode"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ExactCourseNode"
+        },
+        {
+          "$ref": "#/$defs/CourseSelectorNode"
+        },
+        {
+          "$ref": "#/$defs/CourseGroupNode"
+        },
+        {
+          "$ref": "#/$defs/AllOfNode"
+        },
+        {
+          "$ref": "#/$defs/AnyOfNode"
+        },
+        {
+          "$ref": "#/$defs/AtLeastNode"
+        },
+        {
+          "$ref": "#/$defs/AtMostNode"
+        },
+        {
+          "$ref": "#/$defs/ExactlyNode"
+        },
+        {
+          "$ref": "#/$defs/CourseCountNode"
+        },
+        {
+          "$ref": "#/$defs/CreditMinimumNode"
+        }
+      ],
+      "title": "Root"
+    }
+  },
+  "required": [
+    "program_id",
+    "version",
+    "title",
+    "root"
+  ],
+  "title": "RequirementProgramVersion",
+  "type": "object"
+}
