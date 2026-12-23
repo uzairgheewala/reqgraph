@@ -25,3 +25,8 @@ python tooling/compare_benchmarks.py baseline.json candidate.json --threshold-pe
 ```
 
 A regression means the candidate median is more than the configured percentage slower than the baseline for the same case and stage. Missing cases or stages are reported separately rather than guessed.
+
+
+## Worker recovery
+
+The [SQLite WAL worker benchmark](../BENCHMARKS.md) covers throughput, conflicting submissions, stale workers and live process termination. The [trial records](../benchmarks/fault_injection_results.json) include clock readings and unrounded samples. Run `python benchmarks/run_fault_benchmark.py --quick` for a temporary smoke run. Omit `--quick` to regenerate the full report and README section.

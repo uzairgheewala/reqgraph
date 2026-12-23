@@ -1,16 +1,25 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Callable
 
-from django.conf import settings
-from django.http import JsonResponse
+from django.conf import settings  # type: ignore[import-untyped]
+from django.http import HttpRequest, HttpResponse, JsonResponse  # type: ignore[import-untyped]
+from reqgraph.runtime import IdempotencyConflictError
 
 
 class RequestContextMiddleware:
-    def __init__(self, get_response):
+    def process_exception(self, request: HttpRequest, exception: Exception) -> JsonResponse | None:
+        if isinstance(exception, IdempotencyConflictError):
+            return JsonResponse(
+                {"error": "idempotency_conflict", "message": str(exception)}, status=409
+            )
+        return None
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
         self.get_response = get_response
 
-    def __call__(self, request):
+    def __call__(self, request: HttpRequest) -> HttpResponse:
         request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex
         request.reqgraph_request_id = request_id
         declared_length = request.headers.get("Content-Length")
@@ -38,10 +47,10 @@ class RequestContextMiddleware:
 
 
 class CorsMiddleware:
-    def __init__(self, get_response):
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
         self.get_response = get_response
 
-    def __call__(self, request):
+    def __call__(self, request: HttpRequest) -> HttpResponse:
         response = self.get_response(request)
         origin = request.headers.get("Origin")
         allowed = settings.REQGRAPH_CORS_ORIGINS

@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import atexit
 import os
-from datetime import date
 from pathlib import Path
 from threading import Lock
+from typing import Any
 
-from reqgraph.allocation import ObjectiveProfile, SolveLimits, SolverBackendName
-from reqgraph.audit import run_audit
-from reqgraph.evidence import EvidenceSnapshot
-from reqgraph.exceptions import ExceptionSetVersion
-from reqgraph.policies import AcademicPolicySet, PolicyStack
-from reqgraph.runtime import LocalExecutionManager, SQLiteExecutionStore
+from pydantic import BaseModel
+from reqgraph.operations import native_handlers
+from reqgraph.runtime import (
+    ExecutionHandler,
+    LocalExecutionManager,
+    ProgressCallback,
+    SQLiteExecutionStore,
+)
 from reqgraph.telemetry import CancellationToken, TraceRecorder
-from reqgraph.temporal import TemporalContext
 from reqgraph_scenarios.benchmarking import (
     ScenarioBenchmarkSuiteSpec,
     run_scenario_benchmark_suite,
@@ -25,45 +26,12 @@ _MANAGER: LocalExecutionManager | None = None
 _LOCK = Lock()
 
 
-def _context(payload: dict) -> TemporalContext:
-    value = payload.get("context") or {}
-    if payload.get("as_of") and "as_of" not in value:
-        value = {**value, "as_of": payload["as_of"]}
-    if isinstance(value.get("as_of"), str):
-        value = {**value, "as_of": date.fromisoformat(value["as_of"])}
-    return TemporalContext.model_validate(value) if value else TemporalContext()
-
-
-def _audit_handler(payload, token: CancellationToken, trace: TraceRecorder, progress):
-    progress(0.05, "Validating audit inputs.")
-    evidence = EvidenceSnapshot.model_validate(payload["evidence"])
-    policies = AcademicPolicySet.model_validate(payload.get("policies", {}))
-    stack = PolicyStack.model_validate(payload["policy_stack"]) if payload.get("policy_stack") else None
-    exceptions = (
-        ExceptionSetVersion.model_validate(payload["exceptions"])
-        if payload.get("exceptions")
-        else None
-    )
-    token.raise_if_cancelled()
-    progress(0.15, "Executing semantic audit.")
-    result = run_audit(
-        payload["program"],
-        evidence,
-        policies,
-        policy_stack=stack,
-        exceptions=exceptions,
-        context=_context(payload),
-        backend=SolverBackendName(payload.get("backend", "auto")),
-        objective=ObjectiveProfile.model_validate(payload.get("objective", {})),
-        limits=SolveLimits.model_validate(payload.get("limits", {})),
-        trace=trace,
-        cancellation=token,
-    )
-    progress(0.95, "Persisting audit artifacts.")
-    return result
-
-
-def _scenario_handler(payload, token: CancellationToken, trace: TraceRecorder, progress):
+def _scenario_handler(
+    payload: dict[str, Any],
+    token: CancellationToken,
+    trace: TraceRecorder,
+    progress: ProgressCallback,
+) -> BaseModel:
     token.raise_if_cancelled()
     progress(0.1, "Materializing scenario.")
     with trace.span("scenario.execute"):
@@ -73,7 +41,12 @@ def _scenario_handler(payload, token: CancellationToken, trace: TraceRecorder, p
     return result
 
 
-def _benchmark_handler(payload, token: CancellationToken, trace: TraceRecorder, progress):
+def _benchmark_handler(
+    payload: dict[str, Any],
+    token: CancellationToken,
+    trace: TraceRecorder,
+    progress: ProgressCallback,
+) -> BaseModel:
     token.raise_if_cancelled()
     progress(0.05, "Preparing benchmark suite.")
     spec = ScenarioBenchmarkSuiteSpec.model_validate(payload.get("spec", payload))
@@ -82,6 +55,10 @@ def _benchmark_handler(payload, token: CancellationToken, trace: TraceRecorder, 
     token.raise_if_cancelled()
     progress(0.95, "Persisting benchmark report.")
     return result
+
+
+def execution_handlers() -> dict[str, ExecutionHandler]:
+    return {**native_handlers(), "scenario": _scenario_handler, "benchmark": _benchmark_handler}
 
 
 def get_execution_manager() -> LocalExecutionManager:
@@ -95,12 +72,12 @@ def get_execution_manager() -> LocalExecutionManager:
             workers = max(1, int(os.getenv("REQGRAPH_RUNTIME_WORKERS", "2")))
             artifact_limit = max(100_000, int(os.getenv("REQGRAPH_MAX_ARTIFACT_BYTES", "10000000")))
             _MANAGER = LocalExecutionManager(
-                SQLiteExecutionStore(path),
-                {
-                    "audit": _audit_handler,
-                    "scenario": _scenario_handler,
-                    "benchmark": _benchmark_handler,
-                },
+                SQLiteExecutionStore(
+                    path,
+                    lease_ttl_ns=int(os.getenv("REQGRAPH_LEASE_TTL_MS", "30000")) * 1_000_000,
+                    max_attempts=int(os.getenv("REQGRAPH_MAX_ATTEMPTS", "3")),
+                ),
+                execution_handlers(),
                 max_workers=workers,
                 max_artifact_bytes=artifact_limit,
             )

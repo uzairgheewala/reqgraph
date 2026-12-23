@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
+from typing import Any
 
 import pytest
-
 from reqgraph.audit import run_audit
 from reqgraph.benchmarking import (
     BenchmarkCase,
@@ -12,18 +12,20 @@ from reqgraph.benchmarking import (
     compare_benchmark_reports,
     run_benchmark_suite,
 )
+from reqgraph.common import Diagnostic, Severity
 from reqgraph.compatibility import (
     CompatibilityImpact,
     build_compatibility_manifest,
     compare_schema_registries,
 )
-from reqgraph.common import Diagnostic, Severity
 from reqgraph.evidence import EvidenceSnapshot
 from reqgraph.requirements import RequirementProgramVersion
 from reqgraph.runtime import (
+    ExecutionJob,
     ExecutionRequest,
     ExecutionStatus,
     LocalExecutionManager,
+    ProgressCallback,
     SQLiteExecutionStore,
 )
 from reqgraph.schemas import schema_registry
@@ -35,14 +37,18 @@ from reqgraph.telemetry import (
 )
 
 
-def _program_and_evidence(simple_program_data, simple_evidence_data):
+def _program_and_evidence(
+    simple_program_data: dict[str, Any], simple_evidence_data: dict[str, Any]
+) -> tuple[RequirementProgramVersion, EvidenceSnapshot]:
     return (
         RequirementProgramVersion.model_validate(simple_program_data),
         EvidenceSnapshot.model_validate(simple_evidence_data),
     )
 
 
-def test_audit_emits_stage_telemetry(simple_program_data, simple_evidence_data):
+def test_audit_emits_stage_telemetry(
+    simple_program_data: dict[str, Any], simple_evidence_data: dict[str, Any]
+) -> None:
     program, evidence = _program_and_evidence(simple_program_data, simple_evidence_data)
     result = run_audit(program, evidence, backend="exhaustive")
     assert result.trace_bundle is not None
@@ -51,12 +57,15 @@ def test_audit_emits_stage_telemetry(simple_program_data, simple_evidence_data):
     assert "eligibility.build" in stages
     assert "solver.solve" in stages
     assert "certificate.build" in stages
-    assert result.trace_bundle.duration_ms >= sum(
-        item.duration_ms for item in result.trace_bundle.stages
-    ) * 0.5
+    assert (
+        result.trace_bundle.duration_ms
+        >= sum(item.duration_ms for item in result.trace_bundle.stages) * 0.5
+    )
 
 
-def test_benchmark_suite_and_regression_comparison(simple_program_data, simple_evidence_data):
+def test_benchmark_suite_and_regression_comparison(
+    simple_program_data: dict[str, Any], simple_evidence_data: dict[str, Any]
+) -> None:
     program, evidence = _program_and_evidence(simple_program_data, simple_evidence_data)
     case = BenchmarkCase(
         case_id="benchmark:simple",
@@ -86,7 +95,7 @@ def test_benchmark_suite_and_regression_comparison(simple_program_data, simple_e
     )
 
 
-def test_schema_compatibility_detects_additive_and_breaking_changes():
+def test_schema_compatibility_detects_additive_and_breaking_changes() -> None:
     baseline = {
         "demo.v1": {
             "type": "object",
@@ -124,7 +133,9 @@ def test_schema_compatibility_detects_additive_and_breaking_changes():
     assert manifest.schema_fingerprints["audit-result.v1"].startswith("sha256:")
 
 
-def _wait_for_terminal(store: SQLiteExecutionStore, job_id: str, timeout: float = 5.0):
+def _wait_for_terminal(
+    store: SQLiteExecutionStore, job_id: str, timeout: float = 5.0
+) -> ExecutionJob:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         job = store.get_job(job_id)
@@ -139,10 +150,15 @@ def _wait_for_terminal(store: SQLiteExecutionStore, job_id: str, timeout: float 
     raise AssertionError("execution did not reach a terminal status")
 
 
-def test_durable_runtime_success_idempotency_and_recovery(tmp_path: Path):
+def test_durable_runtime_success_idempotency_and_recovery(tmp_path: Path) -> None:
     store = SQLiteExecutionStore(tmp_path / "runtime.sqlite3")
 
-    def echo(payload, token: CancellationToken, trace: TraceRecorder, progress):
+    def echo(
+        payload: dict[str, Any],
+        token: CancellationToken,
+        trace: TraceRecorder,
+        progress: ProgressCallback,
+    ) -> dict[str, Any]:
         token.raise_if_cancelled()
         progress(0.5, "halfway")
         with trace.span("echo"):
@@ -165,10 +181,15 @@ def test_durable_runtime_success_idempotency_and_recovery(tmp_path: Path):
     manager.shutdown()
 
 
-def test_runtime_cooperative_cancellation(tmp_path: Path):
+def test_runtime_cooperative_cancellation(tmp_path: Path) -> None:
     store = SQLiteExecutionStore(tmp_path / "runtime.sqlite3")
 
-    def slow(_payload, token: CancellationToken, _trace: TraceRecorder, progress):
+    def slow(
+        _payload: dict[str, Any],
+        token: CancellationToken,
+        _trace: TraceRecorder,
+        progress: ProgressCallback,
+    ) -> dict[str, Any]:
         for index in range(100):
             time.sleep(0.005)
             progress(index / 100, "working")
@@ -191,8 +212,7 @@ def test_runtime_cooperative_cancellation(tmp_path: Path):
     manager.shutdown()
 
 
-
-def test_trace_finish_is_idempotent_and_freezes_events():
+def test_trace_finish_is_idempotent_and_freezes_events() -> None:
     trace = TraceRecorder("test.trace")
     trace.event("input", "accepted")
     first = trace.finish(SpanStatus.OK, result="complete")
@@ -209,7 +229,9 @@ def test_trace_finish_is_idempotent_and_freezes_events():
     assert not second.diagnostics
 
 
-def test_audit_honors_pre_cancelled_token(simple_program_data, simple_evidence_data):
+def test_audit_honors_pre_cancelled_token(
+    simple_program_data: dict[str, Any], simple_evidence_data: dict[str, Any]
+) -> None:
     program, evidence = _program_and_evidence(simple_program_data, simple_evidence_data)
     token = CancellationToken()
     token.cancel()
@@ -221,7 +243,7 @@ def test_audit_honors_pre_cancelled_token(simple_program_data, simple_evidence_d
     assert trace.finish().status == SpanStatus.CANCELLED
 
 
-def test_schema_compatibility_recurses_into_definitions_and_items():
+def test_schema_compatibility_recurses_into_definitions_and_items() -> None:
     baseline = {
         "nested.v1": {
             "type": "array",
@@ -252,13 +274,12 @@ def test_schema_compatibility_recurses_into_definitions_and_items():
     report = compare_schema_registries(baseline, candidate)
     assert not report.compatible
     assert any(
-        change.path == "/$defs/Item/properties/count/type"
-        and change.code == "SCHEMA_TYPE_CHANGED"
+        change.path == "/$defs/Item/properties/count/type" and change.code == "SCHEMA_TYPE_CHANGED"
         for change in report.changes
     )
 
 
-def test_durable_runtime_marks_incomplete_jobs_after_restart(tmp_path: Path):
+def test_durable_runtime_preserves_queued_jobs_after_restart(tmp_path: Path) -> None:
     database = tmp_path / "runtime.sqlite3"
     first_store = SQLiteExecutionStore(database)
     queued, created = first_store.create_job(ExecutionRequest(kind="echo", payload={}))
@@ -268,6 +289,8 @@ def test_durable_runtime_marks_incomplete_jobs_after_restart(tmp_path: Path):
     restarted_store = SQLiteExecutionStore(database)
     recovered = restarted_store.get_job(queued.job_id)
     assert recovered is not None
-    assert recovered.status == ExecutionStatus.FAILED
-    assert recovered.error_code == "RUNTIME_RESTARTED"
-    assert recovered.finished_at is not None
+    assert recovered.status == ExecutionStatus.QUEUED
+    assert recovered.finished_at is None
+    lease = restarted_store.claim("restarted")
+    assert lease is not None and lease.job_id == queued.job_id
+    assert first_store.claim("peer") is None

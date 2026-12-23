@@ -16,7 +16,11 @@ succeeded | failed | cancelled
 
 ## Durability
 
-`SQLiteExecutionStore` uses WAL mode, foreign keys, indexed job status, and one connection per store operation. On startup, jobs left in `queued` or `running` are marked failed with `RUNTIME_RESTARTED`; the local runtime does not falsely imply that interrupted Python execution can resume from an arbitrary instruction.
+Workers on one host share a SQLite WAL file. Each write takes a `BEGIN IMMEDIATE` transaction with a 30-second busy timeout. Submission binds a key to the operation kind and SHA-256 of the canonical JSON payload. Metadata does not change identity. A replay returns the original job. Conflicting submissions receive HTTP 409.
+
+Opening a store preserves queued and leased work. Each claim increments the job's epoch and attempt count. The worker renews at one third of the lease lifetime. An expired job can restart from its original inputs until its attempt budget is spent. A permanent handler failure terminates immediately. Cancellation, progress, retries and publication check current ownership or act through the cancellation request. The result, its SHA-256, the trace, the single ledger entry and the terminal update commit together. Handlers can execute more than once and must make any external effects idempotent.
+
+The server reads `REQGRAPH_RUNTIME_DB`, `REQGRAPH_LEASE_TTL_MS` (default 30000) and `REQGRAPH_MAX_ATTEMPTS` (default 3, persisted at submission). With both packages installed, run `python -m api.worker --db PATH --worker-id NAME --lease-ttl-ms 30000` from `apps/server` to consume the same queue. Use an absolute local path and a common monotonic clock. Add `--once` to try a single claim. Stop legacy writers before upgrading. Interrupted legacy jobs with partial artifacts are held for review as `LEGACY_PARTIAL_COMMIT`.
 
 ## Cancellation
 

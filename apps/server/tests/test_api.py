@@ -1,34 +1,32 @@
-import os
+import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from typing import Any
 
 import pytest
 
-django = pytest.importorskip("django")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
-django.setup()
-
-import json
-from django.test import Client
+Client = pytest.importorskip("django.test").Client
 
 
-def test_health():
+def test_health() -> None:
     response = Client().get("/api/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
 
 
-def test_compile_api(simple_program_data):
+def test_compile_api(simple_program_data: dict[str, Any]) -> None:
     response = Client().post("/api/compiler/compile", data=json.dumps({"program": simple_program_data}), content_type="application/json")
     assert response.status_code == 200
     assert response.json()["status"] == "valid"
 
 
-def test_evaluate_api(simple_program_data, simple_evidence_data):
+def test_evaluate_api(simple_program_data: dict[str, Any], simple_evidence_data: dict[str, Any]) -> None:
     response = Client().post("/api/evaluate", data=json.dumps({"program": simple_program_data, "evidence": simple_evidence_data}), content_type="application/json")
     assert response.status_code == 200
     assert response.json()["status"] == "satisfied"
 
 
-def _alternating_path_payload():
+def _alternating_path_payload() -> tuple[dict[str, Any], dict[str, Any]]:
     program = {
         "program_id": "demo:alternating-path",
         "version": "1",
@@ -58,7 +56,7 @@ def _alternating_path_payload():
     return program, evidence
 
 
-def test_solve_api_uses_matching():
+def test_solve_api_uses_matching() -> None:
     program, evidence = _alternating_path_payload()
     response = Client().post(
         "/api/solvers/run",
@@ -72,7 +70,7 @@ def test_solve_api_uses_matching():
     assert payload["run"]["validation"]["valid"] is True
 
 
-def test_compare_api_exposes_greedy_divergence():
+def test_compare_api_exposes_greedy_divergence() -> None:
     program, evidence = _alternating_path_payload()
     response = Client().post(
         "/api/solvers/compare",
@@ -90,7 +88,7 @@ def test_compare_api_exposes_greedy_divergence():
     assert "SOLVER_STATUS_DIVERGENCE" in codes
 
 
-def test_allocation_problem_api_reports_backend_support():
+def test_allocation_problem_api_reports_backend_support() -> None:
     program, evidence = _alternating_path_payload()
     response = Client().post(
         "/api/allocations/build",
@@ -103,7 +101,7 @@ def test_allocation_problem_api_reports_backend_support():
     assert payload["backend_support"]["matching"]["supported"] is True
 
 
-def _milestone_c_payload():
+def _milestone_c_payload() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
     program = {
         "program_id": "demo:major-minor",
         "version": "1",
@@ -183,7 +181,7 @@ def _milestone_c_payload():
     return program, evidence, policies, exceptions
 
 
-def test_audit_api_returns_certificate_explanations_and_contributions():
+def test_audit_api_returns_certificate_explanations_and_contributions() -> None:
     program, evidence, policies, exceptions = _milestone_c_payload()
     response = Client().post(
         "/api/audits/run",
@@ -207,7 +205,7 @@ def test_audit_api_returns_certificate_explanations_and_contributions():
     assert payload["explanation_graph"]["root_fact_ids"]
 
 
-def test_policy_and_exception_overlay_endpoints():
+def test_policy_and_exception_overlay_endpoints() -> None:
     program, evidence, policies, exceptions = _milestone_c_payload()
     policy_response = Client().post(
         "/api/policies/resolve",
@@ -233,7 +231,7 @@ def test_policy_and_exception_overlay_endpoints():
     assert exception_response.json()["sharing_permissions"][0]["exception_id"] == "exception:share"
 
 
-def test_scenario_corpus_and_execution_endpoints():
+def test_scenario_corpus_and_execution_endpoints() -> None:
     client = Client()
     corpus_response = client.get("/api/scenarios/corpus")
     assert corpus_response.status_code == 200
@@ -253,7 +251,7 @@ def test_scenario_corpus_and_execution_endpoints():
     assert payload["oracle"]["passed"] is True
 
 
-def test_scenario_generation_transformation_and_universe_endpoints():
+def test_scenario_generation_transformation_and_universe_endpoints() -> None:
     client = Client()
     generated_response = client.post(
         "/api/scenarios/generate",
@@ -302,7 +300,7 @@ def test_scenario_generation_transformation_and_universe_endpoints():
     assert universe["non_isomorphic_graph_count"] == 4
 
 
-def test_coverage_api_finds_all_builtin_families():
+def test_coverage_api_finds_all_builtin_families() -> None:
     client = Client()
     scenarios = client.get("/api/scenarios/corpus").json()["scenarios"]
     ledger_response = client.post(
@@ -325,7 +323,7 @@ def test_coverage_api_finds_all_builtin_families():
     assert plan_response.json()["missing_families"] == []
 
 
-def test_milestone_e_benchmark_and_compatibility_endpoints():
+def test_milestone_e_benchmark_and_compatibility_endpoints() -> None:
     client = Client()
     benchmark = client.post(
         "/api/benchmarks/run",
@@ -349,7 +347,7 @@ def test_milestone_e_benchmark_and_compatibility_endpoints():
     assert "trace-bundle.v1" in manifest.json()["public_schemas"]
 
 
-def test_milestone_e_durable_operation_api():
+def test_milestone_e_durable_operation_api() -> None:
     import time
 
     client = Client()
@@ -383,3 +381,33 @@ def test_milestone_e_durable_operation_api():
     assert payload is not None and payload["status"] == "succeeded"
     artifacts = client.get(f"/api/operations/{job_id}/artifacts").json()["artifacts"]
     assert {item["kind"] for item in artifacts} == {"result", "trace"}
+
+
+def test_submission_replay_and_conflict(simple_program_data: dict[str, Any]) -> None:
+    client = Client()
+    operation = {
+        "kind": "compile",
+        "payload": {"program": simple_program_data},
+        "idempotency_key": "compiler-key",
+    }
+    url = "/api/operations/submit"
+    start = Barrier(4)
+
+    def submit() -> tuple[int, bool, str]:
+        start.wait(timeout=10)
+        response = Client().post(url, data=operation, content_type="application/json")
+        data = response.json()
+        return response.status_code, data["created"], data["job_id"]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(submit) for _ in range(4)]
+        replies = [future.result(timeout=15) for future in futures]
+    assert sorted((code, created) for code, created, _ in replies) == [
+        (200, False), (200, False), (200, False), (202, True)
+    ]
+    assert len({job_id for _, _, job_id in replies}) == 1
+    changed = {**operation, "payload": {"program": {**simple_program_data, "version": "2"}}}
+    conflict = client.post(url, data=changed, content_type="application/json")
+    assert conflict.status_code == 409
+    assert conflict.json()["error"] == "idempotency_conflict"
+    assert len(client.get("/api/operations").json()["jobs"]) == 1
